@@ -216,7 +216,7 @@ function pageHtml() {
         ${ppnPanel("ppnbm", true)}
       </div>
     </div>
-    <p class="calc-disclaimer">${icon("sparkles", { size: 14 })}<span>Alat bantu edukasi. Hasil bersifat simulasi dan dapat berbeda dari bukti potong resmi bila ada fasilitas, ketentuan peralihan, atau perubahan peraturan. Untuk kepastian, rujuk peraturan terkait atau <a href="${pathTo("contact.html")}">hubungi saya</a>.</span></p>`;
+    <p class="calc-disclaimer">${icon("sparkles", { size: 14 })}<span>Alat bantu edukasi. Hasil bersifat simulasi dan dapat berbeda dari bukti potong resmi bila ada fasilitas, ketentuan peralihan, atau perubahan peraturan. Untuk kepastian, rujuk peraturan terkait atau <a href="${pathTo("contact.html")}">hubungi kami</a>.</span></p>`;
 }
 
 // ---------------------------------------------------------------- perilaku

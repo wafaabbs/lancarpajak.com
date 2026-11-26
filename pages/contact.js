@@ -23,7 +23,7 @@ form?.addEventListener("submit", (event) => {
   const name = String(data.get("name") || "").trim();
   const email = String(data.get("email") || "").trim();
   const message = String(data.get("message") || "").trim();
-  const subject = String(data.get("subject") || "").trim() || "Pesan dari wafaabbas.com";
+  const subject = String(data.get("subject") || "").trim() || "Pesan dari LancarPajak";
 
   if (!form.reportValidity()) { setStatus("Lengkapi kolom yang wajib diisi dengan benar.", "error"); return; }
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus("Nama, email yang valid, dan pesan wajib diisi.", "error"); return; }

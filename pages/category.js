@@ -43,7 +43,7 @@ async function load() {
 
     setPageMeta({
       title: category.name,
-      description: `Kumpulan artikel kategori ${category.name} di wafaabbas.com.`,
+      description: `Kumpulan artikel kategori ${category.name} di LancarPajak.`,
       path: `category.html?slug=${category.slug}`,
       noindex: page > 1,
     });

@@ -1,6 +1,6 @@
-# wafaabbas.com
+# LancarPajak (lancarpajak.com)
 
-Situs edukasi akuntansi, perpajakan, dan keuangan oleh Wafa Abbas. HTML + CSS + JavaScript (ES modules) tanpa framework dan tanpa build step; backend Supabase (Postgres, Auth, Storage); dihosting di GitHub Pages.
+Situs edukasi akuntansi, perpajakan, dan keuangan dari LancarPajak. HTML + CSS + JavaScript (ES modules) tanpa framework dan tanpa build step; backend Supabase (Postgres, Auth, Storage); dihosting di GitHub Pages.
 
 ## Fitur
 
@@ -22,13 +22,14 @@ assets/css/            tokens → base → layout → components → pages → t
 assets/fonts/          Plus Jakarta Sans & Newsreader (OFL, self-hosted)
 assets/icons/         logo merek asli (LinkedIn, Instagram, WhatsApp)
 assets/js/theme-init.js  skrip sinkron mode gelap/terang (anti-kedip)
-assets/images/        logo (SVG), favicon, apple-touch-icon, og-image, placeholder thumbnail
+assets/images/        logo LancarPajak (SVG warna & putih), monogram LP, favicon, apple-touch-icon, og-image, placeholder thumbnail
+                       (dibuat dari ../asset/logos/hd-vector; palet: hijau tua #044932, hijau muda #6C8D55, emas #D4A72C, krem #F5F2EA)
 core/                  config, dom (html`` auto-escape), url (allowlist tautan), format, markdown (aman), seo
 services/              akses Supabase per domain: client, auth, articles, categories, menus, pages, featured, banners, storage, engagement
 components/            header, footer, kartu artikel, pagination, breadcrumb, pencarian, TOC, editor markdown, ikon, state
 pages/                 pengendali per halaman publik;  pages/admin/ untuk panel
 supabase/              migrasi SQL, Edge Function fetch-fiskal, verifikasi, rollback (BELUM dijalankan di database mana pun) — baca supabase/README.md
-scripts/               generate-sitemap.mjs (butuh SITE_URL)
+scripts/               generate-sitemap.mjs (butuh SITE_URL); generate-brand-assets.py (logo, favicon, og-image dari ../asset)
 tests/                 unit, hygiene, e2e (browser headless), sql (Postgres via PGlite)
 ```
 

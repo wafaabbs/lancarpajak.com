@@ -55,7 +55,7 @@ function footerHtml(tree) {
   return html`
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
-        <a class="site-footer__logo" href="${pathTo("index.html")}" aria-label="${SITE.name} — beranda"><img src="${LOGO_WHITE()}" alt="${SITE.name}" width="250" height="36" loading="lazy"></a>
+        <a class="site-footer__logo" href="${pathTo("index.html")}" aria-label="${SITE.name} — beranda"><img src="${LOGO_WHITE()}" alt="${SITE.name}" width="159" height="36" loading="lazy"></a>
         <p class="site-footer__desc">${SITE.description} Aturan dan praktiknya, dengan bahasa yang lugas.</p>
         <div class="site-footer__social" role="group" aria-label="Media sosial">${socialLinksHtml({ size: 14 })}</div>
       </div>

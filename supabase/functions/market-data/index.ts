@@ -84,7 +84,7 @@ const RANGES: Record<string, { interval: string; ttl: number }> = {
 const SUMMARY_TTL = 5 * 60e3;
 const STALE_MAX = 24 * 60 * 60e3;            // cache lama boleh dipakai sampai 1 hari bila sumber sedang gagal
 const HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"];
-const UA = "Mozilla/5.0 (compatible; wafaabbas.com-market/1.0; kontak: work.wafaabbas@gmail.com)";
+const UA = "Mozilla/5.0 (compatible; lancarpajak-market/1.0; kontak: work.wafaabbas@gmail.com)";
 const CONCURRENCY = 6;
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };

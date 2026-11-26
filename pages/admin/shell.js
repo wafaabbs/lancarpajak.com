@@ -36,7 +36,7 @@ export async function bootAdmin(active) {
 
   setHtml(shell, html`
     <aside class="admin__side" aria-label="Navigasi admin">
-      <a class="admin__brand" href="./dashboard.html"><img src="${pathTo("assets/images/logo/wafa-logo-white.svg")}" alt="wafaabbas.com" width="140" height="20"><span>Admin</span></a>
+      <a class="admin__brand" href="./dashboard.html"><img src="${pathTo("assets/images/logo/lancarpajak-logo-white.svg")}" alt="LancarPajak" width="124" height="28"><span>Admin</span></a>
       <nav class="admin__nav">
         <ul>${NAV.map((n) => html`<li><a href="./${n.href}" ${n.id === active ? html`aria-current="page"` : ""}>${n.label}</a></li>`)}</ul>
       </nav>

@@ -62,7 +62,7 @@ function railHtml() {
         <button type="button" class="panel-close modal-box__x" data-rail-close aria-label="Tutup">${icon("close", { size: 14 })}</button>
         <div class="modal-box__head">
           <span class="modal-box__ic">${icon("chat", { size: 19 })}</span>
-          <div><h2 id="rail-contact-h">Hubungi Saya</h2><p>Sampaikan pertanyaan seputar akuntansi, pajak, atau keuangan. Pesan disusun lalu dikirim lewat WhatsApp Anda.</p></div>
+          <div><h2 id="rail-contact-h">Hubungi Kami</h2><p>Sampaikan pertanyaan seputar akuntansi, pajak, atau keuangan. Pesan disusun lalu dikirim lewat WhatsApp Anda.</p></div>
         </div>
         <div class="modal-box__body">
           <form data-rail-form novalidate>

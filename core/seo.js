@@ -82,7 +82,7 @@ export function articleJsonLd(article, { url, image } = {}) {
     ...(article.updated_at ? { dateModified: new Date(article.updated_at).toISOString() } : {}),
     ...(image ? { image: [image] } : {}),
     mainEntityOfPage: url,
-    author: { "@type": "Person", name: SITE.owner },
+    author: { "@type": "Organization", name: SITE.owner },
     publisher: { "@type": "Organization", name: SITE.name },
   };
 }

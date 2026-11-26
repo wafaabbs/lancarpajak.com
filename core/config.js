@@ -25,14 +25,14 @@ export const SUPABASE = {
 };
 
 export const SITE = {
-  name: "wafaabbas.com",
-  owner: "Wafa Abbas",
+  name: "LancarPajak",
+  owner: "LancarPajak",
   tagline: "Akuntansi · Perpajakan · Keuangan",
-  description: "Blog edukasi akuntansi, perpajakan, dan keuangan oleh Wafa Abbas.",
+  description: "Blog edukasi akuntansi, perpajakan, dan keuangan dari LancarPajak.",
   locale: "id_ID",
   // Domain resmi BELUM dikonfirmasi pemilik. Selama kosong, halaman TIDAK memasang canonical,
   // og:url, ataupun JSON-LD yang membutuhkan URL absolut. Isi dengan origin tanpa slash akhir,
-  // mis. "https://wafaabbas.com", setelah domain ditetapkan.
+  // mis. "https://lancarpajak.com", setelah domain ditetapkan.
   url: "",
   // Kontak & akun sosial yang sudah ada di repositori (contact.html / about.html).
   contact: {

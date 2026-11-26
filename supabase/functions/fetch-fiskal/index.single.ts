@@ -187,7 +187,7 @@ function parseSource(parser, html, listUrl) {
 // Rahasia: SUPABASE_SERVICE_ROLE_KEY & FETCH_FISKAL_SECRET hanya ada di pengaturan fungsi, tidak di repositori.
 
 
-const UA = "wafaabbas.com-kabar-fiskal/1.0 (tautan judul berita; kontak: work.wafaabbas@gmail.com)";
+const UA = "lancarpajak-kabar-fiskal/1.0 (tautan judul berita; kontak: work.wafaabbas@gmail.com)";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

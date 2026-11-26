@@ -21,8 +21,8 @@ import { readerToolsHtml, langToggleHtml, bindReaderTools } from "./reader-tools
 import { searchOverlayHtml, bindSearch } from "./search.js";
 import { themeToggleHtml, bindTheme } from "./theme.js";
 
-export const LOGO_WHITE = () => pathTo("assets/images/logo/wafa-logo-white.svg");
-export const LOGO_DARK = () => pathTo("assets/images/logo/wafa-logo-dark.svg");
+export const LOGO_WHITE = () => pathTo("assets/images/logo/lancarpajak-logo-white.svg");
+export const LOGO_DARK = () => pathTo("assets/images/logo/lancarpajak-logo.svg");
 
 const TICKER_KEY = "wafa_ticker_hidden";
 const TONES = ["primary", "ok", "accent", "info", "warn"];
@@ -129,8 +129,8 @@ function shellHtml(tree) {
     <div class="site-header__top">
       <div class="container site-header__bar">
         <a class="site-brand" href="${pathTo("index.html")}" aria-label="${SITE.name} — beranda">
-          <img class="site-brand__logo site-brand__logo--light" src="${LOGO_DARK()}" alt="${SITE.name}" width="250" height="36">
-          <img class="site-brand__logo site-brand__logo--dark" src="${LOGO_WHITE()}" alt="" aria-hidden="true" width="250" height="36">
+          <img class="site-brand__logo site-brand__logo--light" src="${LOGO_DARK()}" alt="${SITE.name}" width="150" height="34">
+          <img class="site-brand__logo site-brand__logo--dark" src="${LOGO_WHITE()}" alt="" aria-hidden="true" width="150" height="34">
         </a>
         <div class="site-header__actions">
           <div class="prefs" data-prefs>
@@ -142,7 +142,7 @@ function shellHtml(tree) {
               <div class="prefs__row prefs__row--social"><span>Ikuti</span><div class="site-header__side" role="group" aria-label="Media sosial">${socialLinksHtml({ size: 15 })}</div></div>
             </div>
           </div>
-          <a class="btn btn--accent btn--sm site-header__cta" href="${pathTo("contact.html")}">${icon("chat", { size: 15 })}<span>Hubungi Saya</span></a>
+          <a class="btn btn--accent btn--sm site-header__cta" href="${pathTo("contact.html")}">${icon("chat", { size: 15 })}<span>Hubungi Kami</span></a>
           <button type="button" class="site-header__burger" data-drawer-open aria-controls="site-drawer" aria-expanded="false" aria-label="Buka menu">${icon("menu", { size: 20 })}</button>
         </div>
       </div>
@@ -169,7 +169,7 @@ function shellHtml(tree) {
     <div class="backdrop" data-backdrop></div>
     <aside class="drawer" id="site-drawer" aria-label="Menu navigasi" aria-hidden="true">
       <div class="drawer__head">
-        <img src="${LOGO_WHITE()}" alt="${SITE.name}" width="130" height="19" loading="lazy">
+        <img src="${LOGO_WHITE()}" alt="${SITE.name}" width="124" height="28" loading="lazy">
         <button type="button" class="drawer__close" data-drawer-close aria-label="Tutup menu">${icon("close", { size: 18 })}</button>
       </div>
       <form class="drawer__search" action="${pathTo("article.html")}" method="get" role="search" data-search-form>
@@ -185,7 +185,7 @@ function shellHtml(tree) {
           ${themeToggleHtml()}
           <div class="drawer__social">${socialLinksHtml({ size: 16 })}</div>
         </div>
-        <a class="btn btn--accent btn--block drawer__cta" href="${pathTo("contact.html")}">${icon("chat", { size: 15 })}<span>Hubungi Saya</span></a>
+        <a class="btn btn--accent btn--block drawer__cta" href="${pathTo("contact.html")}">${icon("chat", { size: 15 })}<span>Hubungi Kami</span></a>
       </div>
     </aside>`;
 }
