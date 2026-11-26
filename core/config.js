@@ -37,7 +37,7 @@ export const SITE = {
   // Kontak & akun sosial yang sudah ada di repositori (contact.html / about.html).
   contact: {
     email: "work.wafaabbas@gmail.com",
-    whatsapp: { url: "https://wa.me/6285113693713", label: "0851 1369 3713" },
+    whatsapp: { url: "https://wa.me/6289507704211", label: "0895 0770 4211" },
   },
   social: [
     { id: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/wafaabbs" },
