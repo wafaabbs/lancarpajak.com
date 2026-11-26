@@ -41,7 +41,7 @@ export const SITE = {
   },
   social: [
     { id: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/wafaabbs" },
-    { id: "instagram", label: "Instagram", url: "https://instagram.com/wafaabbs" },
+    { id: "instagram", label: "Instagram", url: "https://instagram.com/lancarpajak" },
   ],
 };
 
