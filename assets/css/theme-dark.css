@@ -5,59 +5,59 @@
    ===================================================================== */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #08130e;
-  --surface: #0f1f18;
-  --surface-sunken: #0b1913;
-  --line: #1d3529;
-  --line-strong: #2f4b3c;
-  --text: #ecf1ea;
-  --text-soft: #c0cec4;
-  --text-muted: #93a698;
-  --link: #e9c45a;
-  --link-hover: #f3da8e;
-  --accent-700: #e9c45a;             /* dipakai sebagai warna teks aksen di latar terang -> di gelap memakai versi cerah */
-  --accent-100: rgb(212 167 44 / 0.14);
+  --paper: #0b1220;
+  --surface: #121b2e;
+  --surface-sunken: #0e1626;
+  --line: #1f2b42;
+  --line-strong: #33415c;
+  --text: #eef1f6;
+  --text-soft: #c3cad6;
+  --text-muted: #94a0b4;
+  --link: #ffb020;
+  --link-hover: #ffd27a;
+  --accent-700: #ffb020;             /* dipakai sebagai warna teks aksen di latar terang -> di gelap memakai versi cerah */
+  --accent-100: rgb(255 176 32 / 0.14);
   --danger-500: #ff8f85;  --danger-100: #3b1916;
   --success-500: #78e096; --success-100: #12311d;
   --warning-500: #f4c95d; --warning-100: #3a2d0d;
-  --info-100: #12291f;
-  --primary: #e9c45a;
-  --primary-strong: #f3da8e;
-  --primary-soft: rgb(212 167 44 / 0.14);
-  --on-primary: #021a11;
-  --accent-soft: rgb(212 167 44 / 0.14);
+  --info-100: #16223a;
+  --primary: #ffb020;
+  --primary-strong: #ffd27a;
+  --primary-soft: rgb(255 176 32 / 0.14);
+  --on-primary: #0e1729;
+  --accent-soft: rgb(255 176 32 / 0.14);
   --rule-grad: linear-gradient(90deg, var(--accent-500), var(--accent-300));
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 6px 16px rgb(0 0 0 / 0.45);
 }
-:root[data-theme="dark"] ::selection { background: var(--accent-500); color: #021a11; }
+:root[data-theme="dark"] ::selection { background: var(--accent-500); color: #0e1729; }
 
 /* tombol & kontrol yang memakai --ink-900 sebagai latar/tepi */
-[data-theme="dark"] .btn { background: var(--accent-500); color: #021a11; }
-[data-theme="dark"] .btn:hover { background: var(--accent-400); color: #021a11; }
-[data-theme="dark"] .btn--accent { background: var(--accent-500); color: #021a11; }
+[data-theme="dark"] .btn { background: var(--accent-500); color: #0e1729; }
+[data-theme="dark"] .btn:hover { background: var(--accent-400); color: #0e1729; }
+[data-theme="dark"] .btn--accent { background: var(--accent-500); color: #0e1729; }
 [data-theme="dark"] .btn--outline { background: transparent; color: var(--text); border-color: var(--line-strong); }
-[data-theme="dark"] .btn--outline:hover { background: var(--accent-500); border-color: var(--accent-500); color: #021a11; }
-/* ghost: aturan .btn di atas memberi latar hijau ke SEMUA tombol; ghost harus kembali transparan (sebelumnya teks terang di atas hijau, kontras 1:1) */
+[data-theme="dark"] .btn--outline:hover { background: var(--accent-500); border-color: var(--accent-500); color: #0e1729; }
+/* ghost: aturan .btn di atas memberi latar amber ke SEMUA tombol; ghost harus kembali transparan (sebelumnya teks terang di atas amber, kontras 1:1) */
 [data-theme="dark"] .btn--ghost { background: transparent; color: var(--text-soft); border-color: var(--line-strong); }
 [data-theme="dark"] .btn--ghost:hover { background: var(--surface-sunken); color: var(--text); border-color: var(--text-muted); }
 [data-theme="dark"] .save-btn.is-saved, [data-theme="dark"] .save-btn.is-saved:hover { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
 [data-theme="dark"] .btn--danger { background: #b42318; color: #fff; }
 [data-theme="dark"] .btn--outline-light { background: transparent; }
 [data-theme="dark"] .chip:hover { border-color: var(--accent-500); color: var(--text); }
-[data-theme="dark"] .chip[aria-current="true"], [data-theme="dark"] .chip.is-active { background: var(--accent-500); border-color: var(--accent-500); color: #021a11; }
+[data-theme="dark"] .chip[aria-current="true"], [data-theme="dark"] .chip.is-active { background: var(--accent-500); border-color: var(--accent-500); color: #0e1729; }
 [data-theme="dark"] .breadcrumbs a:hover, [data-theme="dark"] .toc a:hover, [data-theme="dark"] .toc a.is-active { color: var(--text); }
 [data-theme="dark"] .pagination a:hover { border-color: var(--accent-500); color: var(--text); }
-[data-theme="dark"] .pagination [aria-current="page"] { background: var(--accent-500); border-color: var(--accent-500); color: #021a11; }
+[data-theme="dark"] .pagination [aria-current="page"] { background: var(--accent-500); border-color: var(--accent-500); color: #0e1729; }
 [data-theme="dark"] .section-head, [data-theme="dark"] .about-section > h2 { border-bottom-color: var(--accent-500); }
 [data-theme="dark"] .checkbox input, [data-theme="dark"] .check input { accent-color: var(--accent-500); }
-[data-theme="dark"] .skeleton { background: linear-gradient(100deg, var(--surface-sunken) 30%, #17302a 50%, var(--surface-sunken) 70%); background-size: 200% 100%; }
+[data-theme="dark"] .skeleton { background: linear-gradient(100deg, var(--surface-sunken) 30%, #1a2740 50%, var(--surface-sunken) 70%); background-size: 200% 100%; }
 [data-theme="dark"] .notfound__code { color: var(--text); }
 [data-theme="dark"] .notfound__code span { -webkit-text-stroke-color: var(--text); }
 [data-theme="dark"] .prose a:hover { background: var(--accent-100); text-decoration-color: var(--accent-500); }
 [data-theme="dark"] .prose code:not(pre code) { background: var(--surface-sunken); }
 [data-theme="dark"] .card__media { background: var(--surface-sunken); }
-[data-theme="dark"] .toast { background: #1a3a2c; }
+[data-theme="dark"] .toast { background: #1f2e4d; }
 [data-theme="dark"] .modal { background: rgb(0 0 0 / 0.65); }
 [data-theme="dark"] .alert--warn { border-color: #6b5316; }
 [data-theme="dark"] .alert--error { border-color: #6b2a24; }
@@ -73,7 +73,7 @@
 [data-theme="dark"] .admin .icon-btn { background: var(--surface); }
 [data-theme="dark"] .icon-btn--danger { color: var(--danger-500); }
 [data-theme="dark"] .tabs__tab[aria-selected="true"] { color: var(--text); }
-[data-theme="dark"] .mde__tabs button[aria-selected="true"] { background: var(--accent-500); color: #021a11; }
+[data-theme="dark"] .mde__tabs button[aria-selected="true"] { background: var(--accent-500); color: #0e1729; }
 [data-theme="dark"] .mde__ta { background: var(--surface-sunken); color: var(--text); }
 [data-theme="dark"] .table thead th { background: var(--surface-sunken); }
 [data-theme="dark"] .toolbar input, [data-theme="dark"] .toolbar select, [data-theme="dark"] .slot select, [data-theme="dark"] .thumb-controls input[type=url] { background: var(--surface-sunken); color: var(--text); border-color: var(--line-strong); }
@@ -83,10 +83,10 @@
 
 /* komponen portal */
 [data-theme="dark"] .tone--info, [data-theme="dark"] .tone-chip--info, [data-theme="dark"] .tone-text--info { color: var(--ink-200); }
-[data-theme="dark"] .ticker__item--promo { background: var(--accent-500); color: #021a11; }
+[data-theme="dark"] .ticker__item--promo { background: var(--accent-500); color: #0e1729; }
 [data-theme="dark"] .ticker__sig { color: var(--accent-500); }
 [data-theme="dark"] .site-navbar { background: var(--ink-950); }
-[data-theme="dark"] .feature__chip { color: #021a11; }
+[data-theme="dark"] .feature__chip { color: #0e1729; }
 [data-theme="dark"] .site-header__side .icon-btn.brand-btn { color: var(--text-soft); }
 [data-theme="dark"] .rail { background: var(--ink-950); border: 1px solid var(--line); border-right: 0; }
 [data-theme="dark"] .calc-badge, [data-theme="dark"] .calc-table__group th { background: var(--ink-950); }

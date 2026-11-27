@@ -18,7 +18,7 @@ const EXPLORE = [
   { label: "Kalkulator Pajak", url: "kalkulator-pajak.html", icon: "calculator", tone: "accent" },
   { label: "Peralatan", url: "alat.html", icon: "grid", tone: "warn" },
   { label: "Kabar Fiskal", url: "kabar-fiskal.html", icon: "trending", tone: "primary" },
-  { label: "Tentang", url: "about.html", icon: "user", tone: "ok" },
+  { label: "Tentang", url: "about.html", icon: "user", tone: "primary" },
   { label: "Kontak", url: "contact.html", icon: "mail", tone: "info" },
 ];
 

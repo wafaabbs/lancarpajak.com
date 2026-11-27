@@ -8,7 +8,7 @@ import { formatDateShort, isoDate } from "../core/format.js";
 import { icon } from "./icons.js";
 import { PLACEHOLDER_IMAGE } from "./article-card.js";
 
-const TONES = ["primary", "ok", "accent", "info", "warn"];
+const TONES = ["primary", "accent", "info"];   // warna merek saja: navy, amber, slate
 /** Warna kategori tetap per id (bukan per urutan tampil), agar konsisten di semua blok. */
 export const catTone = (cat) => TONES[Math.abs(Number(cat && cat.id) || 0) % TONES.length];
 const catOf = (a) => (a.category && slugOk(a.category.slug) ? a.category : null);

@@ -22,8 +22,8 @@ assets/css/            tokens → base → layout → components → pages → t
 assets/fonts/          Plus Jakarta Sans & Newsreader (OFL, self-hosted)
 assets/icons/         logo merek asli (LinkedIn, Instagram, WhatsApp)
 assets/js/theme-init.js  skrip sinkron mode gelap/terang (anti-kedip)
-assets/images/        logo LancarPajak (SVG warna & putih), monogram LP, favicon, apple-touch-icon, og-image, placeholder thumbnail
-                       (dibuat dari ../asset/logos/hd-vector; palet: hijau tua #044932, hijau muda #6C8D55, emas #D4A72C, krem #F5F2EA)
+assets/images/        logo LancarPajak (SVG warna & putih), ikon huruf L, favicon, apple-touch-icon, og-image, placeholder thumbnail
+                       (dibuat dari ../asset/logos/hd-vector; palet: navy #172440, amber #FFB020, linen #F3E8CE, ivory #FAF8F2)
 core/                  config, dom (html`` auto-escape), url (allowlist tautan), format, markdown (aman), seo
 services/              akses Supabase per domain: client, auth, articles, categories, menus, pages, featured, banners, storage, engagement
 components/            header, footer, kartu artikel, pagination, breadcrumb, pencarian, TOC, editor markdown, ikon, state

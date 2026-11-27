@@ -1,12 +1,14 @@
 /* =====================================================================
    DESIGN TOKENS — satu-satunya tempat nilai desain didefinisikan.
-   Palet merek LancarPajak (sama dengan logo, landing page, dan feed Instagram), disesuaikan agar
-   rasio kontras teks memenuhi WCAG AA.
-     hijau tua    #03301F / #044932  (header, footer, panel)   — warna utama logo
-     hijau muda   #6C8D55            (gradasi logo, sekunder)
-     emas         #D4A72C            (aksen, hover, garis, CTA) — JANGAN untuk teks di latar terang
-                                     (kontras < 3:1); teks aksen di latar terang memakai --accent-700
-     krem         #F5F2EA            (latar halaman)
+   Palet merek LancarPajak "Navy • Amber • Linen" (sama dengan logo, landing page, dan feed Instagram),
+   disesuaikan agar rasio kontras teks memenuhi WCAG AA. Porsi: 60% linen/ivory · 30% navy · 10% amber.
+     navy         #172440 / #2B3A5A  (header, footer, panel, judul, teks)  — "Lancar" di logo
+     amber        #FFB020 / #D88A00  (aksen, hover, garis, CTA)           — "Pajak" di logo
+                                     JANGAN untuk teks di latar terang (kontras < 3:1);
+                                     teks aksen di latar terang memakai --accent-700 (#8A5A00, 5.6:1)
+                                     teks di atas tombol amber = navy (8.4:1), bukan putih
+     linen/ivory  #F3E8CE / #FAF8F2  (latar halaman & bagian)
+     slate        #6B7A90            (sekunder; untuk teks pakai --text-muted yang lebih gelap)
      font         Plus Jakarta Sans (UI)  +  Newsreader (bacaan panjang)  — keduanya SIL OFL
    ===================================================================== */
 
@@ -27,45 +29,46 @@
 }
 
 :root {
-  /* ---- warna: ink (hijau tua merek) ---- */
-  --ink-950: #021f14;
-  --ink-900: #03301f;
-  --ink-800: #044932;
-  --ink-700: #075539;
-  --ink-600: #0a6243;
-  --ink-500: #4f6f3a;
-  --ink-300: #a3b5a6;
-  --ink-200: #cddacb;
-  --ink-100: #e4ecdf;
-  --leaf: #6c8d55;          /* hijau muda logo */
+  /* ---- warna: ink (navy merek) ---- */
+  --ink-950: #0e1729;
+  --ink-900: #172440;       /* navy utama */
+  --ink-800: #1f2e4d;
+  --ink-700: #2b3a5a;       /* navy light */
+  --ink-600: #34466b;
+  --ink-500: #6b7a90;       /* slate */
+  --ink-300: #a9b3c4;
+  --ink-200: #cdd3de;
+  --ink-100: #e6e9ef;
+  --leaf: #6b7a90;          /* nama lama (dulu hijau muda logo) — kini slate */
 
-  /* ---- warna: aksen (emas) ---- */
-  --accent-300: #f0d78f;
-  --accent-400: #e9c45a;
-  --accent-500: #d4a72c;
-  --accent-600: #b8891a;
-  --accent-700: #80600c;    /* teks/tautan aksen di atas latar terang (kontras 5.6:1 pada putih) */
-  --accent-100: #f8efd3;
+  /* ---- warna: aksen (amber) ---- */
+  --accent-300: #ffd27a;
+  --accent-400: #ffc24d;
+  --accent-500: #ffb020;    /* amber utama */
+  --accent-600: #d88a00;    /* amber dark */
+  --accent-700: #8a5a00;    /* teks/tautan aksen di atas latar terang (kontras 5.9:1 pada putih) */
+  --accent-100: #fff1d6;
 
   /* ---- warna: permukaan & teks (terang) ---- */
-  --paper: #f5f2ea;
-  --surface: #fffdf8;
-  --surface-sunken: #efebe1;
-  --line: #e2ddcf;
-  --line-strong: #cbc4b2;
-  --text: #16231c;
-  --text-soft: #34463b;
-  --text-muted: #5e6b62;    /* kontras 5.4:1 pada --surface */
-  --link: #0a6243;
-  --link-hover: #03301f;
+  --paper: #faf8f2;         /* ivory */
+  --linen: #f3e8ce;         /* latar bagian/sorotan */
+  --surface: #ffffff;
+  --surface-sunken: #f4efe3;
+  --line: #e5e1d8;
+  --line-strong: #cfc8b8;
+  --text: #172440;          /* kontras 14.5:1 pada --paper */
+  --text-soft: #2b3a5a;
+  --text-muted: #5a6982;    /* kontras 5.2:1 pada --paper */
+  --link: #34466b;
+  --link-hover: #172440;
 
   /* ---- peran komponen portal (hanya memetakan palet di atas; tidak ada warna baru) ---- */
   --primary: var(--ink-600);
   --primary-strong: var(--ink-800);
-  --primary-soft: rgb(10 98 67 / 0.09);
+  --primary-soft: rgb(52 70 107 / 0.09);
   --on-primary: #ffffff;
   --accent-soft: var(--accent-100);
-  --rule-grad: linear-gradient(90deg, var(--accent-500), var(--ink-600));
+  --rule-grad: linear-gradient(90deg, var(--accent-500), var(--ink-700));
 
   /* ---- warna: status ---- */
   --danger-500: #b42318;
@@ -122,9 +125,9 @@
   --radius-lg: 18px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgb(3 48 31 / 0.06), 0 1px 3px rgb(3 48 31 / 0.08);
-  --shadow-md: 0 6px 16px rgb(3 48 31 / 0.1), 0 2px 4px rgb(3 48 31 / 0.06);
-  --shadow-lg: 0 18px 40px rgb(3 48 31 / 0.18);
+  --shadow-sm: 0 1px 2px rgb(23 36 64 / 0.06), 0 1px 3px rgb(23 36 64 / 0.08);
+  --shadow-md: 0 6px 16px rgb(23 36 64 / 0.1), 0 2px 4px rgb(23 36 64 / 0.06);
+  --shadow-lg: 0 18px 40px rgb(23 36 64 / 0.18);
   --shadow-nav: 0 10px 30px rgb(0 0 0 / 0.35);
 
   /* ---- layout ---- */

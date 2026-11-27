@@ -25,7 +25,7 @@ export const LOGO_WHITE = () => pathTo("assets/images/logo/lancarpajak-logo-whit
 export const LOGO_DARK = () => pathTo("assets/images/logo/lancarpajak-logo.svg");
 
 const TICKER_KEY = "wafa_ticker_hidden";
-const TONES = ["primary", "ok", "accent", "info", "warn"];
+const TONES = ["primary", "accent", "info"];   // warna merek saja: navy, amber, slate
 const ICON_RULES = [
   [/pajak|pph|ppn|fiskal/, "receipt"],
   [/akuntan|jurnal|laporan/, "calculator"],
@@ -223,7 +223,7 @@ function marketParts(market) {
   const out = {};
   if (market && market.kurs) {
     out.kurs = marketGroup({
-      tag: "Kurs BI", tone: "ok", items: market.kurs.items,
+      tag: "Kurs BI", tone: "primary", items: market.kurs.items,
       title: `Kurs Bank Indonesia (rupiah per 1 unit), ${formatDateShort(market.kurs.date)}. Sumber: Frankfurter.`,
       value: (it) => fmtKurs.format(it.value),
     });
