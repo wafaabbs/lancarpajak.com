@@ -5,6 +5,9 @@
 import { html } from "../core/dom.js";
 
 export const FONT_LEVELS = [76, 81, 87, 93, 100, 112];        // persen; indeks = tingkat 0..5
+export const FONT_LEVELS_MOBILE = [87, 93, 100, 106, 112, 125]; // layar <=560px: standar 100% (16px) agar nyaman dibaca
+/** Persentase yang benar-benar berlaku di layar ini (harus sama dengan tokens.css). */
+const levels = () => (window.matchMedia && window.matchMedia("(max-width: 560px)").matches ? FONT_LEVELS_MOBILE : FONT_LEVELS);
 export const FONT_DEFAULT = 2;
 const LEGACY = { sm: 3, md: 4, lg: 5, xl: 5 };                 // nilai tersimpan versi lama -> tingkat setara
 const SIZE_KEY = "wafa_font_size";
@@ -23,7 +26,7 @@ export function getFontSize() {
   return v && /^[0-5]$/.test(v) ? Number(v) : FONT_DEFAULT;
 }
 
-const valueText = (level) => `${FONT_LEVELS[level]}%${level === FONT_DEFAULT ? ", standar" : ""}`;
+const valueText = (level) => `${levels()[level]}%${level === FONT_DEFAULT ? ", standar" : ""}`;
 
 export function applyFontSize(level = getFontSize()) {
   if (document.documentElement.hasAttribute("data-font-fixed")) return;
@@ -34,7 +37,7 @@ export function applyFontSize(level = getFontSize()) {
     r.setAttribute("aria-valuetext", valueText(level));
     r.style.setProperty("--fs-fill", `${pct}%`);
   });
-  document.querySelectorAll("[data-fs-value]").forEach((o) => { o.textContent = `${FONT_LEVELS[level]}%`; });
+  document.querySelectorAll("[data-fs-value]").forEach((o) => { o.textContent = `${levels()[level]}%`; });
   document.querySelectorAll('[data-fs-step="-1"]').forEach((b) => { b.disabled = level <= 0; });
   document.querySelectorAll('[data-fs-step="1"]').forEach((b) => { b.disabled = level >= FONT_LEVELS.length - 1; });
   document.querySelectorAll("[data-fs-reset]").forEach((b) => { b.hidden = level === FONT_DEFAULT; });
@@ -86,13 +89,13 @@ function toggleLang() {
 function fontControl() {
   const level = getFontSize();
   return html`
-    <div class="fs__head"><b>Ukuran teks</b><output data-fs-value>${FONT_LEVELS[level]}%</output></div>
+    <div class="fs__head"><b>Ukuran teks</b><output data-fs-value>${levels()[level]}%</output></div>
     <div class="fs__row">
       <button type="button" class="fs__step" data-fs-step="-1" aria-label="Perkecil teks" ${level <= 0 ? "disabled" : ""}><span class="fs__a fs__a--sm" aria-hidden="true">A</span></button>
       <input type="range" class="fs__range" min="0" max="${FONT_LEVELS.length - 1}" step="1" value="${level}" data-fs-range aria-label="Ukuran teks" aria-valuetext="${valueText(level)}">
       <button type="button" class="fs__step" data-fs-step="1" aria-label="Perbesar teks" ${level >= FONT_LEVELS.length - 1 ? "disabled" : ""}><span class="fs__a fs__a--lg" aria-hidden="true">A</span></button>
     </div>
-    <button type="button" class="fs__reset" data-fs-reset ${level === FONT_DEFAULT ? "hidden" : ""}>↺ Kembalikan ke standar (${FONT_LEVELS[FONT_DEFAULT]}%)</button>`;
+    <button type="button" class="fs__reset" data-fs-reset ${level === FONT_DEFAULT ? "hidden" : ""}>↺ Kembalikan ke standar (${levels()[FONT_DEFAULT]}%)</button>`;
 }
 
 /** Sakelar bahasa ID/EN (tombol pil); dipakai juga terpisah di panel pengaturan header. */

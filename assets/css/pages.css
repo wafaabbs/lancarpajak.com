@@ -614,3 +614,29 @@ th[aria-sort="ascending"] .inv-sort, th[aria-sort="descending"] .inv-sort { colo
 .inv-sk-hero, .inv-sk-side { height: 470px; border-radius: var(--radius-md); }
 .inv-sk-row { height: 260px; border-radius: var(--radius-md); }
 @media (prefers-reduced-motion: reduce) { .inv-status.is-open .inv-status__dot { animation: none; } }
+
+/* =====================================================================
+   PRESISI MOBILE & LAYAR SENTUH
+   Target ketuk minimal ±40px tanpa menggeser tata letak: padding + margin negatif (elemen flex)
+   atau pseudo-elemen transparan yang memperluas area ketuk (elemen kecil).
+   ===================================================================== */
+.article__head .breadcrumbs { margin-bottom: var(--space-3); }
+
+@media (max-width: 560px), (pointer: coarse) {
+  .breadcrumbs a, .site-footer__top, .section-head a, .box__all, .box__foot a { padding-block: 0.6rem; margin-block: -0.6rem; }
+  .site-footer a:not(.icon-btn):not(.site-brand) { padding-block: 0.4rem; margin-block: -0.4rem; }
+  .ticker__item:not(.ticker__item--promo):not(.ticker__item--data) { padding-block: 0.55rem; margin-block: -0.55rem; }
+  a.badge, .ticker__item--promo { position: relative; }
+  a.badge::after, .ticker__item--promo::after { content: ""; position: absolute; inset: -0.55rem -0.2rem; }
+  .rail-tab::before { content: ""; position: absolute; inset: -8px 0 -8px -14px; }
+  .dots button { width: 36px; height: 36px; }
+  .calc-check input { width: 22px; height: 22px; margin-top: 0; }
+  .calc-check { min-height: 2.5rem; align-items: center; }
+  .calc-radio { min-height: 2.5rem; }
+}
+@media (max-width: 560px) {
+  /* kalkulator: pemilih jenis pajak turun ke baris sendiri, selebar kartu */
+  .calc__head { flex-wrap: wrap; gap: 0.75rem; }
+  .calc-pick { flex: 1 1 100%; }
+  .calc-pick .select { width: 100%; min-height: 44px; }
+}

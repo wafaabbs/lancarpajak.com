@@ -163,6 +163,16 @@ html[data-font-size="2"] { font-size: 87%; }
 html[data-font-size="3"] { font-size: 93%; }
 html[data-font-size="4"] { font-size: 100%; }
 html[data-font-size="5"] { font-size: 112%; }
+/* Layar HP (<=560px): tangga digeser naik — standar 100% (16px) agar metadata & label tidak di bawah 12px.
+   Harus sama dengan FONT_LEVELS_MOBILE di components/reader-tools.js. */
+@media (max-width: 560px) {
+  html[data-font-size="0"] { font-size: 87%; }
+  html[data-font-size="1"] { font-size: 93%; }
+  html[data-font-size="2"] { font-size: 100%; }
+  html[data-font-size="3"] { font-size: 106%; }
+  html[data-font-size="4"] { font-size: 112%; }
+  html[data-font-size="5"] { font-size: 125%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur: 0ms; }
