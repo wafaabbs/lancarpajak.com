@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LancarPajak · Jasa Akuntansi & Perpajakan untuk Badan Usaha dan Orang Pribadi</title>
+<meta name="description" content="Jasa akuntansi & perpajakan: paket badan usaha mulai Rp800.000/bulan, SPT Tahunan Orang Pribadi mulai Rp300.000, NPWP, PKP, Coretax, SP2DK & lainnya. Konsultasi gratis via WhatsApp.">
+<meta name="theme-color" content="#172440">
+
+<!-- Open Graph: tampilan link saat dibagikan / di iklan Meta -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="LancarPajak · Urusan Pajak & Akuntansi, Jadi Lancar">
+<meta property="og:description" content="Paket badan usaha mulai Rp800.000/bulan, SPT Tahunan OP mulai Rp300.000. Konsultasi gratis via WhatsApp.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Verifikasi domain Meta Business (Business Settings → Brand Safety → Domains). Ganti isi content lalu hapus komentar.
+<meta name="facebook-domain-verification" content="ISI_KODE_VERIFIKASI">
+-->
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* Palet merek Navy • Amber • Linen. Amber (--gold*) JANGAN untuk teks di latar terang: pakai --gold-text */
+  --dark:#172440; --deep:#0E1729; --mid:#2B3A5A; --light:#6B7A90; --text2:#8A5A00;
+  --mint:#F3E8CE; --mint2:#F8F1E0; --cream:#FAF8F2; --paper:#FFFFFF; --ink:#172440; --muted:#5A6982; --line:rgba(23,36,64,.1);
+  --gold:#FFB020; --gold-hi:#FFC24D; --gold-lo:#D88A00; --gold-text:#8A5A00;
+  --r-lg:28px; --r-md:20px; --shadow:0 30px 60px -34px rgba(14,23,41,.5);
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);
+     line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- tombol ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;
+     font-weight:800;font-size:16px;padding:15px 26px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;overflow:hidden;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-wa{background:var(--dark);color:#fff;box-shadow:0 14px 30px -14px rgba(23,36,64,.8)}
+.btn-wa .ic{flex:none;width:30px;height:30px;margin:-6px 0 -6px -10px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.btn-wa .ic svg{width:17px;height:17px}
+.btn-wa b{color:var(--gold-hi)}
+.btn-gold{background:linear-gradient(150deg,var(--gold-hi),var(--gold));color:var(--deep);box-shadow:0 14px 30px -14px rgba(216,138,0,.9)}
+.btn-ghost{border:1.5px solid rgba(23,36,64,.25);color:var(--dark);background:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:#fff}
+/* kilau berjalan di tombol utama */
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);
+              transform:translateX(-120%);animation:shine 4.5s var(--ease) infinite 1.2s}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.nav.scrolled{background:rgba(250,248,242,.82);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav .logo img{height:38px;width:auto}
+.nav .links{display:flex;gap:30px;font-weight:700;font-size:15px;color:var(--muted)}
+.nav .links a{position:relative;transition:color .2s}
+.nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav .links a:hover{color:var(--dark)}
+.nav .links a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:11px 20px;font-size:14px}
+
+/* ---------- elemen umum section ---------- */
+section{position:relative;padding:96px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--dark);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+     padding:8px 16px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(255,255,255,.5)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.h2{margin-top:16px;font-size:clamp(32px,4.2vw,50px);line-height:1.08;font-weight:800;letter-spacing:-.035em;color:var(--dark)}
+.lead{margin-top:16px;font-size:clamp(16px,1.6vw,19px);color:var(--muted);font-weight:500;max-width:640px}
+.lead b{color:var(--dark)}
+.sec-head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:48px}
+/* sapuan amber yang "tergambar" saat terlihat */
+.hl{position:relative;display:inline-block;font-style:normal;white-space:nowrap}
+.hl svg{position:absolute;left:-3%;width:106%;bottom:-.32em;height:.36em;overflow:visible}
+.hl path{fill:none;stroke:url(#goldStroke);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.2s var(--ease) .35s}
+.in .hl path,.hl.in path{stroke-dashoffset:0}
+
+/* animasi muncul saat di-scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}
+
+/* ---------- latar foto suasana kerja (samar & diblur, sama seperti feed IG) ---------- */
+.photo-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.photo-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(.95) blur(5px);transform:scale(1.06)}
+.photo-bg::after{content:"";position:absolute;inset:0}
+.photo-bg.light::after{background:
+  linear-gradient(100deg,rgba(250,248,242,.97) 0%,rgba(250,248,242,.88) 40%,rgba(250,248,242,.45) 75%,rgba(250,248,242,.3) 100%),
+  linear-gradient(180deg,rgba(250,248,242,0) 55%,var(--cream) 100%),
+  linear-gradient(0deg,rgba(23,36,64,.06),rgba(23,36,64,.06))}
+.photo-bg.soft::after{background:
+  linear-gradient(180deg,var(--cream) 0%,rgba(250,248,242,.86) 18%,rgba(250,248,242,.86) 82%,var(--cream) 100%)}
+.photo-bg.dark{z-index:0}
+.photo-bg.dark::after{background:linear-gradient(140deg,rgba(14,23,41,.95),rgba(23,36,64,.86) 55%,rgba(43,58,90,.78))}
+/* parallax halus saat scroll */
+.photo-bg img{will-change:transform}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 90px;overflow:hidden;isolation:isolate;margin-top:-76px;padding-top:116px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);z-index:-1}
+.hero::before{width:620px;height:620px;right:-160px;top:-120px;background:radial-gradient(circle at 40% 60%,rgba(43,58,90,.22),rgba(23,36,64,0) 65%);animation:drift 14s ease-in-out infinite alternate}
+.hero::after{width:420px;height:420px;left:-140px;bottom:-60px;background:radial-gradient(circle,rgba(255,194,77,.25),rgba(255,194,77,0) 65%);animation:drift 11s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{margin-top:20px;font-size:clamp(40px,5.6vw,70px);line-height:1.04;font-weight:800;letter-spacing:-.04em;color:var(--dark)}
+.hero p.lead{font-size:clamp(17px,1.7vw,20px);margin-top:30px}
+.hero .ctas{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .trust{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap}
+.hero .trust div{display:flex;flex-direction:column}
+.hero .trust b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--dark);line-height:1}
+.hero .trust b em{font-style:normal;color:var(--gold-text)}
+.hero .trust span{margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* teks hero muncul bertahap saat halaman dibuka */
+.stagger>*{opacity:0;transform:translateY(22px);animation:up .9s var(--ease) forwards}
+.stagger>*:nth-child(1){animation-delay:.05s}.stagger>*:nth-child(2){animation-delay:.15s}.stagger>*:nth-child(3){animation-delay:.27s}
+.stagger>*:nth-child(4){animation-delay:.39s}.stagger>*:nth-child(5){animation-delay:.51s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* visual hero: mockup postingan Instagram @lancarpajak, carousel feed otomatis */
+.stage{position:relative;display:flex;justify-content:center;align-items:center}
+.pop-in{opacity:0;scale:.92;animation:popin 1s var(--spring) .35s forwards}
+@keyframes popin{to{opacity:1;scale:1}}
+.igpost{position:relative;width:100%;max-width:420px;background:#fff;border-radius:26px;overflow:hidden;
+        box-shadow:0 2px 0 rgba(23,36,64,.05),0 50px 90px -40px rgba(14,23,41,.6),0 0 0 8px rgba(255,255,255,.45)}
+.igpost::before{content:"";position:absolute;inset:-60px -80px auto auto;width:260px;height:260px;z-index:-1;border-radius:50%;
+        background:radial-gradient(circle,rgba(255,194,77,.35),transparent 70%)}
+.ig-top{display:flex;align-items:center;gap:11px;padding:12px 14px}
+.ig-av{position:relative;flex:none;width:40px;height:40px;border-radius:50%}
+.ig-av span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff}
+.ig-av img{width:100%;height:100%;object-fit:cover}
+.ig-name{flex:1;line-height:1.2}
+.ig-name b{display:flex;align-items:center;gap:4px;font-size:14.5px;font-weight:800;color:var(--ink)}
+.ig-name b svg{width:14px;height:14px}
+.ig-name small{font-size:12px;font-weight:600;color:var(--muted)}
+.ig-more{display:flex;gap:3px;padding:6px}
+.ig-more i{width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.ig-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream);touch-action:pan-y;cursor:grab}
+.ig-track{display:flex;height:100%;transition:transform .7s var(--ease)}
+.ig-track img{flex:none;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.ig-count{position:absolute;top:12px;right:12px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(23,36,64,.65);
+          padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.ig-nav{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:rgba(255,255,255,.88);
+        display:grid;place-items:center;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);opacity:0;transition:opacity .3s}
+.ig-nav svg{width:15px;height:15px}
+.ig-nav.prev{left:10px}.ig-nav.prev svg{transform:scaleX(-1)}
+.ig-nav.next{right:10px}
+.ig-media:hover .ig-nav{opacity:1}
+.ig-act{display:flex;align-items:center;gap:14px;padding:11px 14px 4px}
+.ig-act svg{width:25px;height:25px}
+.ig-act .heart{transition:transform .3s var(--spring)}
+.ig-act .heart.pop{transform:scale(1.25)}
+.ig-dots{flex:1;display:flex;justify-content:center;gap:5px;margin-right:78px}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:#D6D9D7;transition:all .35s var(--ease)}
+.ig-dots i.on{background:var(--dark);transform:scale(1.15)}
+.ig-cap{padding:4px 14px 16px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.ig-cap b{font-weight:800}
+.ig-cap em{font-style:normal;color:#1F5FA8;font-weight:600}
+.ig-cap small{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* ---------- marquee layanan ---------- */
+.marquee-wrap{overflow:hidden;padding:14px 0;margin:-14px 0}
+.marquee{background:var(--dark);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -20px;box-shadow:0 20px 40px -24px rgba(14,23,41,.6)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:marquee 38s linear infinite}
+.marquee span{display:flex;align-items:center;gap:44px;font-weight:800;font-size:18px;letter-spacing:.02em;white-space:nowrap}
+.marquee span::after{content:"✦";color:var(--gold-hi);font-size:16px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- kartu layanan ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:var(--r-lg);padding:28px 26px 24px;
+     background:var(--paper);border:1.5px solid rgba(255,176,32,.45);box-shadow:var(--shadow);
+     transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.svc:hover{transform:translateY(-8px);box-shadow:0 44px 70px -34px rgba(14,23,41,.6);border-color:var(--gold)}
+.svc .ic{width:54px;height:54px;border-radius:16px;background:var(--dark);display:grid;place-items:center;transition:transform .5s var(--spring)}
+.svc:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.svc .ic svg{width:28px;height:28px}
+.svc .eb{margin-top:20px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text2)}
+.svc h3{margin-top:6px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--dark)}
+.svc ul{margin:14px 0 22px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.svc li{display:flex;gap:9px;font-size:15px;font-weight:600;line-height:1.4}
+.svc li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.svc .pr{margin-top:auto;padding-top:16px;border-top:1.5px dashed rgba(23,36,64,.16)}
+.svc .pr i{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.svc .pr b{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--dark)}
+.svc .pr b em{font-style:normal;font-size:16px;color:var(--gold-text);margin-right:3px}
+.svc .pr b span{font-size:14px;color:var(--text2);margin-left:3px}
+.svc .free{display:inline-block;font-size:18px;font-weight:800;color:var(--deep);background:linear-gradient(150deg,var(--gold-hi),var(--gold));padding:6px 16px;border-radius:999px}
+.svc .more{margin-top:16px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:var(--dark)}
+.svc .more svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.svc:hover .more svg{transform:translateX(5px)}
+.svc.hero-card{background:linear-gradient(145deg,var(--deep),var(--dark) 55%,var(--mid));border-color:rgba(255,194,77,.6);color:#fff}
+.svc.hero-card .ic{background:linear-gradient(150deg,var(--gold-hi),var(--gold))}
+.svc.hero-card .eb{color:var(--gold-hi)}
+.svc.hero-card h3,.svc.hero-card .more,.svc.hero-card .pr b{color:#fff}
+.svc.hero-card .pr{border-top-color:rgba(255,194,77,.35)}
+.svc.hero-card .pr i{color:var(--mint)}
+.svc.hero-card .pr b em,.svc.hero-card .pr b span{color:var(--gold-hi)}
+.svc .badge{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);
+            background:linear-gradient(150deg,var(--gold-hi),var(--gold));padding:5px 11px;border-radius:999px}
+
+/* ---------- harga paket (interaktif) ---------- */
+.pricing{isolation:isolate;overflow:hidden}
+.price-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+.omzet-box{background:var(--paper);border:1.5px solid rgba(255,176,32,.45);border-radius:var(--r-lg);padding:32px;box-shadow:var(--shadow)}
+.omzet-box h3{font-size:20px;font-weight:800;color:var(--dark);letter-spacing:-.01em}
+.omzet-box p.hint{margin-top:4px;color:var(--muted);font-size:15px;font-weight:500}
+.chips{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chip{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;font-weight:800;font-size:15px;color:var(--dark);background:#fff;
+      transition:all .25s var(--ease)}
+.chip small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.chip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chip.on{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 12px 24px -14px rgba(23,36,64,.8)}
+.chip.on small{color:var(--gold-hi)}
+.inc{margin-top:26px;padding-top:22px;border-top:1.5px dashed rgba(23,36,64,.16)}
+.inc h4{font-size:15px;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:10px}
+.count{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--deep);background:linear-gradient(150deg,var(--gold-hi),var(--gold));padding:4px 10px;border-radius:999px}
+.inc ul{margin-top:12px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.inc li{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600}
+.chk{flex:none;width:22px;height:22px;border-radius:50%;background:var(--dark);display:grid;place-items:center}
+.chk svg{width:12px;height:12px}
+.result{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:36px;color:#fff;display:flex;flex-direction:column;
+        background:linear-gradient(140deg,var(--deep),var(--dark) 50%,var(--mid));box-shadow:inset 0 1.5px 0 rgba(255,194,77,.55),0 40px 70px -30px rgba(14,23,41,.7)}
+.result::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.05)}
+.result .k{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);background:rgba(255,176,32,.15);padding:7px 14px;border-radius:999px}
+.result .om{margin-top:22px;font-size:16px;color:var(--mint);font-weight:600}
+.result .om b{color:#fff;font-size:22px;display:block;margin-top:2px;letter-spacing:-.01em}
+.result .amt{margin-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.result .amt em{font-style:normal;font-size:24px;font-weight:700;color:var(--gold-hi)}
+.result .amt b{font-size:clamp(48px,6vw,68px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.result .amt span{font-size:20px;font-weight:700;color:var(--gold-hi)}
+.tierbar{margin-top:22px;display:flex;align-items:flex-end;gap:6px;height:40px}
+.tierbar i{flex:1;max-width:22px;border-radius:5px;background:rgba(255,255,255,.14);transition:background .4s,transform .4s var(--spring)}
+.tierbar i.on{background:rgba(255,255,255,.45)}
+.tierbar i.cur{background:linear-gradient(var(--gold-hi),var(--gold-lo));transform:scaleY(1.08)}
+.result .acts{margin-top:auto;padding-top:28px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.result .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.result .btn-ghost:hover{background:rgba(255,255,255,.14)}
+.sticker{position:absolute;right:28px;top:28px;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;rotate:-10deg;z-index:1;
+         background:linear-gradient(150deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));color:var(--deep);box-shadow:0 16px 30px -12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35);
+         animation:wiggle 5s ease-in-out infinite}
+.sticker b{display:block;font-size:28px;font-weight:800;line-height:1}
+.sticker span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@keyframes wiggle{0%,100%{rotate:-10deg}50%{rotate:-2deg;scale:1.04}}
+.bump{animation:bump .5s var(--spring)}
+@keyframes bump{0%{transform:scale(.92);opacity:.4}100%{transform:none;opacity:1}}
+
+/* ---------- jasa satuan ---------- */
+.jasa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.jasa{display:flex;align-items:center;gap:14px;padding:18px 18px 18px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);
+      text-align:left;transition:all .3s var(--ease)}
+.jasa:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 20px 34px -22px rgba(14,23,41,.5)}
+.jasa .n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--dark);color:var(--gold-hi);display:grid;place-items:center;font-size:13px;font-weight:800}
+.jasa .t{flex:1;min-width:0}
+.jasa .t b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
+.jasa .t small{display:block;margin-top:3px;font-size:14px;font-weight:800;color:var(--dark)}
+.jasa .t small i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.jasa .go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mint);display:grid;place-items:center;transition:all .3s var(--ease)}
+.jasa .go svg{width:16px;height:16px}
+.jasa:hover .go{background:var(--gold);transform:rotate(-45deg)}
+
+/* ---------- syarat & cara kerja ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:var(--paper);border:1.5px solid rgba(255,176,32,.45);border-radius:var(--r-lg);padding:32px;box-shadow:var(--shadow)}
+.panel h3{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--dark);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.panel p.sm{margin-top:6px;color:var(--muted);font-weight:500}
+.docs{margin-top:20px;list-style:none;display:flex;flex-direction:column}
+.docs li{display:flex;align-items:center;gap:14px;padding:12px 0;font-weight:700;font-size:16px}
+.docs li+li{border-top:1px solid var(--line)}
+.docs .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--dark);color:var(--gold-hi);display:grid;place-items:center;font-size:12px;font-weight:800}
+.docs small{font-weight:600;color:var(--muted);font-style:italic}
+.docs .cond{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);background:var(--mint);padding:4px 9px;border-radius:999px}
+.steps{margin-top:22px;list-style:none;display:flex;flex-direction:column;gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--gold),rgba(255,176,32,.15))}
+.steps li{position:relative;display:flex;gap:18px;padding:12px 0}
+.steps .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--dark);color:var(--gold-hi);display:grid;place-items:center;font-weight:800;font-size:18px;
+          box-shadow:0 0 0 6px var(--paper)}
+.steps b{display:block;font-size:17px;font-weight:800;color:var(--dark);margin-top:3px}
+.steps span{display:block;font-size:15px;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* ---------- CTA akhir & footer ---------- */
+.final{padding:40px 0 110px}
+.final .box{position:relative;overflow:hidden;border-radius:36px;padding:64px 48px;text-align:center;color:#fff;
+            background:linear-gradient(140deg,var(--deep),var(--dark) 55%,var(--mid));box-shadow:inset 0 1.5px 0 rgba(255,194,77,.55),0 50px 90px -40px rgba(14,23,41,.8)}
+.final .box>*{z-index:1}
+.final .box::before{z-index:1;content:"";position:absolute;width:520px;height:520px;left:-180px;top:-260px;border-radius:50%;border:70px solid rgba(255,255,255,.04)}
+.final .box::after{content:"";position:absolute;width:380px;height:380px;right:-120px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,77,.25),transparent 70%)}
+.final h2{position:relative;font-size:clamp(30px,4.4vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.035em}
+.final h2 em{font-style:normal;color:var(--gold-hi)}
+.final p{position:relative;margin:16px auto 0;max-width:560px;color:var(--mint);font-size:18px;font-weight:500}
+.final .btn{position:relative;margin-top:30px}
+.final .num{position:relative;margin-top:16px;font-size:15px;color:var(--mint);font-weight:600}
+footer{padding:36px 0 120px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .container{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:30px;width:auto}
+
+/* ---------- tombol WA mengambang ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:45;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+     background:var(--dark);box-shadow:0 18px 34px -12px rgba(14,23,41,.7);transition:transform .3s var(--spring)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px;position:relative;z-index:1}
+.fab::before,.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ring 2.4s var(--ease) infinite}
+.fab::after{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.fab .tip{position:absolute;right:74px;white-space:nowrap;background:#fff;color:var(--dark);font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;
+          box-shadow:0 14px 28px -14px rgba(14,23,41,.5);opacity:0;transform:translateX(8px);transition:all .3s var(--ease);pointer-events:none}
+.fab:hover .tip{opacity:1;transform:none}
+/* bar CTA bawah di HP */
+.mbar{display:none}
+
+/* ---------- pop-up (modal desktop / bottom sheet HP) ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;visibility:hidden}
+.modal.open{visibility:visible}
+.modal .bd{position:absolute;inset:0;background:rgba(10,16,30,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s var(--ease)}
+.modal.open .bd{opacity:1}
+.sheet{position:relative;width:100%;max-width:760px;max-height:min(88vh,900px);display:flex;flex-direction:column;background:var(--paper);border-radius:32px;
+       box-shadow:0 60px 120px -40px rgba(0,0,0,.55);overflow:hidden;opacity:0;transform:translateY(30px) scale(.94);transition:opacity .35s var(--ease),transform .5s var(--spring)}
+.modal.open .sheet{opacity:1;transform:none}
+.sh-head{position:relative;padding:30px 32px 22px;background:linear-gradient(140deg,var(--deep),var(--dark) 55%,var(--mid));color:#fff}
+.sh-head .eb{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.sh-head h3{margin-top:6px;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.15;padding-right:48px}
+.sh-head p{margin-top:6px;color:var(--mint);font-weight:500}
+.x{position:absolute;right:20px;top:20px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:all .3s var(--ease)}
+.x:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
+.x svg{width:20px;height:20px}
+.sh-body{flex:1;overflow:auto;padding:24px 32px 28px;overscroll-behavior:contain}
+.sh-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px;border-top:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.sh-foot .p i{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sh-foot .p b{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--dark)}
+.sh-foot .p b em{font-style:normal;font-size:16px;color:var(--gold-text);margin-right:3px}
+.sh-foot .p b span{font-size:15px;color:var(--text2);margin-left:3px}
+/* isi pop-up muncul bertahap */
+.modal.open .sh-body>*{animation:up .6s var(--ease) both}
+.modal.open .sh-body>*:nth-child(2){animation-delay:.06s}.modal.open .sh-body>*:nth-child(3){animation-delay:.12s}
+.modal.open .sh-body>*:nth-child(4){animation-delay:.18s}.modal.open .sh-body>*:nth-child(5){animation-delay:.24s}
+.tabs{display:flex;gap:6px;padding:5px;background:var(--mint2);border-radius:999px;position:relative;margin-bottom:20px}
+.tabs button{flex:1;position:relative;z-index:1;padding:11px 10px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--muted);transition:color .3s}
+.tabs button.on{color:var(--dark)}
+.tabs .pill{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:999px;background:#fff;box-shadow:0 6px 16px -8px rgba(14,23,41,.4);transition:left .45s var(--spring),width .45s var(--spring)}
+.tabpane{display:none}
+.tabpane.on{display:block;animation:up .45s var(--ease)}
+.grp{margin-bottom:18px}
+.grp h5{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--dark);margin-bottom:10px}
+.grp h5 .gi{width:30px;height:30px;border-radius:9px;background:var(--dark);display:grid;place-items:center}
+.grp h5 .gi svg{width:16px;height:16px}
+.list2{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+.list1{list-style:none;display:flex;flex-direction:column}
+.list2 li,.list1 li{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:600;line-height:1.4}
+.list1 li{padding:11px 0}
+.list1 li+li{border-top:1px solid var(--line)}
+.list1 .n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--dark);color:var(--gold-hi);display:grid;place-items:center;font-size:12px;font-weight:800}
+.mark{background:linear-gradient(transparent 58%,rgba(255,194,77,.38) 58%,rgba(255,194,77,.38) 90%,transparent 90%);padding:0 2px}
+.opt{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);background:var(--mint);padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.mchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.mchips .chip{padding:10px 6px;font-size:13.5px}
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.aud div{border:1.5px solid rgba(255,176,32,.45);border-radius:16px;padding:14px}
+.aud b{display:block;font-weight:800;color:var(--dark)}
+.aud span{font-size:13.5px;color:var(--muted);font-weight:500}
+.plist{list-style:none}
+.plist li{display:flex;align-items:center;gap:14px;padding:13px 0}
+.plist li+li{border-top:1px solid var(--line)}
+.plist .nm{flex:1}
+.plist .nm b{display:block;font-weight:700;font-size:15.5px}
+.plist .nm small{display:flex;align-items:center;gap:6px;color:var(--text2);font-weight:600;font-size:13px;margin-top:2px}
+.plist .nm small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.plist .pp{text-align:right;line-height:1.15}
+.plist .pp i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.plist .pp b{font-size:17px;font-weight:800;color:var(--dark);white-space:nowrap}
+.plist .pp b em{font-style:normal;font-size:12px;color:var(--gold-text);margin-right:2px}
+.plist .ask{font-size:12.5px;font-weight:800;color:var(--deep);background:linear-gradient(150deg,var(--gold-hi),var(--gold));padding:5px 11px;border-radius:999px;white-space:nowrap}
+.plist .wa{flex:none;width:38px;height:38px;border-radius:50%;background:var(--dark);display:grid;place-items:center;transition:transform .3s var(--spring)}
+.plist .wa:hover{transform:scale(1.1)}
+.plist .wa svg{width:18px;height:18px}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.channels div{border:1.5px solid rgba(255,176,32,.45);border-radius:18px;padding:18px;text-align:center}
+.channels .ci{width:48px;height:48px;margin:0 auto 10px;border-radius:14px;background:var(--dark);display:grid;place-items:center}
+.channels .ci svg{width:24px;height:24px}
+.channels b{font-weight:800;color:var(--dark)}
+.note{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--mint2);color:var(--text2);font-weight:600;font-size:14.5px}
+
+/* ---------- responsif ---------- */
+@media (max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .jasa-grid{grid-template-columns:repeat(2,1fr)}
+  .nav .links{display:none}
+}
+@media (max-width:860px){
+  section{padding:72px 0}
+  .hero{padding:80px 0 70px;margin-top:-64px}
+  .photo-bg.light::after{background:
+    linear-gradient(180deg,rgba(250,248,242,.55) 0%,rgba(250,248,242,.92) 35%,rgba(250,248,242,.92) 70%,var(--cream) 100%)}
+  .hero .container,.price-wrap,.two{grid-template-columns:1fr}
+  .stage{margin-top:8px}
+}
+@media (max-width:600px){
+  .container{padding:0 18px}
+  .nav .container{height:64px}
+  .nav .logo img{height:32px}
+  .nav .btn{display:none}
+  .hero h1{font-size:40px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .igpost{border-radius:22px}
+  .svc-grid,.jasa-grid{grid-template-columns:1fr}
+  .chips{grid-template-columns:repeat(3,1fr)}
+  .chip{font-size:13.5px;padding:10px 6px}
+  .inc ul,.list2{grid-template-columns:1fr}
+  .omzet-box,.result,.panel{padding:24px}
+  .sticker{width:92px;height:92px;right:18px;top:18px}
+  .sticker b{font-size:22px}
+  .sticker span{font-size:9.5px;letter-spacing:.06em}
+  .final .box{padding:48px 22px;border-radius:28px}
+  .fab{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+        background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -10px 30px -18px rgba(14,23,41,.5);
+        transform:translateY(110%);transition:transform .4s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:14px 12px;font-size:15px}
+  /* pop-up jadi bottom sheet */
+  .modal{padding:0;place-items:end stretch}
+  .sheet{max-width:none;max-height:92vh;border-radius:28px 28px 0 0;transform:translateY(100%)}
+  .modal.open .sheet{transform:none}
+  .sh-head{padding:26px 22px 18px}
+  .sh-head::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:rgba(255,255,255,.35)}
+  .sh-body{padding:20px 20px 24px}
+  .sh-foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
+  .sh-foot .btn{flex:1}
+  .mchips{grid-template-columns:repeat(3,1fr)}
+  .aud,.channels{grid-template-columns:1fr}
+  /* --- presisi mobile --- */
+  section{padding:56px 0}
+  .hero .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+  .hero .trust b{font-size:26px}
+  .hero .trust span{font-size:12px;letter-spacing:.04em;line-height:1.3}
+  .chip{white-space:nowrap;font-size:13.5px;padding:10px 4px;letter-spacing:-.01em}
+  .result .amt{gap:8px}
+  .result .amt em{font-size:20px}
+  .result .amt b{font-size:clamp(38px,12vw,48px)}
+  .result .amt span{font-size:17px}
+  .result .acts .btn{flex:1 1 100%}
+  .docs li{flex-wrap:wrap;row-gap:6px}
+  .docs li>span:nth-child(2){flex:1 1 150px}
+  .docs .cond{white-space:nowrap;margin-left:44px}
+}
+@media (max-width:380px){
+  .container{padding:0 16px}
+  .hero h1{font-size:36px}
+  .omzet-box,.result,.panel{padding:20px}
+  .chip{font-size:12.5px}
+  .hero .trust b{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- gradasi amber untuk sapuan judul -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="goldStroke" x1="0" x2="1"><stop offset="0" stop-color="#D88A00"/><stop offset=".55" stop-color="#FFC24D"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="LancarPajak"><img src="assets/logo.svg" alt="LancarPajak" width="160" height="38"></a>
+    <nav class="links">
+      <a href="#layanan">Layanan</a><a href="#harga">Harga Paket</a><a href="#jasa">Jasa Satuan</a><a href="#syarat">Persyaratan</a>
+    </nav>
+    <a class="btn btn-wa" data-wa="umum" href="#"><span class="ic" data-icon="wa"></span>Konsultasi <b>Gratis</b></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="photo-bg light"><img src="assets/bg-hero.jpg" alt="" fetchpriority="high" style="object-position:60% 50%"></div>
+    <div class="container">
+      <div class="stagger">
+        <span class="tag"><i></i>Jasa Akuntansi & Perpajakan</span>
+        <h1>Urusan Pajak & Akuntansi, Jadi <em class="hl" id="heroHl">Lancar<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 16 C120 4 280 2 396 8"/></svg></em></h1>
+        <p class="lead">Untuk <b>badan usaha</b> dan <b>orang pribadi</b>. Laporan keuangan rapi, pajak terlapor tepat waktu, dan bisa konsultasi gratis dulu via WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn btn-wa shine" data-wa="umum" href="#"><span class="ic" data-icon="wa"></span>Konsultasi <b>Gratis</b></a>
+          <a class="btn btn-ghost" href="#layanan">Lihat Layanan</a>
+        </div>
+        <div class="trust">
+          <div><b data-count="15">15</b><span>Layanan / paket</span></div>
+          <div><b data-count="9">9</b><span>Pilihan paket</span></div>
+          <div><b><em>Rp</em>0</b><span>Biaya konsultasi</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="igpost pop-in" aria-label="Contoh postingan Instagram @lancarpajak">
+          <div class="ig-top">
+            <div class="ig-av"><span><img src="assets/avatar.png" alt="LancarPajak" width="160" height="160"></span></div>
+            <div class="ig-name"><b>lancarpajak <span data-icon="verified" data-c="#172440" style="width:14px;height:14px"></span></b><small>Jasa Akuntansi &amp; Perpajakan</small></div>
+            <div class="ig-more"><i></i><i></i><i></i></div>
+          </div>
+          <div class="ig-media" id="igMedia">
+            <div class="ig-track" id="igTrack"></div>
+            <span class="ig-count" id="igCount"></span>
+            <button class="ig-nav prev" id="igPrev" type="button" aria-label="Sebelumnya"><span data-icon="arrow" data-c="#172440" style="width:15px;height:15px"></span></button>
+            <button class="ig-nav next" id="igNext" type="button" aria-label="Berikutnya"><span data-icon="arrow" data-c="#172440" style="width:15px;height:15px"></span></button>
+          </div>
+          <div class="ig-act">
+            <span class="heart" id="igHeart" data-icon="heart" data-c="#172440" style="width:25px;height:25px"></span>
+            <span data-icon="comment" data-c="#172440" style="width:25px;height:25px"></span>
+            <span data-icon="send" data-c="#172440" style="width:25px;height:25px"></span>
+            <div class="ig-dots" id="igDots"></div>
+            <span data-icon="save" data-c="#172440" style="width:25px;height:25px"></span>
+          </div>
+          <div class="ig-cap"><b>lancarpajak</b> <span id="igCap"></span> <em>#LancarPajak</em><small>Geser untuk lihat feed lainnya</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div></div>
+
+  <!-- ===== LAYANAN ===== -->
+  <section id="layanan">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag"><i></i>Layanan Kami</span>
+        <h2 class="h2">Pilih layanan sesuai <em class="hl">kebutuhanmu<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 16 C120 4 280 2 396 8"/></svg></em></h2>
+        <p class="lead">Klik kartu untuk melihat detail layanan, harga, dan apa saja yang kamu dapat.</p>
+      </div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== HARGA PAKET ===== -->
+  <section id="harga" class="pricing">
+    <div class="photo-bg soft"><img src="assets/bg-harga.jpg" alt="" loading="lazy" style="object-position:30% 40%"></div>
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag"><i></i>Paket Badan Usaha</span>
+        <h2 class="h2">Harga sesuai <em class="hl">omzet tahunan<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 16 C120 4 280 2 396 8"/></svg></em></h2>
+        <p class="lead">Pilih omzet usahamu, harga paket langsung muncul. Semua paket berisi <b>15 layanan</b> dengan kontrak 1 tahun.</p>
+      </div>
+      <div class="price-wrap">
+        <div class="omzet-box reveal">
+          <h3>Omzet usaha per tahun</h3>
+          <p class="hint">Ketuk salah satu untuk melihat harganya</p>
+          <div class="chips" id="chips" role="radiogroup" aria-label="Pilih omzet"></div>
+          <div class="inc">
+            <h4>Yang didapatkan <span class="count">15 layanan</span></h4>
+            <ul id="incList"></ul>
+          </div>
+        </div>
+        <div class="result reveal" data-d="1" aria-live="polite">
+          <div class="sticker"><div><b>FREE</b><span>Konsultasi</span></div></div>
+          <span class="k">Kontrak 1 tahun</span>
+          <div class="om">Paket untuk omzet<b id="rOmzet"></b></div>
+          <div class="amt"><em>Rp</em><b id="rHarga"></b><span>/bulan</span></div>
+          <div class="tierbar" id="tierbar"></div>
+          <div class="acts">
+            <a class="btn btn-gold" id="rWa" href="#"><span data-icon="wa" data-c="#0E1729" style="width:20px;height:20px"></span>Konsultasi paket ini</a>
+            <button class="btn btn-ghost" id="rDetail" type="button">Lihat detail</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JASA SATUAN ===== -->
+  <section id="jasa">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag"><i></i>Selain SPT & Konsultasi</span>
+        <h2 class="h2">Layanan pajak <em class="hl">lainnya<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 16 C120 4 280 2 396 8"/></svg></em></h2>
+        <p class="lead">Bisa dipesan satuan. Klik salah satu untuk langsung tanya via WhatsApp.</p>
+      </div>
+      <div class="jasa-grid" id="jasaGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== SYARAT & CARA KERJA ===== -->
+  <section id="syarat" style="padding-top:20px">
+    <div class="container two">
+      <div class="panel reveal">
+        <h3>Persyaratan dokumen <span class="count">9 dokumen</span></h3>
+        <p class="sm">Siapkan dokumen berikut untuk memulai layanan akuntansi & perpajakan badan usaha.</p>
+        <ul class="docs" id="docs"></ul>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3>Cara mulai</h3>
+        <p class="sm">Empat langkah sederhana, semuanya bisa lewat WhatsApp.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Konsultasi gratis</b><span>Ceritakan kebutuhan pajak & akuntansimu via WhatsApp.</span></div></li>
+          <li><span class="n">2</span><div><b>Pilih layanan</b><span>Paket bulanan sesuai omzet, SPT Tahunan OP, atau jasa satuan.</span></div></li>
+          <li><span class="n">3</span><div><b>Kirim dokumen</b><span>Siapkan dokumen sesuai daftar persyaratan.</span></div></li>
+          <li><span class="n">4</span><div><b>Kami kerjakan</b><span>Laporan disusun, pajak dihitung dan dilaporkan sesuai aturan.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA AKHIR ===== -->
+  <section class="final">
+    <div class="container">
+      <div class="box reveal">
+        <div class="photo-bg dark"><img src="assets/bg-cta.jpg" alt="" loading="lazy" style="object-position:30% 50%"></div>
+        <h2>Bingung mulai dari mana?<br><em>Konsultasi dulu, gratis.</em></h2>
+        <p>Chat tim LancarPajak via WhatsApp. Kami bantu pilih layanan yang paling pas untuk usahamu.</p>
+        <a class="btn btn-gold shine" data-wa="umum" href="#"><span data-icon="wa" data-c="#0E1729" style="width:22px;height:22px"></span>Chat via WhatsApp</a>
+        <div class="num" id="waNum"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <img src="assets/logo.svg" alt="LancarPajak" width="126" height="30">
+    <span>© <span id="yr"></span> LancarPajak · Jasa Akuntansi & Perpajakan</span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="umum" href="#" aria-label="Chat WhatsApp"><span class="tip">Konsultasi gratis</span><span data-icon="wa" data-c="#FFC24D" style="width:30px;height:30px"></span></a>
+<div class="mbar" id="mbar">
+  <a class="btn btn-wa" data-wa="umum" href="#"><span class="ic" data-icon="wa"></span>Konsultasi <b>Gratis</b></a>
+</div>
+
+<!-- pop-up -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="bd" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sh-head">
+      <div class="eb" id="mEb"></div>
+      <h3 id="mTitle"></h3>
+      <p id="mSub"></p>
+      <button class="x" data-close aria-label="Tutup"><span data-icon="x" data-c="#fff" style="width:20px;height:20px"></span></button>
+    </div>
+    <div class="sh-body" id="mBody"></div>
+    <div class="sh-foot" id="mFoot"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   KONFIGURASI: ubah di sini
+   ========================================================================= */
+const CONFIG = {
+  WA_NUMBER: "6289507704211",   // 0895-0770-4211 dalam format internasional (tanpa +, tanpa 0 di depan)
+  PIXEL_ID: "",                  // ID Meta Pixel dari Events Manager, mis. "123456789012345". Kosong = pixel tidak dimuat.
+  REF_IN_MESSAGE: true,          // tambahkan kode sumber iklan (utm) di akhir pesan WA → mudah tahu chat datang dari iklan mana
+  CURRENCY: "IDR"
+};
+
+/* =========================================================================
+   DATA LAYANAN (sama dengan feed Instagram)
+   ========================================================================= */
+const TIERS = [
+  { omzet: "< 2,5 M",       label: "Kurang dari 2,5 M",  harga: 800000 },
+  { omzet: "2,5 – 5 M",     label: "2,5 M – 5 M",        harga: 1300000 },
+  { omzet: "5 – 7,5 M",     label: "5 M – 7,5 M",        harga: 1800000 },
+  { omzet: "7,5 – 10 M",    label: "7,5 M – 10 M",       harga: 2300000 },
+  { omzet: "10 – 12,5 M",   label: "10 M – 12,5 M",      harga: 2800000 },
+  { omzet: "12,5 – 15 M",   label: "12,5 M – 15 M",      harga: 3300000 },
+  { omzet: "15 – 17,5 M",   label: "15 M – 17,5 M",      harga: 3800000 },
+  { omzet: "17,5 – 20 M",   label: "17,5 M – 20 M",      harga: 4300000 },
+  { omzet: "> 20 M",        label: "Lebih dari 20 M",    harga: 4500000 }
+];
+const PAKET_GROUPS = [
+  { name: "Akuntansi", icon: "book", items: ["Jurnal Keuangan","Buku Besar","Jurnal Penyesuaian","Buku Besar Pembantu","Laporan Neraca Keuangan","Laporan Laba / Rugi","Laporan Arus Kas","Rekonsiliasi Bank"] },
+  { name: "Perpajakan", icon: "doc", items: ["Pengelolaan Pajak Seluruh Jenis","Faktur Pajak (PKP)","Pelaporan PPh & PPN","SPT Bulanan","Drafting SPT Badan (Tahunan)","Tax Planning","BPE SPT"] }
+];
+const FASILITAS_COMMON = [
+  "Memastikan <span class='mark'>pelaporan tepat waktu</span> sesuai aturan yang berlaku",
+  "<span class='mark'>Mengumpulkan & memeriksa data</span>: kelengkapan dan kewajaran sebelum dihitung dan diolah",
+  "<span class='mark'>Menghitung pajak tahunan</span>",
+  "<span class='mark'>Menghitung koreksi fiskal</span>",
+  "Membuat <span class='mark'>laporan keuangan fiskal</span> setelah koreksi fiskal",
+  "<span class='mark'>Penginputan SPT Tahunan</span> via Coretax",
+  "<span class='mark'>Konsultasi</span> via chat, email, dan Zoom (online/offline)"
+];
+const FASILITAS_BADAN = [
+  "<span class='mark'>Penyusunan laporan keuangan</span> (Laba Rugi, Neraca, Arus Kas) secara akurat",
+  "<span class='mark'>Analisis bisnis</span> dan laporan keuangan <span class='opt'>Opsional</span>",
+  ...FASILITAS_COMMON
+];
+const SYARAT = [
+  { n: "Mutasi Rekening Bank" }, { n: "Rekap Pengeluaran" }, { n: "Rekap Pemasukan" },
+  { n: "Rekap AP", d: "Account Payable" }, { n: "Rekap AR", d: "Account Receivable" },
+  { n: "Daftar Aset Perusahaan" }, { n: "Daftar Gaji Karyawan" }, { n: "Rekap Pajak Perusahaan" },
+  { n: "Stok Perusahaan", c: "Jika perusahaan dagang" }
+];
+const OP = {
+  harga: 300000,
+  audience: [
+    { name: "Karyawan", desc: "Penghasilan dari gaji pemberi kerja" },
+    { name: "Freelancer", desc: "Penghasilan dari proyek & jasa lepas" },
+    { name: "Wiraswasta", desc: "Penghasilan dari usaha pribadi" }
+  ],
+  outputs: ["<span class='mark'>SPT Tahunan Orang Pribadi</span> yang telah dilaporkan", "<span class='mark'>ID Billing</span>",
+            "<span class='mark'>Bukti Penerimaan Elektronik</span> (BPE)", "<span class='mark'>Softcopy kertas kerja</span> perhitungan SPT Tahunan OP"]
+};
+const JASA = [  // harga null = Hubungi Kami; from = "Mulai"
+  { n: "Pendaftaran NPWP", h: 500000 },
+  { n: "Permohonan PKP", h: 1500000, from: 1, note: "Termasuk analisa, konsultasi & strategi penyelesaian" },
+  { n: "Pindah KPP (Jawa Timur)", h: 1750000, from: 1 },
+  { n: "Pindah KPP (Luar Jawa Timur)", h: 2000000, from: 1 },
+  { n: "Permohonan EFIN", h: null },
+  { n: "Tax Opinion", h: 3500000, from: 1 },
+  { n: "Pembuatan Akun Coretax", h: 250000 },
+  { n: "Sertifikat Elektronik Coretax", h: 250000 },
+  { n: "Pendaftaran NPPN", h: 250000 },
+  { n: "Pengajuan S-Ket PP 55", h: 500000 },
+  { n: "Pembuatan ID Billing", h: 100000 },
+  { n: "Pengajuan Non Efektif", h: 1500000, from: 1 },
+  { n: "Surat Tanggapan SP2DK", h: 3500000, from: 1, note: "Termasuk analisa, konsultasi & strategi penyelesaian" },
+  { n: "Tax Review", h: 2500000, from: 1 },
+  { n: "Tax Planning", h: 2500000, from: 1 }
+];
+const SERVICES = [
+  { key: "badan", hero: true, badge: "9 paket", icon: "building", eb: "Badan Usaha", title: "Paket Akuntansi & Perpajakan",
+    points: ["15 layanan akuntansi & pajak", "Harga sesuai omzet tahunan", "Kontrak 1 tahun"], from: 800000, per: "/bulan" },
+  { key: "op", icon: "person", eb: "Orang Pribadi", title: "SPT Tahunan Orang Pribadi",
+    points: ["Karyawan, freelancer & wiraswasta", "Input SPT via Coretax", "Dapat BPE & kertas kerja"], from: 300000 },
+  { key: "jasa", icon: "docs", eb: "Jasa Satuan", title: "Layanan Pajak Lainnya",
+    points: ["NPWP, PKP, EFIN & Pindah KPP", "Coretax, SP2DK & Tax Planning", "15 jasa, bisa pesan satuan"], from: 100000 },
+  { key: "konsultasi", icon: "chat", eb: "Konsultasi", title: "Konsultasi Pajak",
+    points: ["Via chat, email & Zoom", "Online maupun offline", "Untuk badan usaha & pribadi"], free: true }
+];
+
+/* =========================================================================
+   IKON (SVG inline, tanpa file luar)
+   ========================================================================= */
+const P = {
+  wa: '<path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5zM12 21.6a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z" fill="currentColor" stroke="none"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  doccheck: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  building: '<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3"/><path d="M2 21h20"/>',
+  person: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21"/>',
+  docs: '<path d="M8 7V4h9l3 3v11h-3"/><path d="M13 8H4v12h13V11z"/><path d="M7 14h7M7 17h5"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>',
+  book: '<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7M8 12h5"/>',
+  doc: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  avatar: '<path d="M8 4h4.5l-3 11H17l-1.4 5H4z" fill="#FFC24D" stroke="none"/>',
+  verified: '<path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="currentColor" stroke="none"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2.2"/>',
+  heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
+  comment: '<path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.6A8.5 8.5 0 1 1 20.5 12z"/>',
+  send: '<path d="M21.5 3L10 14.5"/><path d="M21.5 3l-7 18-4.5-6.5L3 10z"/>',
+  save: '<path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>'
+};
+// ukuran ikon diatur CSS tiap komponen; color = warna untuk ikon yang pakai fill (WhatsApp)
+const icon = (name, color = "#FFC24D", sw = 2) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" color="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
+// isi elemen ber-atribut data-icon (yang ditulis langsung di HTML)
+function paintIcons(root = document) {
+  root.querySelectorAll("[data-icon]").forEach(el => {
+    if (el.dataset.painted) return;
+    const boxed = el.classList.contains("m-ic") || el.classList.contains("ic");
+    el.innerHTML = icon(el.dataset.icon, el.dataset.c || (boxed ? "#0E1729" : "#FFC24D"));
+    const svg = el.firstChild;
+    svg.style.width = svg.style.height = boxed ? "55%" : "100%";
+    if (!boxed) el.style.cssText += ";display:inline-block;flex:none" + (el.style.width ? "" : ";width:20px;height:20px");
+    el.dataset.painted = 1;
+  });
+}
+
+/* =========================================================================
+   UTIL: format rupiah, atribusi iklan (UTM), Meta Pixel, link WhatsApp
+   ========================================================================= */
+const rp = n => n.toLocaleString("id-ID");
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+
+// simpan UTM & fbclid dari iklan supaya tetap ada walau pengunjung pindah-pindah section
+const ATTR_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"];
+const attr = (() => {
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem("lp_attr") || "{}"); } catch (e) {}
+  ATTR_KEYS.forEach(k => { if (params.get(k)) saved[k] = params.get(k); });
+  try { sessionStorage.setItem("lp_attr", JSON.stringify(saved)); } catch (e) {}
+  return saved;
+})();
+
+// Meta Pixel: hanya dimuat kalau PIXEL_ID diisi
+if (CONFIG.PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.PIXEL_ID);
+  fbq('track', 'PageView');
+}
+function track(event, data = {}, custom = false) {
+  if (window.fbq) fbq(custom ? "trackCustom" : "track", event, data);
+  if (window.gtag) gtag("event", event, data);            // otomatis ikut kalau nanti pasang Google Analytics
+  (window.dataLayer = window.dataLayer || []).push({ event: "lp_" + event, ...data });   // untuk Google Tag Manager
+}
+
+// pesan WA per konteks
+function waText(ctx) {
+  let msg;
+  switch (ctx.type) {
+    case "tier": msg = `Halo LancarPajak, saya tertarik Paket Akuntansi & Perpajakan Badan Usaha untuk omzet ${ctx.tier.label} (Rp${rp(ctx.tier.harga)}/bulan). Boleh konsultasi dulu?`; break;
+    case "badan": msg = "Halo LancarPajak, saya mau tanya Paket Akuntansi & Perpajakan untuk badan usaha."; break;
+    case "op": msg = `Halo LancarPajak, saya mau pakai jasa SPT Tahunan Orang Pribadi (mulai Rp${rp(OP.harga)}). Boleh konsultasi dulu?`; break;
+    case "jasa": msg = `Halo LancarPajak, saya mau tanya jasa ${ctx.jasa.n}${ctx.jasa.h ? ` (${ctx.jasa.from ? "mulai " : ""}Rp${rp(ctx.jasa.h)})` : ""}.`; break;
+    case "jasaAll": msg = "Halo LancarPajak, saya mau tanya layanan pajak lainnya."; break;
+    default: msg = "Halo LancarPajak, saya mau konsultasi gratis soal pajak & akuntansi.";
+  }
+  if (CONFIG.REF_IN_MESSAGE && (attr.utm_campaign || attr.utm_source)) {
+    msg += `\n\n(Ref: ${[attr.utm_source, attr.utm_campaign, attr.utm_content].filter(Boolean).join(" / ")})`;
+  }
+  return msg;
+}
+function waLink(ctx) { return `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(waText(ctx))}`; }
+function waInfo(ctx) {
+  const map = { tier: [`Paket ${ctx.tier?.label}`, "Paket Badan Usaha", ctx.tier?.harga], badan: ["Paket Badan Usaha", "Paket Badan Usaha"],
+                op: ["SPT Tahunan OP", "SPT Tahunan OP", OP.harga], jasa: [ctx.jasa?.n, "Jasa Satuan", ctx.jasa?.h], jasaAll: ["Layanan Pajak Lainnya", "Jasa Satuan"] };
+  const [name, cat, value] = map[ctx.type] || ["Konsultasi Gratis", "Konsultasi"];
+  return { content_name: name, content_category: cat, ...(value ? { value, currency: CONFIG.CURRENCY } : {}) };
+}
+// semua klik WA dicatat sebagai Contact + Lead (pilih salah satu sebagai konversi di Ads Manager)
+function onWaClick(ctx, el) {
+  el.href = waLink(ctx);                     // pastikan link terbaru (utm, tier) saat diklik
+  const info = waInfo(ctx);
+  track("Contact", info);
+  track("Lead", info);
+}
+function bindWa(el, ctxFn) {
+  el.addEventListener("click", () => onWaClick(ctxFn(), el));
+  el.href = waLink(ctxFn());
+  el.target = "_blank"; el.rel = "noopener";
+}
+
+/* =========================================================================
+   RENDER SECTION
+   ========================================================================= */
+// marquee
+const marqueeItems = ["Laporan Keuangan","SPT Tahunan","Faktur Pajak","Coretax","NPWP","PKP","Tax Planning","SP2DK","Rekonsiliasi Bank","Pindah KPP","EFIN","Konsultasi Gratis"];
+$("#marquee").innerHTML = [...marqueeItems, ...marqueeItems].map(t => `<span>${t}</span>`).join("");
+
+// kartu layanan
+$("#svcGrid").innerHTML = SERVICES.map((s, i) => `
+  <div class="svc reveal ${s.hero ? "hero-card" : ""}" data-d="${i}" data-open="${s.key}" role="button" tabindex="0" aria-label="Detail ${s.title}" style="cursor:pointer">
+    ${s.badge ? `<span class="badge">${s.badge}</span>` : ""}
+    <span class="ic">${icon(s.icon, s.hero ? "#0E1729" : "#FFC24D")}</span>
+    <span class="eb">${s.eb}</span>
+    <h3>${s.title}</h3>
+    <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+    <span class="pr">${s.free ? `<span class="free">GRATIS</span>` : `<i>Mulai</i><b><em>Rp</em>${rp(s.from)}${s.per ? `<span>${s.per}</span>` : ""}</b>`}</span>
+    <span class="more">Lihat detail ${icon("arrow", s.hero ? "#FFC24D" : "#172440", 2.4)}</span>
+  </div>`).join("");
+
+// harga interaktif
+let curTier = 0;
+const CHECK = icon("check", "#FFC24D", 3.4);
+$("#chips").innerHTML = TIERS.map((t, i) => `<button class="chip" role="radio" data-t="${i}" type="button"><small>Paket ${i + 1}</small>${t.omzet}</button>`).join("");
+$("#incList").innerHTML = PAKET_GROUPS.flatMap(g => g.items).map(t => `<li><span class="chk">${CHECK}</span>${t}</li>`).join("");
+$("#tierbar").innerHTML = TIERS.map((_, i) => `<i style="height:${30 + i * 8.75}%"></i>`).join("");
+let tween;
+function setTier(i, fromUser) {
+  const prev = TIERS[curTier].harga; curTier = i; const t = TIERS[i];
+  document.querySelectorAll(".chip").forEach((c, k) => { c.classList.toggle("on", k === i); c.setAttribute("aria-checked", k === i); });
+  document.querySelectorAll("#tierbar i").forEach((b, k) => b.className = k === i ? "cur" : k < i ? "on" : "");
+  $("#rOmzet").textContent = t.label;
+  // angka harga "berputar" ke nilai baru
+  cancelAnimationFrame(tween); const t0 = performance.now(), dur = 650;
+  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    $("#rHarga").textContent = rp(Math.round((prev + (t.harga - prev) * e) / 1000) * 1000); if (p < 1) tween = requestAnimationFrame(step); };
+  tween = requestAnimationFrame(step);
+  $("#rOmzet").classList.remove("bump"); void $("#rOmzet").offsetWidth; $("#rOmzet").classList.add("bump");
+  $("#rWa").href = waLink({ type: "tier", tier: t });
+  if (fromUser) track("SelectTier", { content_name: `Paket ${t.label}`, value: t.harga, currency: CONFIG.CURRENCY }, true);
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setTier(+b.dataset.t, true); });
+bindWa($("#rWa"), () => ({ type: "tier", tier: TIERS[curTier] }));
+$("#rDetail").addEventListener("click", () => openModal("badan", { tier: curTier }));
+$("#rHarga").textContent = rp(TIERS[0].harga);
+setTier(0);
+
+// jasa satuan
+const priceHtml = j => j.h === null ? `<span class="ask">Hubungi Kami</span>` : `${j.from ? "<i>Mulai</i> " : ""}Rp${rp(j.h)}`;
+$("#jasaGrid").innerHTML = JASA.map((j, i) => `
+  <a class="jasa reveal" data-d="${i % 3}" data-j="${i}" href="#">
+    <span class="n">${String(i + 1).padStart(2, "0")}</span>
+    <span class="t"><b>${j.n}</b><small>${j.h === null ? "Hubungi Kami" : `${j.from ? "<i>Mulai</i>" : ""}Rp${rp(j.h)}`}</small></span>
+    <span class="go">${icon("arrow", "#172440", 2.4)}</span>
+  </a>`).join("");
+document.querySelectorAll(".jasa").forEach(a => bindWa(a, () => ({ type: "jasa", jasa: JASA[+a.dataset.j] })));
+
+// persyaratan
+$("#docs").innerHTML = SYARAT.map((s, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${s.n} ${s.d ? `<small>${s.d}</small>` : ""}</span>${s.c ? `<span class="cond">${s.c}</span>` : ""}</li>`).join("");
+
+// semua tombol WA umum
+document.querySelectorAll("[data-wa]").forEach(a => bindWa(a, () => ({ type: a.dataset.wa })));
+const local = "0" + CONFIG.WA_NUMBER.slice(2);
+$("#waNum").textContent = `WhatsApp ${local.replace(/(\d{4})(\d{4})(\d+)/, "$1-$2-$3")}`;
+$("#yr").textContent = new Date().getFullYear();
+
+/* =========================================================================
+   POP-UP DETAIL
+   ========================================================================= */
+const modal = $("#modal"), mBody = $("#mBody"), mFoot = $("#mFoot");
+let lastFocus;
+const footPrice = (amount, per, from = true) => `<div class="p"><i>${from ? "Mulai dari" : "Harga"}</i><b><em>Rp</em>${rp(amount)}${per ? `<span>${per}</span>` : ""}</b></div>`;
+const waBtn = (label, cls = "btn-gold") => `<a class="btn ${cls} shine" id="mWa" href="#">${icon("wa", cls === "btn-gold" ? "#0E1729" : "#FFC24D")}${label}</a>`;
+function tabsHtml(names) {
+  return `<div class="tabs" role="tablist">${names.map((n, i) => `<button role="tab" data-tab="${i}" class="${i ? "" : "on"}" type="button">${n}</button>`).join("")}<span class="pill"></span></div>`;
+}
+function initTabs() {
+  const tabs = mBody.querySelector(".tabs"); if (!tabs) return;
+  const pill = tabs.querySelector(".pill");
+  const move = b => { pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; };
+  requestAnimationFrame(() => move(tabs.querySelector(".on")));
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    tabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    mBody.querySelectorAll(".tabpane").forEach((p, i) => p.classList.toggle("on", i === +b.dataset.tab));
+    move(b);
+  });
+}
+const numbered = arr => `<ul class="list1">${arr.map((t, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${t}</span></li>`).join("")}</ul>`;
+
+const BUILDERS = {
+  badan({ tier = 0 } = {}) {
+    let t = Math.max(0, Math.min(8, tier));
+    const groups = PAKET_GROUPS.map(g => `<div class="grp"><h5><span class="gi">${icon(g.icon, "#FFC24D")}</span>${g.name}</h5>
+      <ul class="list2">${g.items.map(x => `<li><span class="chk">${CHECK}</span>${x}</li>`).join("")}</ul></div>`).join("");
+    const docs = `<ul class="docs" style="margin-top:0">${SYARAT.map((s, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${s.n} ${s.d ? `<small>${s.d}</small>` : ""}</span>${s.c ? `<span class="cond">${s.c}</span>` : ""}</li>`).join("")}</ul>`;
+    return {
+      eb: "Badan Usaha · Kontrak 1 tahun", title: "Paket Akuntansi & Perpajakan", sub: "Pilih omzet usahamu per tahun",
+      body: `<div class="mchips" id="mChips">${TIERS.map((x, i) => `<button class="chip ${i === t ? "on" : ""}" data-t="${i}" type="button"><small>Paket ${i + 1}</small>${x.omzet}</button>`).join("")}</div>
+             ${tabsHtml(["15 Layanan", "Fasilitas", "Persyaratan"])}
+             <div class="tabpane on">${groups}</div>
+             <div class="tabpane">${numbered(FASILITAS_BADAN)}</div>
+             <div class="tabpane">${docs}</div>`,
+      foot: () => footPrice(TIERS[t].harga, "/bulan", false) + waBtn("Konsultasi paket ini"),
+      ctx: () => ({ type: "tier", tier: TIERS[t] }),
+      after(rerenderFoot) {
+        $("#mChips").addEventListener("click", e => {
+          const b = e.target.closest(".chip"); if (!b) return; t = +b.dataset.t;
+          document.querySelectorAll("#mChips .chip").forEach((c, k) => c.classList.toggle("on", k === t));
+          rerenderFoot(); setTier(t);
+          track("SelectTier", { content_name: `Paket ${TIERS[t].label}`, value: TIERS[t].harga, currency: CONFIG.CURRENCY }, true);
+        });
+      },
+      view: () => ({ content_name: "Paket Badan Usaha", content_category: "Paket Badan Usaha", value: TIERS[t].harga, currency: CONFIG.CURRENCY })
+    };
+  },
+  op() {
+    return {
+      eb: "Pajak Perorangan", title: "SPT Tahunan Orang Pribadi", sub: "Pelaporan SPT Tahunan Pajak Penghasilan (PPh) Orang Pribadi",
+      body: `<div class="aud">${OP.audience.map(a => `<div><b>${a.name}</b><span>${a.desc}</span></div>`).join("")}</div>
+             ${tabsHtml(["Output Jasa", "Fasilitas"])}
+             <div class="tabpane on">${numbered(OP.outputs)}</div>
+             <div class="tabpane">${numbered(FASILITAS_COMMON)}</div>`,
+      foot: () => footPrice(OP.harga) + waBtn("Pesan via WhatsApp"),
+      ctx: () => ({ type: "op" }),
+      view: () => ({ content_name: "SPT Tahunan OP", content_category: "SPT Tahunan OP", value: OP.harga, currency: CONFIG.CURRENCY })
+    };
+  },
+  jasa() {
+    return {
+      eb: "Jasa Satuan · Selain SPT & Konsultasi", title: "Layanan Pajak Lainnya", sub: "Ketuk ikon WhatsApp untuk tanya jasa tertentu",
+      body: `<ul class="plist">${JASA.map((j, i) => `<li>
+               <span class="nm"><b>${j.n}</b>${j.note ? `<small>${j.note}</small>` : ""}</span>
+               <span class="pp">${j.h === null ? `<span class="ask">Hubungi Kami</span>` : `${j.from ? "<i>Mulai</i>" : ""}<b><em>Rp</em>${rp(j.h)}</b>`}</span>
+               <a class="wa" data-j="${i}" href="#" aria-label="Tanya ${j.n} via WhatsApp">${icon("wa", "#FFC24D")}</a></li>`).join("")}</ul>`,
+      foot: () => `<div class="p"><i>Mulai dari</i><b><em>Rp</em>${rp(100000)}</b></div>` + waBtn("Tanya via WhatsApp"),
+      ctx: () => ({ type: "jasaAll" }),
+      after() { mBody.querySelectorAll(".wa").forEach(a => bindWa(a, () => ({ type: "jasa", jasa: JASA[+a.dataset.j] }))); },
+      view: () => ({ content_name: "Layanan Pajak Lainnya", content_category: "Jasa Satuan" })
+    };
+  },
+  konsultasi() {
+    const ch = [["chat", "Chat", "WhatsApp"], ["mail", "Email", "Kirim pertanyaan"], ["video", "Zoom", "Online / offline"]];
+    return {
+      eb: "Konsultasi", title: "Konsultasi Pajak Gratis", sub: "Untuk badan usaha dan orang pribadi",
+      body: `<div class="channels">${ch.map(([i, a, b]) => `<div><span class="ci">${icon(i, "#FFC24D")}</span><b>${a}</b><br><span style="color:var(--muted);font-size:14px;font-weight:500">${b}</span></div>`).join("")}</div>
+             <div class="note">Ceritakan kebutuhanmu, misalnya laporan keuangan, SPT, PKP, atau surat dari kantor pajak. Kami bantu arahkan ke layanan yang paling pas.</div>`,
+      foot: () => `<div class="p"><i>Biaya</i><b>GRATIS</b></div>` + waBtn("Mulai konsultasi"),
+      ctx: () => ({ type: "umum" }),
+      view: () => ({ content_name: "Konsultasi Gratis", content_category: "Konsultasi" })
+    };
+  }
+};
+
+function openModal(key, opts) {
+  const b = BUILDERS[key]?.(opts); if (!b) return;
+  lastFocus = document.activeElement;
+  $("#mEb").textContent = b.eb; $("#mTitle").textContent = b.title; $("#mSub").textContent = b.sub;
+  mBody.innerHTML = b.body; mBody.scrollTop = 0;
+  const renderFoot = () => { mFoot.innerHTML = b.foot(); bindWa($("#mWa"), b.ctx); };
+  renderFoot();
+  b.after?.(renderFoot);
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
+  initTabs();
+  setTimeout(() => modal.querySelector(".x").focus({ preventScroll: true }), 60);
+  track("ViewContent", b.view());
+  history.replaceState(null, "", `#${key}`);
+}
+function closeModal() {
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked");
+  history.replaceState(null, "", location.pathname + location.search);
+  lastFocus?.focus?.({ preventScroll: true });
+}
+modal.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+document.addEventListener("keydown", e => {
+  if (!modal.classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "Tab") {   // jaga fokus tetap di dalam pop-up
+    const f = [...modal.querySelectorAll("button,a[href]")].filter(x => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+// geser ke bawah untuk menutup bottom sheet di HP
+(() => {
+  const head = modal.querySelector(".sh-head"), sheet = modal.querySelector(".sheet"); let y0 = null, dy = 0;
+  head.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; sheet.style.transition = "none"; }, { passive: true });
+  head.addEventListener("touchmove", e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  head.addEventListener("touchend", () => { sheet.style.transition = ""; sheet.style.transform = ""; if (dy > 110) closeModal(); y0 = null; dy = 0; });
+})();
+document.querySelectorAll("[data-open]").forEach(b => {
+  b.addEventListener("click", () => openModal(b.dataset.open));
+  b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(b.dataset.open); } });
+});
+
+/* =========================================================================
+   ANIMASI SCROLL, HEADER, BAR HP
+   ========================================================================= */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll(".hl").forEach(h => h.classList.add("in"));
+  io.unobserve(e.target);
+}), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+paintIcons();
+setTimeout(() => $("#heroHl").classList.add("in"), 500);   // sapuan amber di judul hero "tergambar" setelah teks muncul
+
+/* =========================================================================
+   CAROUSEL FEED IG DI HERO: geser otomatis, bisa di-swipe/klik
+   Ganti gambar di assets/feed/ (rasio 4:5) dan ubah daftar di bawah.
+   ========================================================================= */
+const FEED_SLIDES = [
+  { src: "assets/feed/feed-1.jpg", cap: "Semua layanan pajak & akuntansi dalam satu tempat 📌" },
+  { src: "assets/feed/feed-2.jpg", cap: "Paket badan usaha mulai Rp800.000/bulan, 15 layanan sekaligus." },
+  { src: "assets/feed/feed-3.jpg", cap: "Detail fasilitas di semua paket badan usaha." },
+  { src: "assets/feed/feed-4.jpg", cap: "SPT Tahunan Orang Pribadi mulai Rp300.000." },
+  { src: "assets/feed/feed-5.jpg", cap: "Fasilitas lengkap jasa SPT Tahunan OP." },
+  { src: "assets/feed/feed-6.jpg", cap: "Butuh NPWP, PKP, atau Coretax? Bisa pesan satuan." },
+  { src: "assets/feed/feed-7.jpg", cap: "Siapkan 9 dokumen ini untuk memulai." }
+];
+(() => {
+  const track = $("#igTrack"), media = $("#igMedia"), N = FEED_SLIDES.length;
+  track.innerHTML = FEED_SLIDES.map((f, i) =>
+    `<img src="${f.src}" alt="Feed Instagram LancarPajak ${i + 1}" width="720" height="900" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} draggable="false">`).join("");
+  $("#igDots").innerHTML = FEED_SLIDES.map(() => "<i></i>").join("");
+  const dots = [...document.querySelectorAll("#igDots i")];
+  let i = 0, timer = null, paused = false;
+  const go = k => {
+    i = (k + N) % N;
+    track.style.transform = `translateX(${-i * 100}%)`;
+    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    $("#igCount").textContent = `${i + 1}/${N}`;
+    $("#igCap").textContent = FEED_SLIDES[i].cap;
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const start = () => { if (still) return; clearInterval(timer); timer = setInterval(() => { if (!paused && !document.hidden) go(i + 1); }, 3200); };
+  go(0); start();
+  $("#igPrev").addEventListener("click", () => { go(i - 1); start(); });
+  $("#igNext").addEventListener("click", () => { go(i + 1); start(); });
+  media.addEventListener("mouseenter", () => paused = true);
+  media.addEventListener("mouseleave", () => paused = false);
+  // swipe di HP & drag di desktop
+  let x0 = null, dx = 0;
+  const down = x => { x0 = x; dx = 0; track.style.transition = "none"; paused = true; };
+  const move = x => { if (x0 === null) return; dx = x - x0; track.style.transform = `translateX(calc(${-i * 100}% + ${dx}px))`; };
+  const up = () => { if (x0 === null) return; track.style.transition = ""; x0 = null; paused = false;
+    if (Math.abs(dx) > 45) go(i + (dx < 0 ? 1 : -1)); else go(i); start(); };
+  media.addEventListener("touchstart", e => down(e.touches[0].clientX), { passive: true });
+  media.addEventListener("touchmove", e => move(e.touches[0].clientX), { passive: true });
+  media.addEventListener("touchend", up);
+  media.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && !e.target.closest("button")) down(e.clientX); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") move(e.clientX); });
+  addEventListener("pointerup", e => { if (e.pointerType === "mouse") up(); });
+  // ketuk dua kali = "suka" seperti Instagram
+  media.addEventListener("dblclick", () => { const h = $("#igHeart"); h.classList.add("pop"); h.querySelector("svg").setAttribute("fill", "#E0245E"); h.querySelector("svg").setAttribute("stroke", "#E0245E"); setTimeout(() => h.classList.remove("pop"), 300); });
+})();
+
+const nav = $("#nav"), mbar = $("#mbar");
+const bgImgs = [...document.querySelectorAll(".photo-bg img")];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const onScroll = () => {
+  const y = scrollY; nav.classList.toggle("scrolled", y > 10); mbar.classList.toggle("show", y > 520);
+  if (calm) return;
+  // parallax halus: foto latar bergerak lebih lambat dari konten
+  bgImgs.forEach(img => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    img.style.transform = `scale(1.12) translateY(${((r.top + r.height / 2) - innerHeight / 2) * -0.06}px)`;
+  });
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* =========================================================================
+   LINK LANGSUNG KE POP-UP (untuk iklan Meta)
+   ?open=badan&tier=3  |  ?open=op  |  ?open=jasa  |  ?open=konsultasi  |  atau #badan, #op, ...
+   ========================================================================= */
+(() => {
+  const key = params.get("open") || location.hash.slice(1);
+  if (!BUILDERS[key]) return;
+  const tier = Math.max(1, Math.min(9, +params.get("tier") || 1)) - 1;
+  if (key === "badan") setTier(tier);
+  setTimeout(() => openModal(key, { tier }), 450);
+})();
+</script>
+</body>
+</html>
+
+<!-- Trigger GitHub Pages redeployment -->
