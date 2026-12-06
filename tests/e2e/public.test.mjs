@@ -151,10 +151,11 @@ try {
     await b.click(`#contact-form button[type=submit]`);
     t.ok(await b.eval(`document.getElementById('contact-status').textContent.length > 5`), "validasi form kontak");
     await b.open("/alat.html", { seed: seed() });
-    t.eq(await b.eval(`document.querySelectorAll('.tool-card').length`), 4, "4 kartu peralatan");
+    t.eq(await b.eval(`document.querySelectorAll('.tool-card').length`), 5, "5 kartu peralatan");
+    t.ok(await b.eval(`!!document.querySelector('.tool-card--live a[href$="kalkulator-penyusutan.html"]')`), "kartu Kalkulator Penyusutan menaut ke halamannya");
     t.ok(await b.eval(`!!document.querySelector('.tool-card--live a[href$="kalkulator-pajak.html"]')`), "kartu Kalkulator Pajak menaut ke halaman kalkulator");
     await b.open("/tools.html", { seed: seed() });
-    t.ok(await b.waitFor(`location.pathname.endsWith('/alat.html') && document.querySelectorAll('.tool-card').length === 4`, 10000).catch(() => false), "alamat lama tools.html dialihkan ke alat.html");
+    t.ok(await b.waitFor(`location.pathname.endsWith('/alat.html') && document.querySelectorAll('.tool-card').length === 5`, 10000).catch(() => false), "alamat lama tools.html dialihkan ke alat.html");
     t.ok((await b.eval(`document.body.innerText`)).includes("Segera hadir"), "status segera hadir (tidak berpura-pura aktif)");
     await b.open("/about", { seed: seed() });
     t.ok(await b.eval(`document.title.includes('Tentang')`), "URL /about tanpa ekstensi berjalan");
@@ -185,6 +186,28 @@ try {
     await b.open("/kalkulator-pajak.html#pph23", { seed: seed(), width: 390, height: 844, mobile: true });
     await b.waitFor(`!document.getElementById('pph23').hidden`);
     t.ok(await b.eval(`getComputedStyle(document.querySelector('.calc-pick')).display !== 'none'`), "seluler: pemilih jenis pajak");
+    t.eq(b.state.errors.length, 0, "tanpa error konsol", b.state.errors.join(" | "));
+  });
+
+  await t.section("Kalkulator penyusutan", async () => {
+    await b.open("/kalkulator-penyusutan.html", { seed: seed(), width: 1366, height: 900 });
+    await b.waitFor(`!!document.querySelector('#susut [name=harga]')`);
+    const set = (name, v) => b.eval(`(()=>{const s=document.querySelector('#susut [name=${name}]');s.value='${v}';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+    await set("tahun", "2026");
+    await b.type(`#susut [name=harga]`, "100000000");
+    t.eq(await b.eval(`document.querySelector('#susut [name=harga]').value`), "100.000.000", "isian rupiah diberi pemisah ribuan");
+    t.eq(await b.eval(`document.querySelector('#susut [data-method=gl]').textContent`), "Rp25.000.000", "kelompok 1 garis lurus tahun pertama");
+    t.eq(await b.eval(`document.querySelector('#susut [data-method=sm]').textContent`), "Rp50.000.000", "kelompok 1 saldo menurun tahun pertama");
+    t.eq(await b.eval(`document.querySelectorAll('#susut .dep-table tbody tr').length`), 4, "jadwal 4 tahun");
+    t.ok(!(await b.eval(`document.querySelector('#susut [data-out=insight]').hidden`)), "perbandingan metode tampil");
+    await set("bulan", "7");
+    t.eq(await b.eval(`document.querySelectorAll('#susut .dep-table tbody tr').length`), 5, "mulai Juli: jadwal melewati 5 tahun pajak");
+    await set("jenis", "permanen");
+    t.ok(await b.eval(`!document.querySelector('#susut [data-method=sm]') && document.querySelector('#susut [data-show="jenis:bukan|takberwujud"]').hidden`), "bangunan: hanya garis lurus, pilihan kelompok disembunyikan");
+    await b.open("/kalkulator-penyusutan.html", { seed: seed(), width: 390, height: 844, mobile: true });
+    await b.waitFor(`!!document.querySelector('#susut [name=harga]')`);
+    await b.type(`#susut [name=harga]`, "50000000");
+    t.ok(await b.eval(`document.documentElement.scrollWidth <= innerWidth + 1`), "seluler: tabel bergulir di dalam wadahnya, halaman tidak melebar");
     t.eq(b.state.errors.length, 0, "tanpa error konsol", b.state.errors.join(" | "));
   });
 
@@ -247,7 +270,7 @@ try {
 
   await t.section("Matriks viewport: tanpa overflow horizontal, header ringkas, judul tidak terpotong", async () => {
     for (const [w, h] of [[1440, 900], [1366, 768], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 800]]) {
-      for (const p of ["/index.html", "/article.html", "/article.html?slug=artikel-5", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kabar-fiskal.html", "/investasi.html"]) {
+      for (const p of ["/index.html", "/article.html", "/article.html?slug=artikel-5", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kalkulator-penyusutan.html", "/kabar-fiskal.html", "/investasi.html"]) {
         await b.open(p, { seed: seed(), width: w, height: h, mobile: w < 800 });
         await b.settle(450);
         const m = await b.eval(`({sw: document.documentElement.scrollWidth, hdr: document.getElementById('site-header').getBoundingClientRect().height, logo: document.querySelector('#site-header img').getBoundingClientRect().width})`);
@@ -511,7 +534,7 @@ try {
     await b.key("Escape");
     await b.settle(200);
     if (SHOTS) await b.screenshot(path.join(SHOTS, "home-mobile.png"));
-    for (const p of ["/article.html", "/article.html?slug=artikel-3", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kabar-fiskal.html", "/investasi.html"]) {
+    for (const p of ["/article.html", "/article.html?slug=artikel-3", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kalkulator-penyusutan.html", "/kabar-fiskal.html", "/investasi.html"]) {
       await b.open(p, { seed: seed(), width: 360, height: 800, mobile: true });
       await b.settle(500);
       t.ok(await b.eval(`document.documentElement.scrollWidth <= window.innerWidth + 1`), `${p} tanpa scroll horizontal (360px)`, String(await b.eval(`document.documentElement.scrollWidth`)));

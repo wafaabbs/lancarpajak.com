@@ -6,7 +6,7 @@ Situs edukasi akuntansi, perpajakan, dan keuangan dari LancarPajak. HTML + CSS +
 
 - **Publik**: beranda editorial (hero unggulan, kabar terbaru, blok per rubrik, sidebar), daftar artikel dengan pencarian & pagination, detail artikel (daftar isi otomatis, artikel terkait, ukuran huruf), kategori bertingkat, halaman informatif dari CMS, tentang, kontak, tools, 404.
 - **Navigasi dari CMS**: menu header (dengan submenu) dan footer dibangun dari tabel `menus`. Bila gagal dimuat, menu cadangan bawaan (`core/config.js`) dipakai agar halaman tidak kosong.
-- **Peralatan** (`alat.html`) dengan **Kalkulator Pajak** (`kalkulator-pajak.html`; rumus di `core/tax.js`).
+- **Peralatan** (`alat.html`) dengan **Kalkulator Pajak** (`kalkulator-pajak.html`; rumus di `core/tax.js`) dan **Kalkulator Penyusutan** fiskal (`kalkulator-penyusutan.html`; garis lurus & saldo menurun, rumus di `core/depreciation.js`).
 - **Pencarian teks penuh** artikel (judul, ringkasan, isi; urutan relevansi; "frasa" & -pengecualian) lewat `search_articles` (migrasi 004), dengan cadangan judul + ringkasan.
 - **Kabar Fiskal** (`kabar-fiskal.html`): tautan otomatis dari fiskal.kemenkeu.go.id lewat Edge Function `supabase/functions/fetch-fiskal` (lihat `supabase/README.md`).
 - **Investasi** (`investasi.html`): IHSG & indeks BEI dengan grafik 1H–5T, indeks sektoral, saham pilihan (naik/turun/teraktif/semua), indeks dunia, komoditas & kurs. Data tertunda dari Edge Function `supabase/functions/market-data` (lihat `supabase/README.md`).
@@ -16,7 +16,7 @@ Situs edukasi akuntansi, perpajakan, dan keuangan dari LancarPajak. HTML + CSS +
 ## Struktur
 
 ```
-index.html article.html category.html page.html about.html contact.html alat.html kalkulator-pajak.html kabar-fiskal.html investasi.html tools.html (alih ke alat.html) 404.html
+index.html article.html category.html page.html about.html contact.html alat.html kalkulator-pajak.html kalkulator-penyusutan.html kabar-fiskal.html investasi.html tools.html (alih ke alat.html) 404.html
 admin/                 login, dashboard, posts, editor, categories, menus, pages, home, external, comments  (semua noindex)
 assets/css/            tokens → base → layout → components → pages → theme-dark   (+ admin.css untuk panel)
 assets/fonts/          Plus Jakarta Sans & Newsreader (OFL, self-hosted)

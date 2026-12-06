@@ -5,6 +5,7 @@ import { slugify, pageCount, truncate } from "../../core/format.js";
 import { html, raw, esc } from "../../core/dom.js";
 import { lastTwo, perGram, trendOf } from "../../services/markets.js";
 import * as tax from "../../core/tax.js";
+import * as dep from "../../core/depreciation.js";
 import * as mk from "../../core/market.js";
 import { audit, bucketPathsIn, ORPHAN_GRACE_MS } from "../../core/thumbnail-audit.js";
 import * as fk from "../../supabase/functions/fetch-fiskal/parse.js";
@@ -132,6 +133,27 @@ await t.section("kalkulator pajak: rumus", async () => {
   t.ok(lux.ppn === 120000 && lux.ppnbm === 200000, "barang mewah: PPN 12% penuh + PPnBM");
   t.eq(tax.flatTax({ rate: 2, dpp: 1e6, npwp: false }).pph, 40000, "PPh 23 tanpa NPWP +100%");
   t.eq(tax.flatTax({ rate: 2, dpp: 980000, grossUp: true }).pph, 20000, "gross up tarif tunggal");
+});
+
+await t.section("kalkulator penyusutan: rumus fiskal", async () => {
+  const seq = (s) => s.rows.map((r) => r.depreciation / 1e6).join(",");
+  t.eq(dep.KELOMPOK.map((k) => k.years).join(","), "4,8,16,20", "masa manfaat kelompok 1–4");
+  t.eq([1, 2, 3, 4].map((i) => dep.rateOf("sm", dep.KELOMPOK[i - 1].years)).join(","), "50,25,12.5,10", "saldo menurun = 2 x garis lurus");
+  t.eq(seq(dep.schedule({ cost: 100e6, years: 4, method: "gl", startMonth: 1, startYear: 2026 })), "25,25,25,25", "garis lurus kelompok 1 mulai Januari");
+  t.eq(seq(dep.schedule({ cost: 100e6, years: 4, method: "sm", startMonth: 1, startYear: 2026 })), "50,25,12.5,12.5", "saldo menurun: sisa disusutkan sekaligus di tahun terakhir");
+  const gl7 = dep.schedule({ cost: 100e6, years: 4, method: "gl", startMonth: 7, startYear: 2026 });
+  t.ok(seq(gl7) === "12.5,25,25,25,12.5" && gl7.rows[0].months === 6 && gl7.rows.at(-1).year === 2030, "garis lurus mulai Juli: tahun pertama & terakhir 6 bulan");
+  t.eq(seq(dep.schedule({ cost: 100e6, years: 4, method: "sm", startMonth: 7, startYear: 2026 })), "25,37.5,18.75,9.375,9.375", "saldo menurun mulai Juli");
+  const odd = dep.schedule({ cost: 999999, years: 8, method: "sm", startMonth: 11, startYear: 2026 });
+  t.ok(odd.rows.at(-1).bookValue === 0 && odd.rows.reduce((a, r) => a + r.depreciation, 0) === 999999 && odd.rows.every((r) => Number.isInteger(r.depreciation)), "pembulatan rupiah: total tepat sama dengan harga perolehan");
+  const b = dep.compareMethods({ jenis: "permanen", cost: 1e9, startMonth: 1, startYear: 2026 });
+  t.ok(b.methods.join() === "gl" && b.years === 20 && b.schedules[0].rows[0].depreciation === 50e6, "bangunan permanen: hanya garis lurus 5%");
+  t.eq(dep.compareMethods({ jenis: "permanen", masaAktual: 40, cost: 1e9, startMonth: 1, startYear: 2026 }).schedules[0].rows[0].depreciation, 25e6, "masa manfaat sebenarnya 40 tahun");
+  let refused = false;
+  try { dep.ketentuan({ jenis: "permanen", masaAktual: 15 }); } catch (_) { refused = true; }
+  t.ok(refused, "masa manfaat sebenarnya <= 20 tahun ditolak");
+  t.eq(dep.compareMethods({ jenis: "tidakpermanen", cost: 1e8, startMonth: 1, startYear: 2026 }).years, 10, "bangunan tidak permanen 10 tahun");
+  t.eq(dep.compareMethods({ jenis: "takberwujud", kelompok: "2", cost: 8e7, startMonth: 1, startYear: 2026, only: "sm" }).methods.join(), "sm", "amortisasi: pilih satu metode");
 });
 
 await t.section("Kabar Fiskal: pembaca HTML sumber", async () => {

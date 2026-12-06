@@ -323,6 +323,28 @@
 .calc-table tr:nth-child(even):not(.calc-table__group) { background: var(--surface-sunken); }
 .calc-table tr.is-calc .money { background: var(--primary-soft); border-style: dashed; }
 .calc-table tr.is-negative input { color: var(--danger-500); }
+/* Kalkulator penyusutan */
+.dep-year { width: 7.5rem; flex: none; }
+.dep-insight { margin-top: 0.8rem; padding: 0.6rem 0.75rem; border-left: 3px solid var(--accent-500); border-radius: var(--radius-sm); background: var(--surface); font-size: 0.8125rem; line-height: 1.5; color: var(--text); }
+.dep-schedule { margin-top: 1.5rem; }
+.dep-schedule__title { font-size: 1.05rem; font-weight: var(--weight-black); }
+.dep-table { min-width: 520px; font-variant-numeric: tabular-nums; }
+.dep-table--two { min-width: 860px; }
+.dep-table td:last-child { width: auto; }
+.dep-table thead th { background: var(--ink-900); color: #fff; font-size: 0.75rem; font-weight: var(--weight-bold); white-space: nowrap; }
+.dep-table__method { text-align: center !important; border-left: 1px solid rgb(255 255 255 / 0.18); }
+.dep-table td { text-align: right; white-space: nowrap; }
+.dep-table tbody td:nth-child(2) { text-align: center; color: var(--text-muted); }
+.dep-result .calc-out__main { flex-wrap: wrap; row-gap: 0.15rem; }
+.dep-result .calc-out__main dd { margin-left: auto; white-space: nowrap; }
+.dep-table tfoot th, .dep-table tfoot td { font-weight: var(--weight-black); border-top: 2px solid var(--line-strong); border-bottom: 0; }
+.dep-guide { margin-top: 2rem; }
+.dep-guide h2 { font-size: 1.25rem; font-weight: var(--weight-black); }
+.dep-guide__grid { display: grid; gap: 1rem; margin-top: 0.9rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .dep-guide__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dep-guide__grid > div { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.dep-guide h3 { margin-bottom: 0.4rem; font-size: 1rem; font-weight: var(--weight-black); }
+.dep-guide p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--text-muted); }
 .calc-disclaimer { display: flex; gap: 0.45rem; margin-top: 1rem; font-size: 0.8125rem; line-height: 1.55; color: var(--text-muted); }
 .calc-disclaimer svg { flex: none; margin-top: 0.2rem; color: var(--accent-700); }
 
