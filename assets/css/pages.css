@@ -34,7 +34,7 @@
 .feature__ov { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 2.6rem 1rem 1rem; background: linear-gradient(180deg, rgb(14 23 41 / 0), rgb(14 23 41 / 0.62) 45%, rgb(14 23 41 / 0.94)); }
 @media (min-width: 900px) { .feature__ov { padding: 3.2rem 1.35rem 1.25rem; } }
 .feature__chip { padding: 0.24rem 0.8rem; border-radius: var(--radius-pill); background: var(--accent-500); color: var(--ink-900); font-size: 0.6875rem; font-weight: var(--weight-black); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-.feature__title { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: #fff; font-size: 1.125rem; font-weight: var(--weight-black); line-height: 1.32; letter-spacing: -0.018em; text-shadow: 0 2px 14px rgb(3 10 22 / 0.5); }
+.feature__title { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: #fff; font-size: 1.125rem; font-weight: var(--weight-black); line-height: 1.32; letter-spacing: -0.018em; }
 @media (min-width: 900px) { .feature__title { font-size: 1.375rem; } }
 .feature__date { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--ink-200); }
 
@@ -385,7 +385,7 @@
 /* penulis komentar */
 .cmts__form { margin-bottom: var(--space-5); }
 .cmts__compose { display: flex; align-items: flex-end; gap: 0.7rem; padding: 0.55rem 0.55rem 0.55rem 0.6rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); transition: border-color 220ms var(--cmt-ease), box-shadow 220ms var(--cmt-ease); }
-.cmts__compose:focus-within { border-color: var(--line-strong); box-shadow: 0 6px 22px -14px rgb(8 22 44 / 0.45); }
+.cmts__compose:focus-within { border-color: var(--line-strong); }
 .cmts__compose .avatar { width: 32px; height: 32px; align-self: center; }
 .cmts__fields { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
 .cmts__name, .cmts__input { width: 100%; padding: 0.35rem 0.1rem; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.9375rem; line-height: 1.45; }

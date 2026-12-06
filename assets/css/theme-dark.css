@@ -27,8 +27,8 @@
   --on-primary: #0e1729;
   --accent-soft: rgb(255 176 32 / 0.14);
   --rule-grad: linear-gradient(90deg, var(--accent-500), var(--accent-300));
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 6px 16px rgb(0 0 0 / 0.45);
+  --shadow-sm: none;
+  --shadow-md: none;
 }
 :root[data-theme="dark"] ::selection { background: var(--accent-500); color: #0e1729; }
 
