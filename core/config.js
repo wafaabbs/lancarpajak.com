@@ -36,7 +36,7 @@ export const SITE = {
   url: "",
   // Kontak & akun sosial yang sudah ada di repositori (contact.html / about.html).
   contact: {
-    email: "work.wafaabbas@gmail.com",
+    email: "info@lancarpajak.com",
     whatsapp: { url: "https://wa.me/6289507704211", label: "0895 0770 4211" },
   },
   social: [

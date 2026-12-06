@@ -13,7 +13,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { parseSource } from "./parse.js";
 
-const UA = "lancarpajak-kabar-fiskal/1.0 (tautan judul berita; kontak: work.wafaabbas@gmail.com)";
+const UA = "lancarpajak-kabar-fiskal/1.0 (tautan judul berita; kontak: info@lancarpajak.com)";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
