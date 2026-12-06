@@ -46,7 +46,7 @@ const contactCol = () => html`
 
 const STATIC_COL = {
   title: "Situs",
-  items: [["Artikel", "article.html"], ["Kabar Fiskal", "kabar-fiskal.html"], ["Peralatan", "alat.html"], ["Tentang", "about.html"]]
+  items: [["Artikel", "article.html"], ["Kabar Fiskal", "kabar-fiskal.html"], ["Peralatan", "alat.html"], ["Jasa", "page/index.html"], ["Tentang", "about.html"]]
     .map(([label, url]) => ({ node: { label }, link: menuLink({ url }) })).filter((x) => x.link),
 };
 
