@@ -277,7 +277,10 @@ function tableHtml(res) {
   const len = Math.max(...s.map((x) => x.rows.length));
   const two = s.length > 1;
   return html`
-    <h3 class="dep-schedule__title">Jadwal penyusutan per tahun</h3>
+    <div class="dep-schedule__head">
+      <h3 class="dep-schedule__title">Jadwal penyusutan per tahun${tip("Klik baris tahun untuk melihat rincian penyusutan setiap bulannya. Beban per bulan dalam satu tahun sama rata; selisih pembulatan rupiah masuk ke bulan terakhir sehingga jumlahnya sama dengan angka tahunan.")}</h3>
+      <button type="button" class="btn btn--ghost btn--sm" data-months-all aria-pressed="false">${icon("calendar", { size: 14 })} <span>Tampilkan semua bulan</span></button>
+    </div>
     <div class="calc-table-wrap">
       <table class="calc-table dep-table ${two ? "dep-table--two" : ""}">
         <caption class="visually-hidden">Jadwal penyusutan fiskal per tahun pajak</caption>
@@ -288,13 +291,48 @@ function tableHtml(res) {
         <tbody>
           ${Array.from({ length: len }, (_, i) => {
             const r0 = s.find((x) => x.rows[i])?.rows[i];
-            return html`<tr><th scope="row">${r0.year}</th><td>${r0.months}</td>
+            return html`<tr class="dep-year-row" data-year="${i}"><th scope="row"><button type="button" class="dep-toggle" data-year-toggle="${i}" aria-expanded="false" aria-label="${"Rincian bulanan tahun " + r0.year}">${icon("chevronRight", { size: 14 })}<span>${r0.year}</span></button></th><td>${r0.months}</td>
               ${s.map((x) => { const r = x.rows[i]; return r ? html`<td>${rupiah(r.depreciation)}</td><td>${rupiah(r.accumulated)}</td><td>${rupiah(r.bookValue)}</td>` : html`<td>–</td><td>–</td><td>–</td>`; })}</tr>`;
           })}
         </tbody>
         <tfoot><tr><th scope="row" colspan="2">Jumlah</th>${s.map((x) => html`<td>${rupiah(x.rows.reduce((a, r) => a + r.depreciation, 0))}</td><td></td><td></td>`)}</tr></tfoot>
       </table>
     </div>`;
+}
+
+// ---------------------------------------------------------------- rincian bulanan
+let lastRes = null;
+const openYears = new Set();   // tahun yang sedang dibuka; dipertahankan saat angka dihitung ulang
+
+function monthRowsHtml(res, i) {
+  const per = res.schedules.map((x) => (x.rows[i] ? dep.monthlyRows(x, i) : []));
+  const ref = per.find((m) => m.length) || [];
+  return html`${ref.map((m0, k) => html`<tr class="dep-month" data-of="${i}">
+    <th scope="row">${MONTHS[m0.month - 1]} ${m0.year}</th><td>1</td>
+    ${per.map((m) => { const x = m[k]; return x ? html`<td>${rupiah(x.depreciation)}${x.lumpSum ? html`<span class="dep-lump" data-tip="Bulan terakhir masa manfaat: sisa nilai buku disusutkan sekaligus (saldo menurun)." tabindex="0">*</span>` : ""}</td><td>${rupiah(x.accumulated)}</td><td>${rupiah(x.bookValue)}</td>` : html`<td>–</td><td>–</td><td>–</td>`; })}</tr>`)}`;
+}
+
+function setYear(table, i, open) {
+  const row = table.querySelector(`tr[data-year="${i}"]`);
+  if (!row || !lastRes) return;
+  let months = table.querySelectorAll(`tr.dep-month[data-of="${i}"]`);
+  if (open && !months.length) {
+    row.insertAdjacentHTML("afterend", monthRowsHtml(lastRes, i).toString());   // markup dari html`` (sudah di-escape)
+    months = table.querySelectorAll(`tr.dep-month[data-of="${i}"]`);
+  }
+  months.forEach((m) => { m.hidden = !open; });
+  row.classList.toggle("is-open", open);
+  row.querySelector("[data-year-toggle]").setAttribute("aria-expanded", String(open));
+  open ? openYears.add(i) : openYears.delete(i);
+}
+
+function syncAllButton(table) {
+  const btn = table.querySelector("[data-months-all]");
+  if (!btn) return;
+  const all = table.querySelectorAll("tr[data-year]").length;
+  const on = all > 0 && openYears.size >= all;
+  btn.setAttribute("aria-pressed", String(on));
+  btn.querySelector("span").textContent = on ? "Sembunyikan rincian bulan" : "Tampilkan semua bulan";
 }
 
 function render(form, res, err) {
@@ -320,8 +358,12 @@ function render(form, res, err) {
     insight.textContent = `Dalam ${k} tahun pertama, saldo menurun membebankan ${rupiah(a)}, sedangkan garis lurus ${rupiah(b)}. Total keduanya sama; yang berbeda hanya waktu pembebanannya.`;
     insight.hidden = false;
   } else insight.hidden = true;
+  lastRes = res;
   setHtml(table, tableHtml(res));
   table.hidden = false;
+  const years = table.querySelectorAll("tr[data-year]").length;
+  [...openYears].forEach((i) => (i < years ? setYear(table, i, true) : openYears.delete(i)));
+  syncAllButton(table);
 }
 
 function compute(form) {
@@ -372,6 +414,18 @@ function bind(form) {
     applyPick(form, o);
   }
   form.addEventListener("click", (e) => {
+    const table = form.querySelector('[data-out="table"]');
+    const yt = e.target.closest("[data-year-toggle]");
+    const yr = !yt && !e.target.closest("button, a, [data-tip]") && e.target.closest("tr.dep-year-row");
+    if (yt || yr) {
+      const i = Number((yt || yr).dataset.yearToggle ?? yr.dataset.year);
+      setYear(table, i, !openYears.has(i)); syncAllButton(table); return;
+    }
+    if (e.target.closest("[data-months-all]")) {
+      const rows = [...table.querySelectorAll("tr[data-year]")].map((r) => Number(r.dataset.year));
+      const open = openYears.size < rows.length;
+      rows.forEach((i) => setYear(table, i, open)); syncAllButton(table); return;
+    }
     const q = e.target.closest("[data-asset-quick]");
     if (q) {
       const o = searchOptions(q.dataset.assetQuick).find((x) => x.name === q.dataset.assetQuick);
@@ -405,7 +459,7 @@ function bind(form) {
     const res = form.querySelector("[data-result]");
     if (res && res.getBoundingClientRect().top > innerHeight) res.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  form.addEventListener("reset", () => setTimeout(() => { picked = null; closeList(form); fillDaftar(form); renderPick(form); syncVisibility(form); compute(form); }));
+  form.addEventListener("reset", () => setTimeout(() => { picked = null; openYears.clear(); closeList(form); fillDaftar(form); renderPick(form); syncVisibility(form); compute(form); }));
 }
 
 const root = document.getElementById("calc-root");

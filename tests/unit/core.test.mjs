@@ -156,6 +156,15 @@ await t.section("kalkulator penyusutan: rumus fiskal", async () => {
   t.ok(refused, "masa manfaat sebenarnya <= 20 tahun ditolak");
   t.eq(dep.compareMethods({ jenis: "tidakpermanen", cost: 1e8, startMonth: 1, startYear: 2026 }).years, 10, "bangunan tidak permanen 10 tahun");
   t.eq(dep.compareMethods({ jenis: "takberwujud", kelompok: "2", cost: 8e7, startMonth: 1, startYear: 2026, only: "sm" }).methods.join(), "sm", "amortisasi: pilih satu metode");
+  for (const method of ["gl", "sm"]) {
+    const sc = dep.schedule({ cost: 99999999, years: 4, method, startMonth: 7, startYear: 2026 });
+    const ok = sc.rows.every((r, i) => { const m = dep.monthlyRows(sc, i); return m.length === r.months && m.reduce((a, x) => a + x.depreciation, 0) === r.depreciation && m[m.length - 1].bookValue === r.bookValue && m[m.length - 1].accumulated === r.accumulated; });
+    t.ok(ok, `rincian bulanan ${method}: jumlah per bulan = angka tahunan, nilai buku akhir cocok`);
+  }
+  const smM = dep.schedule({ cost: 100e6, years: 4, method: "sm", startMonth: 7, startYear: 2026 });
+  t.eq(dep.monthlyRows(smM, 0).map((m) => m.month).join(","), "7,8,9,10,11,12", "tahun pertama mulai bulan perolehan");
+  const lastM = dep.monthlyRows(smM, smM.rows.length - 1);
+  t.ok(lastM[lastM.length - 1].lumpSum && lastM[lastM.length - 1].bookValue === 0 && lastM[0].depreciation === 390625, "saldo menurun tahun terakhir: sisa nilai buku sekaligus di bulan terakhir");
 });
 
 await t.section("kalkulator penyusutan: daftar aset PMK 72/2023", async () => {

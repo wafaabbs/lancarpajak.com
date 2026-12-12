@@ -735,3 +735,18 @@ th[aria-sort="ascending"] .inv-sort, th[aria-sort="descending"] .inv-sort { colo
 .calc-check + .tip { margin-left: 0.4rem; }
 @media (max-width: 599px) { .tax-intro__icon { display: none; } .tax-intro { padding: 0.8rem 0.9rem; } }
 .calc-out__main .tip { color: var(--on-primary); opacity: 0.85; } .calc-out__main .tip:hover, .calc-out__main .tip:focus-visible, .calc-out__main .tip[aria-describedby] { color: var(--ink-900); background: var(--accent-500); opacity: 1; }
+/* Kalkulator penyusutan: rincian bulanan */
+.dep-schedule__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.dep-schedule__head .dep-schedule__title { margin: 0; }
+.dep-year-row { cursor: pointer; }
+.dep-year-row:hover > * { background: var(--primary-soft); }
+.dep-toggle { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.35rem 0.15rem 0.1rem; border: 0; border-radius: 6px; background: none; color: var(--primary); font: inherit; font-weight: var(--weight-black); cursor: pointer; }
+.dep-toggle svg { transition: transform var(--dur-fast) var(--ease); }
+.dep-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.dep-year-row.is-open .dep-toggle svg { transform: rotate(90deg); }
+.dep-year-row.is-open > * { border-bottom-color: transparent; }
+.dep-table tr.dep-month { background: var(--surface) !important; font-size: 0.78rem; color: var(--text-muted); }
+.dep-table tr.dep-month th { padding-left: 1.7rem; font-weight: var(--weight-semibold); white-space: nowrap; }
+.dep-table tr.dep-month td, .dep-table tr.dep-month th { border-bottom: 1px dashed var(--line); }
+.dep-table tr.dep-month[hidden] { display: none; }
+.dep-lump { margin-left: 0.15rem; color: var(--accent-700); font-weight: var(--weight-black); cursor: help; }

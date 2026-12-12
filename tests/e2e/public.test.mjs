@@ -205,6 +205,16 @@ try {
     t.eq(await b.eval(`document.querySelector('#susut [data-method=sm]').textContent`), "Rp50.000.000", "kelompok 1 saldo menurun tahun pertama");
     t.eq(await b.eval(`document.querySelectorAll('#susut .dep-table tbody tr').length`), 4, "jadwal 4 tahun");
     t.ok(!(await b.eval(`document.querySelector('#susut [data-out=insight]').hidden`)), "perbandingan metode tampil");
+    await b.eval(`document.querySelector('#susut [data-year-toggle="0"]').click()`);
+    t.eq(await b.eval(`document.querySelectorAll('#susut tr.dep-month[data-of="0"]:not([hidden])').length`), 12, "klik tahun pertama: muncul 12 baris bulanan");
+    t.ok(await b.eval(`document.querySelector('#susut [data-year-toggle="0"]').getAttribute('aria-expanded')==='true'`), "tombol tahun aria-expanded");
+    t.eq(await b.eval(`document.querySelector('#susut tr.dep-month[data-of="0"] td:nth-of-type(2)').textContent`), "Rp2.083.333", "garis lurus per bulan = 25 juta / 12 (dibulatkan)");
+    t.eq(await b.eval(`[...document.querySelectorAll('#susut tr.dep-month[data-of="0"]')].pop().querySelector('td:nth-of-type(4)').textContent`), "Rp75.000.000", "nilai sisa buku Desember = nilai sisa buku akhir tahun");
+    await b.eval(`document.querySelector('#susut [data-year-toggle="0"]').click()`);
+    t.eq(await b.eval(`document.querySelectorAll('#susut tr.dep-month:not([hidden])').length`), 0, "klik lagi: rincian bulanan ditutup");
+    await b.eval(`document.querySelector('#susut [data-months-all]').click()`);
+    t.eq(await b.eval(`document.querySelectorAll('#susut tr.dep-month:not([hidden])').length`), 48, "tampilkan semua bulan: 4 tahun x 12 bulan");
+    await b.eval(`document.querySelector('#susut [data-months-all]').click()`);
     await set("bulan", "7");
     t.eq(await b.eval(`document.querySelectorAll('#susut .dep-table tbody tr').length`), 5, "mulai Juli: jadwal melewati 5 tahun pajak");
     await set("jenis", "permanen");

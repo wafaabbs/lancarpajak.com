@@ -84,3 +84,37 @@ export function compareMethods({ jenis, kelompok, masaAktual = 0, cost, startMon
 
 /** Jumlah penyusutan pada k tahun pajak pertama. */
 export const firstYearsTotal = (s, k) => s.rows.slice(0, k).reduce((a, r) => a + r.depreciation, 0);
+
+/**
+ * Rincian per bulan untuk satu baris (tahun pajak) jadwal penyusutan.
+ * - Dalam satu tahun pajak beban per bulan sama rata (garis lurus: dari harga perolehan; saldo menurun: dari nilai
+ *   sisa buku awal tahun), dibulatkan ke rupiah; selisih pembulatan ditaruh di bulan terakhir tahun itu sehingga jumlah bulanan = angka tahunan persis.
+ * - Tahun terakhir saldo menurun: bulan-bulan biasa memakai beban normal, lalu sisa nilai buku dibebankan sekaligus
+ *   di bulan terakhir masa manfaat (ditandai `lumpSum`).
+ * @returns {{ month, year, depreciation, accumulated, bookValue, lumpSum }[]}
+ */
+export function monthlyRows(sched, index) {
+  const row = sched.rows[index];
+  if (!row) throw new Error("Tahun tidak ada di jadwal.");
+  const n = row.months;
+  const firstMonth = index === 0 ? 13 - n : 1;
+  const bookStart = row.bookValue + row.depreciation;
+  let acc = row.accumulated - row.depreciation, book = bookStart;
+  const last = index === sched.rows.length - 1;
+  const amounts = [];
+  if (last && sched.method === "sm" && n > 0) {
+    const normal = Math.round((bookStart * sched.rate) / 1200);
+    let left = row.depreciation;
+    for (let i = 0; i < n; i++) {
+      const a = i === n - 1 ? left : Math.min(normal, left);
+      amounts.push(a); left -= a;
+    }
+  } else {
+    const each = Math.round(row.depreciation / n);
+    for (let i = 0; i < n; i++) amounts.push(i === n - 1 ? row.depreciation - each * (n - 1) : each);
+  }
+  return amounts.map((a, i) => {
+    acc += a; book -= a;
+    return { month: firstMonth + i, year: row.year, depreciation: a, accumulated: acc, bookValue: book, lumpSum: last && sched.method === "sm" && i === n - 1 && n > 1 };
+  });
+}
