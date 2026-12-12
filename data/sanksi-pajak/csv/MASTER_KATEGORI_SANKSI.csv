@@ -1,0 +1,5 @@
+category_id,name,description,calculable_by_app
+DENDA,Denda,Sanksi administratif berupa jumlah tetap (nominal) atau persentase sekali kena dari suatu dasar pengenaan.,TRUE
+BUNGA,Bunga,Sanksi administratif yang dihitung per bulan (atau persentase tetap menurut UU lama) atas pajak yang terlambat/kurang dibayar.,TRUE
+KENAIKAN,Kenaikan,Sanksi administratif berupa persentase dari pokok pajak yang kurang dibayar dalam surat ketetapan.,TRUE
+PIDANA,Pidana,"Ancaman pidana penjara/kurungan/denda pidana. Hanya katalog informasi; besaran ditentukan putusan pengadilan, TIDAK dihitung otomatis.",FALSE

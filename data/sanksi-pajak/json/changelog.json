@@ -1,0 +1,44 @@
+{
+  "dataset": "CHANGELOG",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Riwayat perubahan database.",
+  "record_count": 3,
+  "records": [
+    {
+      "change_id": "CHG-0001",
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "author": "seed-riset-2026-12-12",
+      "change_type": "INISIALISASI",
+      "description": "Inisialisasi master database: KUP (UU 28/2007, UU 11/2020, UU 7/2021, UU 6/2023, PP 50/2022), tarif KMK (KMK 488/KMK.010/2021; 9, 40, 57/MK/EF.2/2026), PBB (UU 12/1985), pajak daerah (UU 1/2022, PP 35/2023). Data belum lengkap dicatat di data_gaps.json.",
+      "affected": [
+        "semua tabel"
+      ]
+    },
+    {
+      "change_id": "CHG-0002",
+      "version": null,
+      "date": "2026-12-12",
+      "author": "sync-fiskal-kemenkeu",
+      "change_type": "SINKRON_TARIF",
+      "description": "Tarif bunga KMK ditambahkan otomatis: 2020-12 (52/KM.10/2020), 2021-01 (57/KM.10/2020), 2021-02 (7/KM.10/2021), 2021-03 (13/KM.10/2021), 2021-04 (20/KM.10/2021), 2021-05 (25/KM.10/2021), 2021-06 (30/KM.10/2021), 2021-07 (38/KM.10/2021), 2021-08 (43/KM.10/2021), 2021-09 (49/KM.10/2021), 2022-01 (70/KM.10/2021), 2022-02 (6_KM.10_2022), 2022-03 (11/KM.10/2022), 2022-04 (17/KM.10/2022), 2022-05 (23/KM.10/2022), 2022-06 (27/KM.10/2022), 2022-07 (32/KM.10/2022), 2022-08 (39/KM.10/2022), 2022-09 (45/KM.10/2022), 2022-10 (50/KM.10/2022), 2022-11 (56/KM.10/2022), 2022-12 (63/KM.10/2022), 2023-01 (68/KM.10/2022), 2023-02 (6/KM.10/2023), 2023-03 (11/KM.10/2023), 2023-04 (17/KM.10/2023), 2023-05 (22/KM.10/2023), 2023-06 (28/KM.10/2023), 2023-07 (32/KM.10/2023), 2023-08 (38/KM.10/2023), 2023-09 (44/KM.10/2023), 2023-10 (49/KM.10/2023), 2023-11 (51/KM.10/2023), 2023-12 (52/KM.10/2023), 2024-01 (54/KM.10/2023), 2024-02 (2/KM.10/2024), 2024-03 (4/KM.10/2024), 2024-04 (5/KM.10/2024), 2024-05 (8/KM.10/2024), 2024-06 (9/KM.10/2024), 2024-07 (10/KM.10/2024), 2024-08 (12/KM.10/2024), 2024-09 (14/KM.10/2024), 2024-10 (15/KM.10/2024), 2024-11 (16/KM.10/2024), 2024-12 (18/KM.10/2024), 2025-01 (19/KM.10/2024), 2025-02 (2/KM.10/2025), 2025-03 (3/KM.10/2025), 2025-04 (5/KM.10/2025), 2025-05 (6/MK/KF/2025), 2025-06 (1/MK/EF/2025), 2025-07 (2/MK/EF/2025), 2025-08 (4/MK/EF/2025), 2025-09 (5/MK/EF/2025), 2025-10 (7/MK/EF/2025), 2025-11 (8/MK/EF/2025), 2025-12 (9/MK/EF/2025), 2026-01 (10/MK/EF/2025), 2026-02 (2/MK/EF/2026), 2026-04 (14/MK/EF.2/2026), 2026-05 (19/MK/EF.2/2026), 2026-06 (24/MK/EF.2/2026), 2026-07 (29/MK/EF.2/2026), 2026-08 (35/MK/EF.2/2026), 2026-10 (47/MK/EF.2/2026), 2026-11 (52/MK/EF.2/2026)",
+      "affected": [
+        "TARIF_BUNGA",
+        "REFERENSI_HUKUM"
+      ]
+    },
+    {
+      "change_id": "CHG-0003",
+      "version": "1.1.0",
+      "date": "2026-12-12",
+      "author": "setup-sinkron",
+      "change_type": "OTOMASI",
+      "description": "Menambah sinkron otomatis tarif bunga dari situs BKF (scripts/sync_tarif_fiskal.py + GitHub Actions harian). Status verifikasi baru TERVERIFIKASI_OTOMATIS. GAP-002/003/004 ditutup; GAP-001 tersisa Nov 2020. Konflik Okt 2021 (KMK 54 vs KMK 488) dikaji: database dipertahankan.",
+      "affected": [
+        "TARIF_BUNGA",
+        "DATA_BELUM_TERVERIFIKASI"
+      ]
+    }
+  ]
+}

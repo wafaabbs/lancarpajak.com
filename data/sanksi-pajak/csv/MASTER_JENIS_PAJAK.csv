@@ -1,0 +1,32 @@
+tax_type_id,tax_type_name,tax_category,government_level,collection_method,primary_reg_id,region_dependent,notes
+KUP,Ketentuan umum (berlaku lintas jenis pajak pusat),PUSAT,PUSAT,-,REG-UU-28-2007,FALSE,
+PPH_OP,PPh Orang Pribadi (SPT Tahunan),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,
+PPH_BADAN,PPh Badan (SPT Tahunan),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,
+PPH21,PPh Pasal 21/26 (pemotongan atas penghasilan orang pribadi),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH22,PPh Pasal 22,PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH23,PPh Pasal 23,PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH24,PPh Pasal 24 (kredit pajak luar negeri; sanksi melalui SPT Tahunan),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH25,PPh Pasal 25 (angsuran),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH26,PPh Pasal 26,PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH4_2,PPh Final Pasal 4 ayat (2),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH15,PPh Pasal 15,PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPH_UNIFIKASI,PPh Unifikasi (SPT Masa PPh Unifikasi),PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan).
+PPN,Pajak Pertambahan Nilai,PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Sanksi administratif mengikuti UU KUP; UU PPN sendiri belum ditelusuri untuk sanksi tambahan.
+PPNBM,Pajak Penjualan atas Barang Mewah,PUSAT,PUSAT,SELF_ASSESSMENT,REG-UU-28-2007,FALSE,Dilaporkan dalam SPT Masa PPN.
+PBB_P5L,"PBB sektor pusat (perkebunan, perhutanan, pertambangan, dll.)",PUSAT,PUSAT,OFFICIAL_ASSESSMENT,REG-UU-12-1985,FALSE,Cakupan sektor P5L belum diverifikasi dari naskah.
+PKB,Pajak Kendaraan Bermotor,DAERAH,PROVINSI,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191).
+BBNKB,Bea Balik Nama Kendaraan Bermotor,DAERAH,PROVINSI,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191).
+PAB,Pajak Alat Berat,DAERAH,PROVINSI,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+PAP,Pajak Air Permukaan,DAERAH,PROVINSI,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+PBBKB,Pajak Bahan Bakar Kendaraan Bermotor,DAERAH,PROVINSI,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+PAJAK_ROKOK,Pajak Rokok,DAERAH,PROVINSI,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+OPSEN_MBLB,Opsen Pajak MBLB,DAERAH,PROVINSI,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191).
+PBB_P2,PBB Perdesaan dan Perkotaan,DAERAH,KABKOTA,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+REKLAME,Pajak Reklame,DAERAH,KABKOTA,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+PAT,Pajak Air Tanah,DAERAH,KABKOTA,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+OPSEN_PKB,Opsen PKB,DAERAH,KABKOTA,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191).
+OPSEN_BBNKB,Opsen BBNKB,DAERAH,KABKOTA,OFFICIAL_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191).
+BPHTB,Bea Perolehan Hak atas Tanah dan Bangunan,DAERAH,KABKOTA,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+PBJT,"Pajak Barang dan Jasa Tertentu (makanan/minuman, tenaga listrik, perhotelan, parkir, kesenian & hiburan)",DAERAH,KABKOTA,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.
+MBLB,Pajak Mineral Bukan Logam dan Batuan,DAERAH,KABKOTA,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191).
+SBW,Pajak Sarang Burung Walet,DAERAH,KABKOTA,SELF_ASSESSMENT,REG-UU-1-2022,TRUE,Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda.

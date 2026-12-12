@@ -1,0 +1,14 @@
+rate_group_id,name,rate_type,rate_basis,legal_reg_ids,applicable_articles,valid_from,valid_to,is_sanction,notes
+RG-KUP-ACUAN-00,KUP: suku bunga acuan / 12,KMK_BULANAN,(suku bunga acuan + 0%) / 12,REG-UU-11-2020; REG-UU-7-2021; REG-UU-6-2023,KUP 19(1); KUP 19(2); KUP 19(3),2020-11-02,,TRUE,Pasal 19 ayat (4) UU KUP (UU 6/2023).
+RG-KUP-ACUAN-05,KUP: (suku bunga acuan + 5%) / 12,KMK_BULANAN,(suku bunga acuan + 5%) / 12,REG-UU-11-2020; REG-UU-7-2021; REG-UU-6-2023,KUP 8(2); KUP 8(2a); KUP 9(2a); KUP 9(2b); KUP 14(3),2020-11-02,,TRUE,"Pasal 8(2b), 9(2c), 14(5a) UU KUP."
+RG-KUP-ACUAN-10,KUP: (suku bunga acuan + 10%) / 12,KMK_BULANAN,(suku bunga acuan + 10%) / 12,REG-UU-11-2020; REG-UU-7-2021; REG-UU-6-2023,KUP 8(5),2020-11-02,,TRUE,Pasal 8(5a) UU KUP.
+RG-KUP-ACUAN-15,KUP: (suku bunga acuan + 15%) / 12,KMK_BULANAN,(suku bunga acuan + 15%) / 12,REG-UU-11-2020; REG-UU-7-2021; REG-UU-6-2023,KUP 13(2); KUP 13(2a),2020-11-02,,TRUE,Pasal 13(2b) UU KUP.
+RG-KUP-ACUAN-20,KUP: (suku bunga acuan + 20%) / 12,KMK_BULANAN,(suku bunga acuan + 20%) / 12,REG-UU-7-2021,KUP 13(3b),2021-10-29,,TRUE,Pasal 13(3c) UU KUP (HPP).
+RG-KUP-IMBALAN,KUP: imbalan bunga (bukan sanksi),KMK_BULANAN,suku bunga acuan / 12,REG-UU-11-2020; REG-UU-7-2021; REG-UU-6-2023,KUP 11(3); KUP 17B(3); KUP 17B(4); KUP 27B(4),2020-11-02,,FALSE,Disimpan karena terbit dalam KMK yang sama; tidak dipakai menghitung sanksi.
+RG-KUP-TETAP-2PCT-2007,KUP UU 28/2007: 2% per bulan (tetap dalam UU),TETAP_UU,2% per bulan,REG-UU-28-2007,KUP 8(2); KUP 8(2a); KUP 9(2a); KUP 9(2b); KUP 13(2); KUP 14(3); KUP 14(5); KUP 19(1); KUP 19(2); KUP 19(3),2008-01-01,2020-11-01,TRUE,
+RG-PBB-TETAP-2PCT,PBB: denda administrasi 2% sebulan,TETAP_UU,2% per bulan,REG-UU-12-1985,PBB 11(3),1986-01-01,,TRUE,
+RG-PD-1_0,Pajak daerah: bunga 1% per bulan,TETAP_PP,1% per bulan,REG-PP-35-2023,PP35 59(7); PP35 71(4); PP35 72(4); PP35 78(4),2023-06-16,,TRUE,Dapat ditinjau Menteri paling lama 2 tahun sekali (PP 35/2023 Pasal 106).
+RG-PD-1_8,"Pajak daerah: bunga 1,8% per bulan (SKPDKB hasil pemeriksaan)",TETAP_PP,"1,8% per bulan",REG-PP-35-2023,PP35 77(1),2023-06-16,,TRUE,Dapat ditinjau (Pasal 106).
+RG-PD-2_2,"Pajak daerah: bunga 2,2% per bulan (SKPDKB jabatan)",TETAP_PP,"2,2% per bulan",REG-PP-35-2023,PP35 77(2),2023-06-16,,TRUE,Dapat ditinjau (Pasal 106).
+RG-PD-0_6,"Pajak daerah: bunga 0,6% per bulan (STPD Pasal 78 ayat 5)",TETAP_PP,"0,6% per bulan",REG-PP-35-2023,PP35 78(5); PP35 103(9),2023-06-16,,TRUE,Dapat ditinjau (Pasal 106).
+RG-PD-IMBALAN-0_6,"Pajak daerah: imbalan bunga 0,6% per bulan (bukan sanksi)",TETAP_PP,"0,6% per bulan",REG-PP-35-2023,PP35 91(1); PP35 96(1); PP35 105(7),2023-06-16,,FALSE,

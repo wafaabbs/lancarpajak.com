@@ -1,0 +1,11 @@
+{
+  "description": "Konfigurasi sync_tarif_fiskal.py. first_month: bulan paling awal yang dicek. known_unavailable_months: bulan yang memang tidak ada di situs BKF. acknowledged_conflicts: perbedaan situs vs database yang sudah dikaji manusia (database tetap dipakai, tidak ditimpa).",
+  "first_month": "2020-11",
+  "known_unavailable_months": ["2020-11"],
+  "acknowledged_conflicts": [
+    {
+      "period_start": "2021-10-01",
+      "resolution": "Dikaji 2026-12-12: situs menampilkan KMK 54/KM.10/2021 (1-31 Okt). Database memakai KMK 488/KMK.010/2021 yang memecah Okt menjadi 1-28 dan 29-31 serta menambah kelompok 13(3b) 2,18%. Nilai kelompok lain sama. Database dipertahankan."
+    }
+  ]
+}

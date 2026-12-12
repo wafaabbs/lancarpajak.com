@@ -1,0 +1,252 @@
+{
+  "dataset": "KELOMPOK_TARIF_BUNGA",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Kelompok tarif bunga (KMK bulanan / tetap UU / tetap PP).",
+  "record_count": 13,
+  "records": [
+    {
+      "rate_group_id": "RG-KUP-ACUAN-00",
+      "name": "KUP: suku bunga acuan / 12",
+      "rate_type": "KMK_BULANAN",
+      "rate_basis": "(suku bunga acuan + 0%) / 12",
+      "legal_reg_ids": [
+        "REG-UU-11-2020",
+        "REG-UU-7-2021",
+        "REG-UU-6-2023"
+      ],
+      "applicable_articles": [
+        "KUP 19(1)",
+        "KUP 19(2)",
+        "KUP 19(3)"
+      ],
+      "valid_from": "2020-11-02",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Pasal 19 ayat (4) UU KUP (UU 6/2023)."
+    },
+    {
+      "rate_group_id": "RG-KUP-ACUAN-05",
+      "name": "KUP: (suku bunga acuan + 5%) / 12",
+      "rate_type": "KMK_BULANAN",
+      "rate_basis": "(suku bunga acuan + 5%) / 12",
+      "legal_reg_ids": [
+        "REG-UU-11-2020",
+        "REG-UU-7-2021",
+        "REG-UU-6-2023"
+      ],
+      "applicable_articles": [
+        "KUP 8(2)",
+        "KUP 8(2a)",
+        "KUP 9(2a)",
+        "KUP 9(2b)",
+        "KUP 14(3)"
+      ],
+      "valid_from": "2020-11-02",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Pasal 8(2b), 9(2c), 14(5a) UU KUP."
+    },
+    {
+      "rate_group_id": "RG-KUP-ACUAN-10",
+      "name": "KUP: (suku bunga acuan + 10%) / 12",
+      "rate_type": "KMK_BULANAN",
+      "rate_basis": "(suku bunga acuan + 10%) / 12",
+      "legal_reg_ids": [
+        "REG-UU-11-2020",
+        "REG-UU-7-2021",
+        "REG-UU-6-2023"
+      ],
+      "applicable_articles": [
+        "KUP 8(5)"
+      ],
+      "valid_from": "2020-11-02",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Pasal 8(5a) UU KUP."
+    },
+    {
+      "rate_group_id": "RG-KUP-ACUAN-15",
+      "name": "KUP: (suku bunga acuan + 15%) / 12",
+      "rate_type": "KMK_BULANAN",
+      "rate_basis": "(suku bunga acuan + 15%) / 12",
+      "legal_reg_ids": [
+        "REG-UU-11-2020",
+        "REG-UU-7-2021",
+        "REG-UU-6-2023"
+      ],
+      "applicable_articles": [
+        "KUP 13(2)",
+        "KUP 13(2a)"
+      ],
+      "valid_from": "2020-11-02",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Pasal 13(2b) UU KUP."
+    },
+    {
+      "rate_group_id": "RG-KUP-ACUAN-20",
+      "name": "KUP: (suku bunga acuan + 20%) / 12",
+      "rate_type": "KMK_BULANAN",
+      "rate_basis": "(suku bunga acuan + 20%) / 12",
+      "legal_reg_ids": [
+        "REG-UU-7-2021"
+      ],
+      "applicable_articles": [
+        "KUP 13(3b)"
+      ],
+      "valid_from": "2021-10-29",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Pasal 13(3c) UU KUP (HPP)."
+    },
+    {
+      "rate_group_id": "RG-KUP-IMBALAN",
+      "name": "KUP: imbalan bunga (bukan sanksi)",
+      "rate_type": "KMK_BULANAN",
+      "rate_basis": "suku bunga acuan / 12",
+      "legal_reg_ids": [
+        "REG-UU-11-2020",
+        "REG-UU-7-2021",
+        "REG-UU-6-2023"
+      ],
+      "applicable_articles": [
+        "KUP 11(3)",
+        "KUP 17B(3)",
+        "KUP 17B(4)",
+        "KUP 27B(4)"
+      ],
+      "valid_from": "2020-11-02",
+      "valid_to": null,
+      "is_sanction": false,
+      "notes": "Disimpan karena terbit dalam KMK yang sama; tidak dipakai menghitung sanksi."
+    },
+    {
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "name": "KUP UU 28/2007: 2% per bulan (tetap dalam UU)",
+      "rate_type": "TETAP_UU",
+      "rate_basis": "2% per bulan",
+      "legal_reg_ids": [
+        "REG-UU-28-2007"
+      ],
+      "applicable_articles": [
+        "KUP 8(2)",
+        "KUP 8(2a)",
+        "KUP 9(2a)",
+        "KUP 9(2b)",
+        "KUP 13(2)",
+        "KUP 14(3)",
+        "KUP 14(5)",
+        "KUP 19(1)",
+        "KUP 19(2)",
+        "KUP 19(3)"
+      ],
+      "valid_from": "2008-01-01",
+      "valid_to": "2020-11-01",
+      "is_sanction": true,
+      "notes": ""
+    },
+    {
+      "rate_group_id": "RG-PBB-TETAP-2PCT",
+      "name": "PBB: denda administrasi 2% sebulan",
+      "rate_type": "TETAP_UU",
+      "rate_basis": "2% per bulan",
+      "legal_reg_ids": [
+        "REG-UU-12-1985"
+      ],
+      "applicable_articles": [
+        "PBB 11(3)"
+      ],
+      "valid_from": "1986-01-01",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": ""
+    },
+    {
+      "rate_group_id": "RG-PD-1_0",
+      "name": "Pajak daerah: bunga 1% per bulan",
+      "rate_type": "TETAP_PP",
+      "rate_basis": "1% per bulan",
+      "legal_reg_ids": [
+        "REG-PP-35-2023"
+      ],
+      "applicable_articles": [
+        "PP35 59(7)",
+        "PP35 71(4)",
+        "PP35 72(4)",
+        "PP35 78(4)"
+      ],
+      "valid_from": "2023-06-16",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Dapat ditinjau Menteri paling lama 2 tahun sekali (PP 35/2023 Pasal 106)."
+    },
+    {
+      "rate_group_id": "RG-PD-1_8",
+      "name": "Pajak daerah: bunga 1,8% per bulan (SKPDKB hasil pemeriksaan)",
+      "rate_type": "TETAP_PP",
+      "rate_basis": "1,8% per bulan",
+      "legal_reg_ids": [
+        "REG-PP-35-2023"
+      ],
+      "applicable_articles": [
+        "PP35 77(1)"
+      ],
+      "valid_from": "2023-06-16",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Dapat ditinjau (Pasal 106)."
+    },
+    {
+      "rate_group_id": "RG-PD-2_2",
+      "name": "Pajak daerah: bunga 2,2% per bulan (SKPDKB jabatan)",
+      "rate_type": "TETAP_PP",
+      "rate_basis": "2,2% per bulan",
+      "legal_reg_ids": [
+        "REG-PP-35-2023"
+      ],
+      "applicable_articles": [
+        "PP35 77(2)"
+      ],
+      "valid_from": "2023-06-16",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Dapat ditinjau (Pasal 106)."
+    },
+    {
+      "rate_group_id": "RG-PD-0_6",
+      "name": "Pajak daerah: bunga 0,6% per bulan (STPD Pasal 78 ayat 5)",
+      "rate_type": "TETAP_PP",
+      "rate_basis": "0,6% per bulan",
+      "legal_reg_ids": [
+        "REG-PP-35-2023"
+      ],
+      "applicable_articles": [
+        "PP35 78(5)",
+        "PP35 103(9)"
+      ],
+      "valid_from": "2023-06-16",
+      "valid_to": null,
+      "is_sanction": true,
+      "notes": "Dapat ditinjau (Pasal 106)."
+    },
+    {
+      "rate_group_id": "RG-PD-IMBALAN-0_6",
+      "name": "Pajak daerah: imbalan bunga 0,6% per bulan (bukan sanksi)",
+      "rate_type": "TETAP_PP",
+      "rate_basis": "0,6% per bulan",
+      "legal_reg_ids": [
+        "REG-PP-35-2023"
+      ],
+      "applicable_articles": [
+        "PP35 91(1)",
+        "PP35 96(1)",
+        "PP35 105(7)"
+      ],
+      "valid_from": "2023-06-16",
+      "valid_to": null,
+      "is_sanction": false,
+      "notes": ""
+    }
+  ]
+}

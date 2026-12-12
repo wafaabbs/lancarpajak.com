@@ -1,0 +1,19 @@
+history_id,reg_id,event_type,event_date,related_reg_id,pasal_terdampak,description,verification_status
+HIS-001,REG-UU-28-2007,MULAI_BERLAKU,2008-01-01,,,UU KUP perubahan ketiga berlaku; tarif bunga sanksi 2% per bulan (tetap).,TERVERIFIKASI
+HIS-002,REG-UU-28-2007,KETENTUAN_PERALIHAN,2008-01-01,,Pasal II angka 1,Hak dan kewajiban Tahun Pajak 2001-2007 yang belum selesai tetap memakai UU KUP sebelumnya.,TERVERIFIKASI
+HIS-003,REG-UU-6-1983,DIUBAH_OLEH,2008-01-01,REG-UU-28-2007,,Diubah ketiga kali.,TERVERIFIKASI
+HIS-004,REG-UU-6-1983,DIUBAH_OLEH,2020-11-02,REG-UU-11-2020,"8, 9, 11, 13, 13A, 14, 15, 17B, 19, 27A, 27B, 38, 44B",Ketentuan sanksi bunga beralih ke tarif KMK berbasis suku bunga acuan; 13A dan 27A dihapus; denda faktur 2% -> 1%; denda 44B 4x -> 3x.,TERVERIFIKASI
+HIS-005,REG-UU-6-1983,DIUBAH_OLEH,2021-10-29,REG-UU-7-2021,"8, 13, 14, 25, 27, 44B","HPP: 13(3) a-b menjadi bunga (acuan+20%), c-d kenaikan 75%; denda keberatan 50%->30%; denda banding 100%->60%; denda PK 60%; 44B dibedakan 1x/3x/4x.",TERVERIFIKASI
+HIS-006,REG-PP-50-2022,KETENTUAN_PERALIHAN,2022-12-12,,Pasal 71,Pasal 71: SKP terbit sejak 29 Okt 2021 dengan bunga 13(3b) yang penghitungannya mulai sebelum 29 Okt 2021 memakai tarif KMK periode 29-31 Okt 2021; kenaikan 13(3)c-d dan denda keberatan/banding/PK atas keputusan terbit sejak 29 Okt 2021 memakai UU HPP.,TERVERIFIKASI
+HIS-007,REG-UU-11-2020,DIGANTI_OLEH,2022-12-30,REG-PERPPU-2-2022,,UU Cipta Kerja diganti Perppu 2/2022.,TERVERIFIKASI
+HIS-008,REG-PERPPU-2-2022,DIGANTI_OLEH,2023-03-31,REG-UU-6-2023,,Perppu ditetapkan menjadi UU 6/2023.,TERVERIFIKASI
+HIS-009,REG-UU-6-1983,DIUBAH_OLEH,2022-12-30,REG-PERPPU-2-2022,"9, 11, 13A, 15, 17B, 19, 27A, 27B, 38","Pasal 9, 11, 15, 17B, 19, 27B, 38 dinyatakan ulang (tarif & besaran sama dengan UU 11/2020/HPP).",TERVERIFIKASI
+HIS-010,REG-KMK-540-2020,DIUBAH_OLEH,2021-11-29,REG-KMK-488-2021,,Diktum KETIGA-KELIMA tidak berlaku; KMK bulanan s.d. Sep 2021 tetap berlaku.,TERVERIFIKASI_SEBAGIAN
+HIS-011,REG-KMK-488-2021,DIUBAH_OLEH,,REG-KMK-169-2025,,Perubahan pertama (pelimpahan mandat).,BELUM_TERVERIFIKASI
+HIS-012,REG-KMK-488-2021,DIUBAH_OLEH,,REG-KMK-51-2026,,Perubahan kedua (pelimpahan mandat ke Direktur Strategi Stabilisasi Ekonomi).,BELUM_TERVERIFIKASI
+HIS-013,REG-UU-12-1985,MULAI_BERLAKU,1986-01-01,,,UU PBB berlaku.,TERVERIFIKASI
+HIS-014,REG-UU-12-1985,DIUBAH_OLEH,,REG-UU-12-1994,"3, 17, 23, 27","Pasal 3, 23 diubah; Pasal 17 dan 27 dihapus.",TERVERIFIKASI_SEBAGIAN
+HIS-015,REG-UU-28-2009,DICABUT_OLEH,2022-01-05,REG-UU-1-2022,Pasal 189 ayat (1) huruf b UU 1/2022,UU PDRD dicabut.,TERVERIFIKASI
+HIS-016,REG-UU-1-2022,KETENTUAN_PERALIHAN,2022-01-05,,Pasal 187,"Perda PDRD lama berlaku paling lama 2 tahun (s.d. 5 Jan 2024); PKB, BBNKB, MBLB paling lama 3 tahun (s.d. 5 Jan 2025). Hak/kewajiban sebelum UU HKPD diselesaikan dengan aturan lama.",TERVERIFIKASI
+HIS-017,REG-UU-1-2022,MULAI_BERLAKU,2025-01-05,,Pasal 191 ayat (1),"Ketentuan PKB, BBNKB, Pajak MBLB, dan opsen mulai berlaku (3 tahun sejak diundangkan).",TERVERIFIKASI
+HIS-018,REG-PP-35-2023,MULAI_BERLAKU,2023-06-16,,,"PP KUPDRD berlaku; tarif bunga pajak daerah 1%/1,8%/2,2%/0,6% per bulan.",TERVERIFIKASI

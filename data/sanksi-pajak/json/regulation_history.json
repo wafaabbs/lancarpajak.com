@@ -1,0 +1,189 @@
+{
+  "dataset": "RIWAYAT_PERATURAN",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Peristiwa perubahan peraturan (append-only).",
+  "record_count": 18,
+  "records": [
+    {
+      "history_id": "HIS-001",
+      "reg_id": "REG-UU-28-2007",
+      "event_type": "MULAI_BERLAKU",
+      "event_date": "2008-01-01",
+      "related_reg_id": null,
+      "pasal_terdampak": "",
+      "description": "UU KUP perubahan ketiga berlaku; tarif bunga sanksi 2% per bulan (tetap).",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-002",
+      "reg_id": "REG-UU-28-2007",
+      "event_type": "KETENTUAN_PERALIHAN",
+      "event_date": "2008-01-01",
+      "related_reg_id": null,
+      "pasal_terdampak": "Pasal II angka 1",
+      "description": "Hak dan kewajiban Tahun Pajak 2001-2007 yang belum selesai tetap memakai UU KUP sebelumnya.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-003",
+      "reg_id": "REG-UU-6-1983",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": "2008-01-01",
+      "related_reg_id": "REG-UU-28-2007",
+      "pasal_terdampak": "",
+      "description": "Diubah ketiga kali.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-004",
+      "reg_id": "REG-UU-6-1983",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": "2020-11-02",
+      "related_reg_id": "REG-UU-11-2020",
+      "pasal_terdampak": "8, 9, 11, 13, 13A, 14, 15, 17B, 19, 27A, 27B, 38, 44B",
+      "description": "Ketentuan sanksi bunga beralih ke tarif KMK berbasis suku bunga acuan; 13A dan 27A dihapus; denda faktur 2% -> 1%; denda 44B 4x -> 3x.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-005",
+      "reg_id": "REG-UU-6-1983",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": "2021-10-29",
+      "related_reg_id": "REG-UU-7-2021",
+      "pasal_terdampak": "8, 13, 14, 25, 27, 44B",
+      "description": "HPP: 13(3) a-b menjadi bunga (acuan+20%), c-d kenaikan 75%; denda keberatan 50%->30%; denda banding 100%->60%; denda PK 60%; 44B dibedakan 1x/3x/4x.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-006",
+      "reg_id": "REG-PP-50-2022",
+      "event_type": "KETENTUAN_PERALIHAN",
+      "event_date": "2022-12-12",
+      "related_reg_id": null,
+      "pasal_terdampak": "Pasal 71",
+      "description": "Pasal 71: SKP terbit sejak 29 Okt 2021 dengan bunga 13(3b) yang penghitungannya mulai sebelum 29 Okt 2021 memakai tarif KMK periode 29-31 Okt 2021; kenaikan 13(3)c-d dan denda keberatan/banding/PK atas keputusan terbit sejak 29 Okt 2021 memakai UU HPP.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-007",
+      "reg_id": "REG-UU-11-2020",
+      "event_type": "DIGANTI_OLEH",
+      "event_date": "2022-12-30",
+      "related_reg_id": "REG-PERPPU-2-2022",
+      "pasal_terdampak": "",
+      "description": "UU Cipta Kerja diganti Perppu 2/2022.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-008",
+      "reg_id": "REG-PERPPU-2-2022",
+      "event_type": "DIGANTI_OLEH",
+      "event_date": "2023-03-31",
+      "related_reg_id": "REG-UU-6-2023",
+      "pasal_terdampak": "",
+      "description": "Perppu ditetapkan menjadi UU 6/2023.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-009",
+      "reg_id": "REG-UU-6-1983",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": "2022-12-30",
+      "related_reg_id": "REG-PERPPU-2-2022",
+      "pasal_terdampak": "9, 11, 13A, 15, 17B, 19, 27A, 27B, 38",
+      "description": "Pasal 9, 11, 15, 17B, 19, 27B, 38 dinyatakan ulang (tarif & besaran sama dengan UU 11/2020/HPP).",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-010",
+      "reg_id": "REG-KMK-540-2020",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": "2021-11-29",
+      "related_reg_id": "REG-KMK-488-2021",
+      "pasal_terdampak": "",
+      "description": "Diktum KETIGA-KELIMA tidak berlaku; KMK bulanan s.d. Sep 2021 tetap berlaku.",
+      "verification_status": "TERVERIFIKASI_SEBAGIAN"
+    },
+    {
+      "history_id": "HIS-011",
+      "reg_id": "REG-KMK-488-2021",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": null,
+      "related_reg_id": "REG-KMK-169-2025",
+      "pasal_terdampak": "",
+      "description": "Perubahan pertama (pelimpahan mandat).",
+      "verification_status": "BELUM_TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-012",
+      "reg_id": "REG-KMK-488-2021",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": null,
+      "related_reg_id": "REG-KMK-51-2026",
+      "pasal_terdampak": "",
+      "description": "Perubahan kedua (pelimpahan mandat ke Direktur Strategi Stabilisasi Ekonomi).",
+      "verification_status": "BELUM_TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-013",
+      "reg_id": "REG-UU-12-1985",
+      "event_type": "MULAI_BERLAKU",
+      "event_date": "1986-01-01",
+      "related_reg_id": null,
+      "pasal_terdampak": "",
+      "description": "UU PBB berlaku.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-014",
+      "reg_id": "REG-UU-12-1985",
+      "event_type": "DIUBAH_OLEH",
+      "event_date": null,
+      "related_reg_id": "REG-UU-12-1994",
+      "pasal_terdampak": "3, 17, 23, 27",
+      "description": "Pasal 3, 23 diubah; Pasal 17 dan 27 dihapus.",
+      "verification_status": "TERVERIFIKASI_SEBAGIAN"
+    },
+    {
+      "history_id": "HIS-015",
+      "reg_id": "REG-UU-28-2009",
+      "event_type": "DICABUT_OLEH",
+      "event_date": "2022-01-05",
+      "related_reg_id": "REG-UU-1-2022",
+      "pasal_terdampak": "Pasal 189 ayat (1) huruf b UU 1/2022",
+      "description": "UU PDRD dicabut.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-016",
+      "reg_id": "REG-UU-1-2022",
+      "event_type": "KETENTUAN_PERALIHAN",
+      "event_date": "2022-01-05",
+      "related_reg_id": null,
+      "pasal_terdampak": "Pasal 187",
+      "description": "Perda PDRD lama berlaku paling lama 2 tahun (s.d. 5 Jan 2024); PKB, BBNKB, MBLB paling lama 3 tahun (s.d. 5 Jan 2025). Hak/kewajiban sebelum UU HKPD diselesaikan dengan aturan lama.",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-017",
+      "reg_id": "REG-UU-1-2022",
+      "event_type": "MULAI_BERLAKU",
+      "event_date": "2025-01-05",
+      "related_reg_id": null,
+      "pasal_terdampak": "Pasal 191 ayat (1)",
+      "description": "Ketentuan PKB, BBNKB, Pajak MBLB, dan opsen mulai berlaku (3 tahun sejak diundangkan).",
+      "verification_status": "TERVERIFIKASI"
+    },
+    {
+      "history_id": "HIS-018",
+      "reg_id": "REG-PP-35-2023",
+      "event_type": "MULAI_BERLAKU",
+      "event_date": "2023-06-16",
+      "related_reg_id": null,
+      "pasal_terdampak": "",
+      "description": "PP KUPDRD berlaku; tarif bunga pajak daerah 1%/1,8%/2,2%/0,6% per bulan.",
+      "verification_status": "TERVERIFIKASI"
+    }
+  ]
+}

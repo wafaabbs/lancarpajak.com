@@ -1,0 +1,1291 @@
+{
+  "dataset": "MASTER_FORMULA",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Formula terstruktur 1:1 dengan versi aturan. Tidak ada eval.",
+  "record_count": 75,
+  "records": [
+    {
+      "formula_id": "F-KUP-DENDA-007-01-MPPN/v1",
+      "sanction_id": "KUP-DENDA-007-01-MPPN/v1",
+      "formula_type": "FIXED_AMOUNT",
+      "expression_text": "sanksi = amount",
+      "base_variable": "per SPT terlambat/tidak disampaikan",
+      "parameters": {
+        "amount": 500000
+      },
+      "requires_user_input": [
+        "jumlah_pelanggaran"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-007-01-MLAIN/v1",
+      "sanction_id": "KUP-DENDA-007-01-MLAIN/v1",
+      "formula_type": "FIXED_AMOUNT",
+      "expression_text": "sanksi = amount",
+      "base_variable": "per SPT terlambat/tidak disampaikan",
+      "parameters": {
+        "amount": 100000
+      },
+      "requires_user_input": [
+        "jumlah_pelanggaran"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-007-01-TBADAN/v1",
+      "sanction_id": "KUP-DENDA-007-01-TBADAN/v1",
+      "formula_type": "FIXED_AMOUNT",
+      "expression_text": "sanksi = amount",
+      "base_variable": "per SPT terlambat/tidak disampaikan",
+      "parameters": {
+        "amount": 1000000
+      },
+      "requires_user_input": [
+        "jumlah_pelanggaran"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-007-01-TOP/v1",
+      "sanction_id": "KUP-DENDA-007-01-TOP/v1",
+      "formula_type": "FIXED_AMOUNT",
+      "expression_text": "sanksi = amount",
+      "base_variable": "per SPT terlambat/tidak disampaikan",
+      "parameters": {
+        "amount": 100000
+      },
+      "requires_user_input": [
+        "jumlah_pelanggaran"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-008-03/v1",
+      "sanction_id": "KUP-DENDA-008-03/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_kurang_dibayar",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "percentage": 150
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-008-03A/v1",
+      "sanction_id": "KUP-DENDA-008-03A/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_kurang_dibayar",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-008-02/v1",
+      "sanction_id": "KUP-BUNGA-008-02/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat penyampaian SPT berakhir",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-008-02/v2",
+      "sanction_id": "KUP-BUNGA-008-02/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-05",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "batas waktu penyampaian SPT Tahunan berakhir",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-008-02A/v1",
+      "sanction_id": "KUP-BUNGA-008-02A/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "jatuh tempo pembayaran berakhir",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-008-02A/v2",
+      "sanction_id": "KUP-BUNGA-008-02A/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-05",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "jatuh tempo pembayaran berakhir",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-008-05/v1",
+      "sanction_id": "KUP-KENAIKAN-008-05/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x pajak_kurang_dibayar",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "percentage": 50
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-008-05-A/v1",
+      "sanction_id": "KUP-BUNGA-008-05-A/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-10",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "batas waktu penyampaian SPT Tahunan berakhir",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-008-05-B/v1",
+      "sanction_id": "KUP-BUNGA-008-05-B/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-10",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "jatuh tempo pembayaran berakhir",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-009-02A/v1",
+      "sanction_id": "KUP-BUNGA-009-02A/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_terlambat_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_terlambat_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "tanggal jatuh tempo pembayaran",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_terlambat_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-009-02A/v2",
+      "sanction_id": "KUP-BUNGA-009-02A/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_terlambat_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_terlambat_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-05",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya tanggal jatuh tempo pembayaran",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_terlambat_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-009-02B/v1",
+      "sanction_id": "KUP-BUNGA-009-02B/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_terlambat_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_terlambat_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya batas waktu penyampaian SPT Tahunan",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_terlambat_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-009-02B/v2",
+      "sanction_id": "KUP-BUNGA-009-02B/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_terlambat_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_terlambat_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-05",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya batas waktu penyampaian SPT Tahunan",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_terlambat_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-013-02/v1",
+      "sanction_id": "KUP-BUNGA-013-02/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_SKPKB x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_SKPKB",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya SKPKB",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_SKPKB",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-013-02/v2",
+      "sanction_id": "KUP-BUNGA-013-02/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_SKPKB x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_SKPKB",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-15",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya SKPKB",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_SKPKB",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-014-05/v1",
+      "sanction_id": "KUP-BUNGA-014-05/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_masukan_yang_dikembalikan x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_masukan_yang_dikembalikan",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "(belum diverifikasi)",
+        "end_event": "(belum diverifikasi)",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_masukan_yang_dikembalikan",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-013-02A/v1",
+      "sanction_id": "KUP-BUNGA-013-02A/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_SKPKB x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_SKPKB",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-15",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat jatuh tempo pembayaran kembali berakhir",
+        "end_event": "tanggal diterbitkannya SKPKB",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_SKPKB",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-013-03-A/v1",
+      "sanction_id": "KUP-KENAIKAN-013-03-A/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x PPh_tidak_kurang_dibayar_1_tahun",
+      "base_variable": "PPh_tidak_kurang_dibayar_1_tahun",
+      "parameters": {
+        "percentage": 50
+      },
+      "requires_user_input": [
+        "PPh_tidak_kurang_dibayar_1_tahun"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-013-03-B/v1",
+      "sanction_id": "KUP-KENAIKAN-013-03-B/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x PPh_tidak_kurang_dipotong_dipungut_atau_tidak_disetor",
+      "base_variable": "PPh_tidak_kurang_dipotong_dipungut_atau_tidak_disetor",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "PPh_tidak_kurang_dipotong_dipungut_atau_tidak_disetor"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-013-03-C/v1",
+      "sanction_id": "KUP-KENAIKAN-013-03-C/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x PPN_PPnBM_tidak_kurang_dibayar",
+      "base_variable": "PPN_PPnBM_tidak_kurang_dibayar",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "PPN_PPnBM_tidak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-013-03-C/v2",
+      "sanction_id": "KUP-KENAIKAN-013-03-C/v2",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x PPN_PPnBM_tidak_kurang_dibayar",
+      "base_variable": "PPN_PPnBM_tidak_kurang_dibayar",
+      "parameters": {
+        "percentage": 75
+      },
+      "requires_user_input": [
+        "PPN_PPnBM_tidak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-013-03-D/v1",
+      "sanction_id": "KUP-KENAIKAN-013-03-D/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x PPh_dipotong_dipungut_tidak_kurang_disetor",
+      "base_variable": "PPh_dipotong_dipungut_tidak_kurang_disetor",
+      "parameters": {
+        "percentage": 75
+      },
+      "requires_user_input": [
+        "PPh_dipotong_dipungut_tidak_kurang_disetor"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-013-03-A/v1",
+      "sanction_id": "KUP-BUNGA-013-03-A/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = PPh_tidak_kurang_dibayar_1_tahun x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "PPh_tidak_kurang_dibayar_1_tahun",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-20",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya SKPKB",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "PPh_tidak_kurang_dibayar_1_tahun",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-013-03-B/v1",
+      "sanction_id": "KUP-BUNGA-013-03-B/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = PPh_tidak_kurang_dipotong_dipungut x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "PPh_tidak_kurang_dipotong_dipungut",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-20",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya SKPKB",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "PPh_tidak_kurang_dipotong_dipungut",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-013A/v1",
+      "sanction_id": "KUP-KENAIKAN-013A/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x pajak_kurang_dibayar",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "percentage": 200
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-014-03/v1",
+      "sanction_id": "KUP-BUNGA-014-03/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_STP x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_STP",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya STP",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_STP",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-014-03/v2",
+      "sanction_id": "KUP-BUNGA-014-03/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_STP x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_STP",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-05",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya STP",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_STP",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-014-04-D/v1",
+      "sanction_id": "KUP-DENDA-014-04-D/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x DPP",
+      "base_variable": "DPP",
+      "parameters": {
+        "percentage": 2
+      },
+      "requires_user_input": [
+        "DPP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-014-04-D/v2",
+      "sanction_id": "KUP-DENDA-014-04-D/v2",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x DPP",
+      "base_variable": "DPP",
+      "parameters": {
+        "percentage": 1
+      },
+      "requires_user_input": [
+        "DPP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-014-04-E/v1",
+      "sanction_id": "KUP-DENDA-014-04-E/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x DPP",
+      "base_variable": "DPP",
+      "parameters": {
+        "percentage": 2
+      },
+      "requires_user_input": [
+        "DPP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-014-04-E/v2",
+      "sanction_id": "KUP-DENDA-014-04-E/v2",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x DPP",
+      "base_variable": "DPP",
+      "parameters": {
+        "percentage": 1
+      },
+      "requires_user_input": [
+        "DPP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-014-04-F/v1",
+      "sanction_id": "KUP-DENDA-014-04-F/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x DPP",
+      "base_variable": "DPP",
+      "parameters": {
+        "percentage": 2
+      },
+      "requires_user_input": [
+        "DPP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-015-02/v1",
+      "sanction_id": "KUP-KENAIKAN-015-02/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x kekurangan_pajak_SKPKBT",
+      "base_variable": "kekurangan_pajak_SKPKBT",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "kekurangan_pajak_SKPKBT"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-015-04/v1",
+      "sanction_id": "KUP-BUNGA-015-04/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_tidak_kurang_dibayar",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "percentage": 48
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-017C-05/v1",
+      "sanction_id": "KUP-KENAIKAN-017C-05/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x jumlah_kekurangan_pembayaran_pajak",
+      "base_variable": "jumlah_kekurangan_pembayaran_pajak",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "jumlah_kekurangan_pembayaran_pajak"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-KENAIKAN-017D-05/v1",
+      "sanction_id": "KUP-KENAIKAN-017D-05/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x jumlah_kekurangan_pembayaran_pajak",
+      "base_variable": "jumlah_kekurangan_pembayaran_pajak",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "jumlah_kekurangan_pembayaran_pajak"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-019-01/v1",
+      "sanction_id": "KUP-BUNGA-019-01/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya tanggal jatuh tempo",
+        "end_event": "tanggal pembayaran atau tanggal diterbitkannya STP",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-019-01/v2",
+      "sanction_id": "KUP-BUNGA-019-01/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-00",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya tanggal jatuh tempo",
+        "end_event": "tanggal pembayaran atau tanggal diterbitkannya STP",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-019-02/v1",
+      "sanction_id": "KUP-BUNGA-019-02/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "sesuai keputusan angsuran/penundaan (rincian di PMK, belum diverifikasi)",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-019-02/v2",
+      "sanction_id": "KUP-BUNGA-019-02/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-00",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "sesuai keputusan angsuran/penundaan (rincian di PMK, belum diverifikasi)",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-019-03/v1",
+      "sanction_id": "KUP-BUNGA-019-03/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x jumlah_bulan(tanggal_mulai, tanggal_akhir)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+        "max_months": null,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya batas waktu penyampaian SPT Tahunan (Pasal 3 ayat 3 huruf b dan c)",
+        "end_event": "tanggal dibayarnya kekurangan",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-BUNGA-019-03/v2",
+      "sanction_id": "KUP-BUNGA-019-03/v2",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-KUP-ACUAN-00",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "berakhirnya batas waktu penyampaian SPT Tahunan (Pasal 3 ayat 3 huruf b dan c)",
+        "end_event": "tanggal dibayarnya kekurangan",
+        "rate_lookup": "TARIF_PADA_TANGGAL_MULAI_PENGHITUNGAN"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-025-09/v1",
+      "sanction_id": "KUP-DENDA-025-09/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 50
+      },
+      "requires_user_input": [
+        "pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-025-09/v2",
+      "sanction_id": "KUP-DENDA-025-09/v2",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 30
+      },
+      "requires_user_input": [
+        "pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-027-05D/v1",
+      "sanction_id": "KUP-DENDA-027-05D/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-027-05D/v2",
+      "sanction_id": "KUP-DENDA-027-05D/v2",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 60
+      },
+      "requires_user_input": [
+        "pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-027-05F/v1",
+      "sanction_id": "KUP-DENDA-027-05F/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_putusan_PK_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_putusan_PK_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 60
+      },
+      "requires_user_input": [
+        "pajak_putusan_PK_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-044B-02/v1",
+      "sanction_id": "KUP-DENDA-044B-02/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_tidak_kurang_dibayar_atau_tidak_seharusnya_dikembalikan",
+      "base_variable": "pajak_tidak_kurang_dibayar_atau_tidak_seharusnya_dikembalikan",
+      "parameters": {
+        "percentage": 400,
+        "multiplier": 4
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar_atau_tidak_seharusnya_dikembalikan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-044B-02/v2",
+      "sanction_id": "KUP-DENDA-044B-02/v2",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_tidak_kurang_dibayar_atau_tidak_seharusnya_dikembalikan",
+      "base_variable": "pajak_tidak_kurang_dibayar_atau_tidak_seharusnya_dikembalikan",
+      "parameters": {
+        "percentage": 300,
+        "multiplier": 3
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar_atau_tidak_seharusnya_dikembalikan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-044B-02-A/v1",
+      "sanction_id": "KUP-DENDA-044B-02-A/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x kerugian_pada_pendapatan_negara",
+      "base_variable": "kerugian_pada_pendapatan_negara",
+      "parameters": {
+        "percentage": 100,
+        "multiplier": 1
+      },
+      "requires_user_input": [
+        "kerugian_pada_pendapatan_negara"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-044B-02-B/v1",
+      "sanction_id": "KUP-DENDA-044B-02-B/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x kerugian_pada_pendapatan_negara",
+      "base_variable": "kerugian_pada_pendapatan_negara",
+      "parameters": {
+        "percentage": 300,
+        "multiplier": 3
+      },
+      "requires_user_input": [
+        "kerugian_pada_pendapatan_negara"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-KUP-DENDA-044B-02-C/v1",
+      "sanction_id": "KUP-DENDA-044B-02-C/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x jumlah_pajak_dalam_faktur_bukti_potong_pungut_setor",
+      "base_variable": "jumlah_pajak_dalam_faktur_bukti_potong_pungut_setor",
+      "parameters": {
+        "percentage": 400,
+        "multiplier": 4
+      },
+      "requires_user_input": [
+        "jumlah_pajak_dalam_faktur_bukti_potong_pungut_setor"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PBB-DENDA-010-03/v1",
+      "sanction_id": "PBB-DENDA-010-03/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pokok_pajak_SKP",
+      "base_variable": "pokok_pajak_SKP",
+      "parameters": {
+        "percentage": 25
+      },
+      "requires_user_input": [
+        "pokok_pajak_SKP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PBB-DENDA-010-04/v1",
+      "sanction_id": "PBB-DENDA-010-04/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x selisih_pajak_terutang_vs_SPOP",
+      "base_variable": "selisih_pajak_terutang_vs_SPOP",
+      "parameters": {
+        "percentage": 25
+      },
+      "requires_user_input": [
+        "selisih_pajak_terutang_vs_SPOP"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PBB-DENDA-011-03/v1",
+      "sanction_id": "PBB-DENDA-011-03/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_terutang_tidak_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_terutang_tidak_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-PBB-TETAP-2PCT",
+        "max_months": 24,
+        "month_counting": "TIDAK_DIATUR_DALAM_UU",
+        "start_event": "tanggal jatuh tempo",
+        "end_event": "hari pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_terutang_tidak_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-059-07/v1",
+      "sanction_id": "PD-BUNGA-059-07/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = BPHTB_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "BPHTB_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-PD-1_0",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "tanggal jatuh tempo pembayaran",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "BPHTB_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-DENDA-060-02-A/v1",
+      "sanction_id": "PD-DENDA-060-02-A/v1",
+      "formula_type": "FIXED_AMOUNT",
+      "expression_text": "sanksi = amount",
+      "base_variable": "per pelanggaran",
+      "parameters": {
+        "amount": 10000000
+      },
+      "requires_user_input": [
+        "jumlah_pelanggaran"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-DENDA-060-02-B/v1",
+      "sanction_id": "PD-DENDA-060-02-B/v1",
+      "formula_type": "FIXED_AMOUNT",
+      "expression_text": "sanksi = amount",
+      "base_variable": "per laporan",
+      "parameters": {
+        "amount": 1000000
+      },
+      "requires_user_input": [
+        "jumlah_pelanggaran"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-DENDA-070-01/v1",
+      "sanction_id": "PD-DENDA-070-01/v1",
+      "formula_type": "MANUAL_ASSESSMENT",
+      "expression_text": "tidak dihitung otomatis; nilai ditetapkan pejabat/Perda/proses hukum",
+      "base_variable": "per SPTPD",
+      "parameters": {},
+      "requires_user_input": [],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-071-04/v1",
+      "sanction_id": "PD-BUNGA-071-04/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_pembetulan x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_pembetulan",
+      "parameters": {
+        "rate_group_id": "RG-PD-1_0",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "(titik awal belum diverifikasi kata per kata)",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_pembetulan",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-072-04/v1",
+      "sanction_id": "PD-BUNGA-072-04/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_penelitian x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_penelitian",
+      "parameters": {
+        "rate_group_id": "RG-PD-1_0",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak",
+        "end_event": "(titik akhir belum diverifikasi kata per kata)",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_penelitian",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-077-01/v1",
+      "sanction_id": "PD-BUNGA-077-01/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_SKPDKB x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_SKPDKB",
+      "parameters": {
+        "rate_group_id": "RG-PD-1_8",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya SKPDKB",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_SKPDKB",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-077-02/v1",
+      "sanction_id": "PD-BUNGA-077-02/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar_SKPDKB x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar_SKPDKB",
+      "parameters": {
+        "rate_group_id": "RG-PD-2_2",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "saat terutangnya pajak / berakhirnya Masa Pajak, bagian Tahun Pajak, atau Tahun Pajak",
+        "end_event": "tanggal diterbitkannya SKPDKB",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar_SKPDKB",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-KENAIKAN-077-02-A/v1",
+      "sanction_id": "PD-KENAIKAN-077-02-A/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x pokok_pajak_kurang_dibayar",
+      "base_variable": "pokok_pajak_kurang_dibayar",
+      "parameters": {
+        "percentage": 50
+      },
+      "requires_user_input": [
+        "pokok_pajak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-KENAIKAN-077-02-B/v1",
+      "sanction_id": "PD-KENAIKAN-077-02-B/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x pokok_pajak_kurang_dibayar",
+      "base_variable": "pokok_pajak_kurang_dibayar",
+      "parameters": {
+        "percentage": 25
+      },
+      "requires_user_input": [
+        "pokok_pajak_kurang_dibayar"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-KENAIKAN-077-03/v1",
+      "sanction_id": "PD-KENAIKAN-077-03/v1",
+      "formula_type": "TAX_INCREASE",
+      "expression_text": "sanksi = percentage / 100 x kekurangan_pajak_SKPDKBT",
+      "base_variable": "kekurangan_pajak_SKPDKBT",
+      "parameters": {
+        "percentage": 100
+      },
+      "requires_user_input": [
+        "kekurangan_pajak_SKPDKBT"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-078-04/v1",
+      "sanction_id": "PD-BUNGA-078-04/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-PD-1_0",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "tanggal jatuh tempo pembayaran",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-078-05/v1",
+      "sanction_id": "PD-BUNGA-078-05/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_tidak_kurang_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_tidak_kurang_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-PD-0_6",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "tanggal jatuh tempo pembayaran",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_tidak_kurang_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-BUNGA-103-09/v1",
+      "sanction_id": "PD-BUNGA-103-09/v1",
+      "formula_type": "MONTHLY_INTEREST",
+      "expression_text": "sanksi = pajak_yang_masih_harus_dibayar x tarif_per_bulan(rate_group_id, tanggal_mulai) / 100 x min(jumlah_bulan(tanggal_mulai, tanggal_akhir), max_months)",
+      "base_variable": "pajak_yang_masih_harus_dibayar",
+      "parameters": {
+        "rate_group_id": "RG-PD-0_6",
+        "max_months": 24,
+        "month_counting": "BAGIAN_BULAN_DIHITUNG_PENUH",
+        "start_event": "sesuai keputusan angsuran/penundaan (rincian belum diverifikasi)",
+        "end_event": "tanggal pembayaran",
+        "rate_lookup": "TARIF_TETAP_SESUAI_GRUP"
+      },
+      "requires_user_input": [
+        "pajak_yang_masih_harus_dibayar",
+        "tanggal_mulai",
+        "tanggal_akhir"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-DENDA-091-03/v1",
+      "sanction_id": "PD-DENDA-091-03/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 30
+      },
+      "requires_user_input": [
+        "pajak_keputusan_keberatan_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    },
+    {
+      "formula_id": "F-PD-DENDA-096-04/v1",
+      "sanction_id": "PD-DENDA-096-04/v1",
+      "formula_type": "PERCENTAGE_OF_TAX",
+      "expression_text": "sanksi = percentage / 100 x pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan",
+      "base_variable": "pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan",
+      "parameters": {
+        "percentage": 60
+      },
+      "requires_user_input": [
+        "pajak_putusan_banding_dikurangi_pembayaran_sebelum_keberatan"
+      ],
+      "notes": "expression_text hanya deskripsi untuk manusia, BUKAN kode untuk eval. Mesin kalkulator membaca formula_type + parameters."
+    }
+  ]
+}

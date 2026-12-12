@@ -1,0 +1,319 @@
+{
+  "dataset": "MASTER_JENIS_PAJAK",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Jenis pajak pusat dan daerah.",
+  "record_count": 31,
+  "records": [
+    {
+      "tax_type_id": "KUP",
+      "tax_type_name": "Ketentuan umum (berlaku lintas jenis pajak pusat)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "-",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": ""
+    },
+    {
+      "tax_type_id": "PPH_OP",
+      "tax_type_name": "PPh Orang Pribadi (SPT Tahunan)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": ""
+    },
+    {
+      "tax_type_id": "PPH_BADAN",
+      "tax_type_name": "PPh Badan (SPT Tahunan)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": ""
+    },
+    {
+      "tax_type_id": "PPH21",
+      "tax_type_name": "PPh Pasal 21/26 (pemotongan atas penghasilan orang pribadi)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH22",
+      "tax_type_name": "PPh Pasal 22",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH23",
+      "tax_type_name": "PPh Pasal 23",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH24",
+      "tax_type_name": "PPh Pasal 24 (kredit pajak luar negeri; sanksi melalui SPT Tahunan)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH25",
+      "tax_type_name": "PPh Pasal 25 (angsuran)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH26",
+      "tax_type_name": "PPh Pasal 26",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH4_2",
+      "tax_type_name": "PPh Final Pasal 4 ayat (2)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH15",
+      "tax_type_name": "PPh Pasal 15",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPH_UNIFIKASI",
+      "tax_type_name": "PPh Unifikasi (SPT Masa PPh Unifikasi)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP (tidak ada sanksi tersendiri dalam UU PPh yang dipetakan)."
+    },
+    {
+      "tax_type_id": "PPN",
+      "tax_type_name": "Pajak Pertambahan Nilai",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Sanksi administratif mengikuti UU KUP; UU PPN sendiri belum ditelusuri untuk sanksi tambahan."
+    },
+    {
+      "tax_type_id": "PPNBM",
+      "tax_type_name": "Pajak Penjualan atas Barang Mewah",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-28-2007",
+      "region_dependent": false,
+      "notes": "Dilaporkan dalam SPT Masa PPN."
+    },
+    {
+      "tax_type_id": "PBB_P5L",
+      "tax_type_name": "PBB sektor pusat (perkebunan, perhutanan, pertambangan, dll.)",
+      "tax_category": "PUSAT",
+      "government_level": "PUSAT",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-12-1985",
+      "region_dependent": false,
+      "notes": "Cakupan sektor P5L belum diverifikasi dari naskah."
+    },
+    {
+      "tax_type_id": "PKB",
+      "tax_type_name": "Pajak Kendaraan Bermotor",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191)."
+    },
+    {
+      "tax_type_id": "BBNKB",
+      "tax_type_name": "Bea Balik Nama Kendaraan Bermotor",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191)."
+    },
+    {
+      "tax_type_id": "PAB",
+      "tax_type_name": "Pajak Alat Berat",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "PAP",
+      "tax_type_name": "Pajak Air Permukaan",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "PBBKB",
+      "tax_type_name": "Pajak Bahan Bakar Kendaraan Bermotor",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "PAJAK_ROKOK",
+      "tax_type_name": "Pajak Rokok",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "OPSEN_MBLB",
+      "tax_type_name": "Opsen Pajak MBLB",
+      "tax_category": "DAERAH",
+      "government_level": "PROVINSI",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191)."
+    },
+    {
+      "tax_type_id": "PBB_P2",
+      "tax_type_name": "PBB Perdesaan dan Perkotaan",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "REKLAME",
+      "tax_type_name": "Pajak Reklame",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "PAT",
+      "tax_type_name": "Pajak Air Tanah",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "OPSEN_PKB",
+      "tax_type_name": "Opsen PKB",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191)."
+    },
+    {
+      "tax_type_id": "OPSEN_BBNKB",
+      "tax_type_name": "Opsen BBNKB",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "OFFICIAL_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191)."
+    },
+    {
+      "tax_type_id": "BPHTB",
+      "tax_type_name": "Bea Perolehan Hak atas Tanah dan Bangunan",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "PBJT",
+      "tax_type_name": "Pajak Barang dan Jasa Tertentu (makanan/minuman, tenaga listrik, perhotelan, parkir, kesenian & hiburan)",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    },
+    {
+      "tax_type_id": "MBLB",
+      "tax_type_name": "Pajak Mineral Bukan Logam dan Batuan",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda. Ketentuan HKPD berlaku mulai 5 Jan 2025 (Pasal 191)."
+    },
+    {
+      "tax_type_id": "SBW",
+      "tax_type_name": "Pajak Sarang Burung Walet",
+      "tax_category": "DAERAH",
+      "government_level": "KABKOTA",
+      "collection_method": "SELF_ASSESSMENT",
+      "primary_reg_id": "REG-UU-1-2022",
+      "region_dependent": true,
+      "notes": "Penggolongan pemungutan menurut PP 35/2023 Pasal 3. Besaran & tata cara dapat berbeda per Perda."
+    }
+  ]
+}

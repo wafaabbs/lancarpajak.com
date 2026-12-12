@@ -1,0 +1,33 @@
+{
+  "dataset": "MASTER_KATEGORI_SANKSI",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Empat kategori sanksi; PIDANA tidak dihitung aplikasi.",
+  "record_count": 4,
+  "records": [
+    {
+      "category_id": "DENDA",
+      "name": "Denda",
+      "description": "Sanksi administratif berupa jumlah tetap (nominal) atau persentase sekali kena dari suatu dasar pengenaan.",
+      "calculable_by_app": true
+    },
+    {
+      "category_id": "BUNGA",
+      "name": "Bunga",
+      "description": "Sanksi administratif yang dihitung per bulan (atau persentase tetap menurut UU lama) atas pajak yang terlambat/kurang dibayar.",
+      "calculable_by_app": true
+    },
+    {
+      "category_id": "KENAIKAN",
+      "name": "Kenaikan",
+      "description": "Sanksi administratif berupa persentase dari pokok pajak yang kurang dibayar dalam surat ketetapan.",
+      "calculable_by_app": true
+    },
+    {
+      "category_id": "PIDANA",
+      "name": "Pidana",
+      "description": "Ancaman pidana penjara/kurungan/denda pidana. Hanya katalog informasi; besaran ditentukan putusan pengadilan, TIDAK dihitung otomatis.",
+      "calculable_by_app": false
+    }
+  ]
+}

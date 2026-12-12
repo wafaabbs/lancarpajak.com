@@ -1,0 +1,61 @@
+# Sinkron otomatis tarif bunga KMK (sanksi pajak) dari situs BKF Kemenkeu.
+# KMK tarif bulan berikutnya biasanya terbit beberapa hari sebelum awal bulan, jadi dicek setiap hari.
+# - Bulan baru  -> ditambahkan ke data/sanksi-pajak, database dibangun ulang & divalidasi, lalu di-commit.
+# - Konflik baru (situs beda dengan database) atau format halaman berubah -> workflow GAGAL (GitHub mengirim notifikasi),
+#   data yang sudah ada tidak pernah ditimpa. Kaji lalu catat di data/sanksi-pajak/scripts/sync_config.json.
+name: Sinkron tarif bunga KMK
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # setiap hari 07:17 WIB
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tarif-bunga
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang openpyxl
+        run: pip install "openpyxl==3.1.5"
+
+      - name: Sinkron (cek 4 bulan terakhir s.d. bulan depan)
+        id: sync
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          FROM=$(date -u -d "$(date -u +%Y-%m-01) -3 month" +%Y-%m)
+          set +e
+          python data/sanksi-pajak/scripts/sync_tarif_fiskal.py --from "$FROM"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Commit bila ada tarif baru
+        if: steps.sync.outputs.code == '0' || steps.sync.outputs.code == '2'
+        run: |
+          if git diff --quiet -- data/sanksi-pajak/json; then
+            echo "Tidak ada tarif baru."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sanksi-pajak
+          git commit -m "data(sanksi-pajak): sinkron otomatis tarif bunga KMK"
+          git push
+
+      - name: Gagal bila error / konflik baru
+        if: steps.sync.outputs.code != '0'
+        run: |
+          echo "::error::sync_tarif_fiskal.py keluar dengan kode ${{ steps.sync.outputs.code }} (1 = error/format berubah/validasi gagal, 2 = konflik baru). Lihat log & data/sanksi-pajak/LAPORAN_SINKRON_TARIF.md."
+          exit 1

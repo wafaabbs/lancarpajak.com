@@ -1,0 +1,804 @@
+{
+  "dataset": "MASTER_PELANGGARAN",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Jenis pelanggaran.",
+  "record_count": 50,
+  "records": [
+    {
+      "violation_id": "V001",
+      "violation_name": "Terlambat/tidak menyampaikan SPT Masa PPN",
+      "violation_description": "SPT Masa PPN tidak disampaikan dalam jangka waktu Pasal 3(3) atau batas perpanjangan.",
+      "tax_types": [
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V002",
+      "violation_name": "Terlambat/tidak menyampaikan SPT Masa lainnya",
+      "violation_description": "SPT Masa selain PPN tidak disampaikan tepat waktu.",
+      "tax_types": [
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V003",
+      "violation_name": "Terlambat/tidak menyampaikan SPT Tahunan PPh Badan",
+      "violation_description": "SPT Tahunan PPh Wajib Pajak badan tidak disampaikan tepat waktu.",
+      "tax_types": [
+        "PPH_BADAN"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V004",
+      "violation_name": "Terlambat/tidak menyampaikan SPT Tahunan PPh Orang Pribadi",
+      "violation_description": "SPT Tahunan PPh Wajib Pajak orang pribadi tidak disampaikan tepat waktu.",
+      "tax_types": [
+        "PPH_OP"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V005",
+      "violation_name": "Pembetulan SPT Tahunan yang menyebabkan utang pajak lebih besar",
+      "violation_description": "Wajib Pajak membetulkan sendiri SPT Tahunan sehingga pajak kurang dibayar bertambah.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V006",
+      "violation_name": "Pembetulan SPT Masa yang menyebabkan utang pajak lebih besar",
+      "violation_description": "Wajib Pajak membetulkan sendiri SPT Masa sehingga pajak kurang dibayar bertambah.",
+      "tax_types": [
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V007",
+      "violation_name": "Pengungkapan ketidakbenaran perbuatan (Pasal 8 ayat 3)",
+      "violation_description": "Wajib Pajak mengungkapkan sendiri ketidakbenaran perbuatan (tidak menyampaikan SPT / SPT tidak benar) saat pemeriksaan bukti permulaan, sebelum penyidikan diberitahukan ke Penuntut Umum.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V008",
+      "violation_name": "Pengungkapan ketidakbenaran pengisian SPT saat pemeriksaan (Pasal 8 ayat 4-5)",
+      "violation_description": "Selama pemeriksaan dan sebelum SKP terbit, Wajib Pajak mengungkapkan ketidakbenaran pengisian SPT dengan laporan tersendiri.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V009",
+      "violation_name": "Terlambat membayar/menyetor pajak Masa (Pasal 9 ayat 2a)",
+      "violation_description": "Pembayaran atau penyetoran pajak terutang untuk suatu Masa Pajak dilakukan setelah tanggal jatuh tempo.",
+      "tax_types": [
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V010",
+      "violation_name": "Terlambat membayar kekurangan pajak SPT Tahunan (Pasal 9 ayat 2b)",
+      "violation_description": "Kekurangan pajak terutang SPT Tahunan dibayar setelah batas waktu penyampaian SPT Tahunan.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V011",
+      "violation_name": "SKPKB karena pajak tidak/kurang dibayar atau NPWP/PKP jabatan (Pasal 13 ayat 1 huruf a, e)",
+      "violation_description": "Hasil pemeriksaan menunjukkan pajak tidak/kurang dibayar, atau NPWP/PKP diterbitkan secara jabatan.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V012",
+      "violation_name": "SKPKB karena PKP tidak melakukan penyerahan setelah restitusi/pengkreditan PM (Pasal 13 ayat 1 huruf f)",
+      "violation_description": "PKP tidak melakukan penyerahan/ekspor tetapi telah mendapat pengembalian atau mengkreditkan Pajak Masukan (Pasal 9 ayat 6e UU PPN).",
+      "tax_types": [
+        "PPN"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V013",
+      "violation_name": "SKPKB karena SPT tidak disampaikan setelah ditegur, PPN tidak seharusnya kompensasi/tarif 0%, atau pembukuan tidak dipenuhi (Pasal 13 ayat 1 huruf b, c, d)",
+      "violation_description": "Ketetapan secara jabatan/pemeriksaan atas kondisi Pasal 13(1) b, c, d.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V014",
+      "violation_name": "Kealpaan pertama kali (Pasal 13A UU 28/2007)",
+      "violation_description": "Karena kealpaan tidak menyampaikan SPT atau menyampaikan SPT tidak benar/tidak lengkap, pertama kali; dikenai kenaikan dalam SKPKB, bukan pidana.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V015",
+      "violation_name": "STP atas PPh tahun berjalan tidak/kurang bayar atau salah tulis/hitung (Pasal 14 ayat 1 huruf a, b)",
+      "violation_description": "DJP menerbitkan STP atas PPh tahun berjalan yang tidak/kurang dibayar atau kekurangan karena salah tulis/salah hitung.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V016",
+      "violation_name": "PKP tidak membuat / terlambat membuat faktur pajak (Pasal 14 ayat 1 huruf d)",
+      "violation_description": "Pengusaha yang telah dikukuhkan sebagai PKP tidak membuat atau terlambat membuat faktur pajak.",
+      "tax_types": [
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V017",
+      "violation_name": "PKP tidak mengisi faktur pajak secara lengkap (Pasal 14 ayat 1 huruf e)",
+      "violation_description": "Faktur pajak tidak diisi lengkap sesuai Pasal 13 ayat (5) UU PPN.",
+      "tax_types": [
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V018",
+      "violation_name": "PKP melaporkan faktur pajak tidak sesuai masa penerbitan (Pasal 14 ayat 1 huruf f UU 28/2007)",
+      "violation_description": "Ketentuan dihapus oleh UU 11/2020.",
+      "tax_types": [
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V019",
+      "violation_name": "PKP gagal berproduksi yang telah diberi pengembalian Pajak Masukan (Pasal 14 ayat 1 huruf g UU 28/2007 / Pasal 13 ayat 1 huruf f)",
+      "violation_description": "Sejak UU 11/2020 dipindah menjadi SKPKB Pasal 13(1) huruf f.",
+      "tax_types": [
+        "PPN"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V020",
+      "violation_name": "SKPKBT karena data baru (Pasal 15 ayat 2)",
+      "violation_description": "Kekurangan pajak dalam SKPKBT ditambah kenaikan 100%, kecuali diungkapkan sendiri sebelum pemeriksaan (Pasal 15 ayat 3).",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V021",
+      "violation_name": "SKPKBT dalam rangka penyidikan tindak pidana (Pasal 15 ayat 4 UU 28/2007)",
+      "violation_description": "SKPKBT diterbitkan setelah lewat 5 tahun karena WP dipidana: ditambah bunga 48%. Dihapus oleh UU 11/2020.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V022",
+      "violation_name": "Pengembalian pendahuluan kemudian terbit SKPKB (Pasal 17C ayat 5)",
+      "violation_description": "WP dengan kriteria tertentu yang mendapat pengembalian pendahuluan, kemudian diterbitkan SKPKB.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V023",
+      "violation_name": "Pengembalian pendahuluan WP persyaratan tertentu kemudian terbit SKPKB (Pasal 17D ayat 5)",
+      "violation_description": "WP persyaratan tertentu yang mendapat pengembalian pendahuluan, kemudian diterbitkan SKPKB.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V024",
+      "violation_name": "Terlambat melunasi ketetapan/keputusan/putusan (Pasal 19 ayat 1)",
+      "violation_description": "SKPKB/SKPKBT, SK Pembetulan, SK Keberatan, Putusan Banding/PK yang menambah pajak tidak dilunasi sampai jatuh tempo.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V025",
+      "violation_name": "Angsuran atau penundaan pembayaran pajak (Pasal 19 ayat 2)",
+      "violation_description": "WP diperbolehkan mengangsur atau menunda pembayaran pajak.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V026",
+      "violation_name": "Penundaan penyampaian SPT Tahunan dengan kekurangan pembayaran (Pasal 19 ayat 3)",
+      "violation_description": "Perpanjangan penyampaian SPT Tahunan, dan penghitungan sementara kurang dari pajak sebenarnya terutang.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V027",
+      "violation_name": "Keberatan ditolak atau dikabulkan sebagian (Pasal 25 ayat 9)",
+      "violation_description": "Keberatan ditolak/dikabulkan sebagian, WP tidak mengajukan banding.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V028",
+      "violation_name": "Banding ditolak atau dikabulkan sebagian (Pasal 27 ayat 5d)",
+      "violation_description": "Permohonan banding ditolak atau dikabulkan sebagian.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V029",
+      "violation_name": "Peninjauan kembali ditolak/dikabulkan sebagian (Pasal 27 ayat 5f)",
+      "violation_description": "Putusan PK menolak atau mengabulkan sebagian, sehingga pajak yang harus dibayar bertambah.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V030",
+      "violation_name": "Penghentian penyidikan (Pasal 44B)",
+      "violation_description": "Penyidikan dihentikan atas permintaan Menteri Keuangan setelah WP melunasi pajak beserta denda.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V031",
+      "violation_name": "Tindak pidana perpajakan pusat",
+      "violation_description": "Perbuatan yang diancam pidana dalam Bab VIII UU KUP.",
+      "tax_types": [
+        "PPH_OP",
+        "PPH_BADAN",
+        "PPH21",
+        "PPH22",
+        "PPH23",
+        "PPH25",
+        "PPH26",
+        "PPH4_2",
+        "PPH15",
+        "PPH_UNIFIKASI",
+        "PPN",
+        "PPNBM"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V101",
+      "violation_name": "SPOP tidak disampaikan setelah ditegur (PBB Pasal 10 ayat 3)",
+      "violation_description": "Surat Pemberitahuan Objek Pajak tidak dikembalikan dan setelah ditegur tidak dikembalikan pada waktunya.",
+      "tax_types": [
+        "PBB_P5L"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V102",
+      "violation_name": "Pajak terutang lebih besar dari SPOP (PBB Pasal 10 ayat 4)",
+      "violation_description": "Hasil pemeriksaan/keterangan lain menunjukkan PBB terutang lebih besar dari yang dihitung berdasarkan SPOP.",
+      "tax_types": [
+        "PBB_P5L"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V103",
+      "violation_name": "Terlambat membayar PBB (PBB Pasal 11 ayat 3)",
+      "violation_description": "PBB yang terutang tidak dibayar pada saat jatuh tempo.",
+      "tax_types": [
+        "PBB_P5L"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V104",
+      "violation_name": "Tindak pidana PBB",
+      "violation_description": "Perbuatan yang diancam pidana dalam UU 12/1985 Pasal 24-25.",
+      "tax_types": [
+        "PBB_P5L"
+      ],
+      "tax_category": "PUSAT"
+    },
+    {
+      "violation_id": "V201",
+      "violation_name": "BPHTB terlambat dibayar (PP 35/2023 Pasal 59 ayat 7)",
+      "violation_description": "BPHTB tidak atau kurang dibayar setelah saat terutang.",
+      "tax_types": [
+        "BPHTB"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V202",
+      "violation_name": "PPAT/notaris menandatangani akta tanpa bukti pembayaran BPHTB (PP 35/2023 Pasal 60 ayat 2 huruf a)",
+      "violation_description": "Pejabat menandatangani akta pemindahan hak sebelum WP menyerahkan bukti pembayaran BPHTB.",
+      "tax_types": [
+        "BPHTB"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V203",
+      "violation_name": "PPAT/notaris terlambat melaporkan akta (PP 35/2023 Pasal 60 ayat 2 huruf b)",
+      "violation_description": "Laporan pembuatan akta/risalah lelang tidak disampaikan paling lambat tanggal 10 bulan berikutnya.",
+      "tax_types": [
+        "BPHTB"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V204",
+      "violation_name": "SPTPD tidak/terlambat disampaikan (PP 35/2023 Pasal 70)",
+      "violation_description": "SPTPD tidak disampaikan dalam jangka waktu yang ditentukan; denda per SPTPD sesuai Perda.",
+      "tax_types": [
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V205",
+      "violation_name": "Pembetulan SPTPD yang menyebabkan kurang bayar (PP 35/2023 Pasal 71 ayat 4)",
+      "violation_description": "WP membetulkan SPTPD sehingga pajak kurang bayar.",
+      "tax_types": [
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V206",
+      "violation_name": "STPD hasil penelitian SPTPD (PP 35/2023 Pasal 72 ayat 4)",
+      "violation_description": "Penelitian SPTPD menunjukkan kurang bayar karena salah tulis/hitung, dsb.",
+      "tax_types": [
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V207",
+      "violation_name": "SKPDKB hasil pemeriksaan (PP 35/2023 Pasal 75 ayat 2 huruf a, Pasal 77 ayat 1)",
+      "violation_description": "Pemeriksaan menunjukkan pajak tidak/kurang dibayar.",
+      "tax_types": [
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V208",
+      "violation_name": "SKPDKB secara jabatan (PP 35/2023 Pasal 75 ayat 2 huruf b, Pasal 77 ayat 2)",
+      "violation_description": "SPTPD tidak disampaikan setelah ditegur, atau kewajiban Pasal 67(1)/74(1) tidak dipenuhi.",
+      "tax_types": [
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V209",
+      "violation_name": "SKPDKBT karena data baru (PP 35/2023 Pasal 77 ayat 3)",
+      "violation_description": "Ditemukan data baru yang menambah jumlah pajak terutang.",
+      "tax_types": [
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V210",
+      "violation_name": "Pajak daerah tidak/kurang dibayar setelah jatuh tempo (PP 35/2023 Pasal 78 ayat 4)",
+      "violation_description": "Pajak dalam SKPD/SPPT tidak dibayar setelah jatuh tempo, pajak self-assessment tidak/kurang dibayar, atau kekurangan hasil penelitian SPTPD; ditagih dengan STPD.",
+      "tax_types": [
+        "PKB",
+        "BBNKB",
+        "PAB",
+        "PAP",
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "PBB_P2",
+        "REKLAME",
+        "PAT",
+        "OPSEN_PKB",
+        "OPSEN_BBNKB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V211",
+      "violation_name": "Keberatan pajak daerah ditolak/dikabulkan sebagian (PP 35/2023 Pasal 91 ayat 3)",
+      "violation_description": "Keberatan ditolak atau dikabulkan sebagian dan WP tidak banding.",
+      "tax_types": [
+        "PKB",
+        "BBNKB",
+        "PAB",
+        "PAP",
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "PBB_P2",
+        "REKLAME",
+        "PAT",
+        "OPSEN_PKB",
+        "OPSEN_BBNKB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V212",
+      "violation_name": "Banding pajak daerah ditolak/dikabulkan sebagian (PP 35/2023 Pasal 96 ayat 4)",
+      "violation_description": "Permohonan banding ditolak atau dikabulkan sebagian.",
+      "tax_types": [
+        "PKB",
+        "BBNKB",
+        "PAB",
+        "PAP",
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "PBB_P2",
+        "REKLAME",
+        "PAT",
+        "OPSEN_PKB",
+        "OPSEN_BBNKB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V213",
+      "violation_name": "Tindak pidana pajak daerah (UU 1/2022 Pasal 181)",
+      "violation_description": "Kealpaan atau kesengajaan tidak menyampaikan SPTPD atau mengisi tidak benar sehingga merugikan keuangan daerah.",
+      "tax_types": [
+        "PKB",
+        "BBNKB",
+        "PAB",
+        "PAP",
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "PBB_P2",
+        "REKLAME",
+        "PAT",
+        "OPSEN_PKB",
+        "OPSEN_BBNKB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V214",
+      "violation_name": "Ketetapan/keputusan pajak daerah tidak dibayar setelah jatuh tempo (PP 35/2023 Pasal 78 ayat 5)",
+      "violation_description": "SK Pembetulan, SK Keberatan, Putusan Banding, SKPDKB/SKPDKBT tidak atau kurang dibayar setelah jatuh tempo.",
+      "tax_types": [
+        "PKB",
+        "BBNKB",
+        "PAB",
+        "PAP",
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "PBB_P2",
+        "REKLAME",
+        "PAT",
+        "OPSEN_PKB",
+        "OPSEN_BBNKB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    },
+    {
+      "violation_id": "V215",
+      "violation_name": "Angsuran/penundaan pembayaran pajak daerah (PP 35/2023 Pasal 103 ayat 9)",
+      "violation_description": "WP mendapat persetujuan mengangsur atau menunda pembayaran pajak daerah.",
+      "tax_types": [
+        "PKB",
+        "BBNKB",
+        "PAB",
+        "PAP",
+        "PBBKB",
+        "PAJAK_ROKOK",
+        "OPSEN_MBLB",
+        "PBB_P2",
+        "REKLAME",
+        "PAT",
+        "OPSEN_PKB",
+        "OPSEN_BBNKB",
+        "BPHTB",
+        "PBJT",
+        "MBLB",
+        "SBW"
+      ],
+      "tax_category": "DAERAH"
+    }
+  ]
+}

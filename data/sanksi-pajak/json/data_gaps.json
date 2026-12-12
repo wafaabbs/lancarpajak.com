@@ -1,0 +1,242 @@
+{
+  "dataset": "DATA_BELUM_TERVERIFIKASI",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Data yang belum tersedia/terverifikasi dan tindak lanjutnya.",
+  "record_count": 15,
+  "records": [
+    {
+      "gap_id": "GAP-001",
+      "area": "TARIF_BUNGA",
+      "description": "Tarif KMK periode November 2020 belum diinput (tidak tersedia di situs BKF).",
+      "impact": "Bunga KUP dengan tanggal mulai penghitungan pada periode itu tidak dapat dihitung.",
+      "next_action": "Unduh KMK tarif bunga bulanan dari fiskal.kemenkeu.go.id / pajak.go.id, input per bulan.",
+      "related_ids": [
+        "RG-KUP-ACUAN-00",
+        "RG-KUP-ACUAN-05",
+        "RG-KUP-ACUAN-10",
+        "RG-KUP-ACUAN-15",
+        "RG-KUP-IMBALAN"
+      ],
+      "priority": "TINGGI",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": "Des 2020 - Sep 2021 sudah terisi otomatis dari situs BKF (2026-12-12). Tersisa November 2020: tidak tersedia di situs BKF; perlu naskah KMK periode Nov 2020 (berdasarkan KMK 540/KMK.010/2020)."
+    },
+    {
+      "gap_id": "GAP-002",
+      "area": "TARIF_BUNGA",
+      "description": "Tarif KMK bulanan periode Jan 2022 - Feb 2026 belum diinput.",
+      "impact": "Idem.",
+      "next_action": "Input dari KMK tarif bunga bulanan resmi.",
+      "related_ids": [
+        "RG-KUP-ACUAN-00",
+        "RG-KUP-ACUAN-05",
+        "RG-KUP-ACUAN-10",
+        "RG-KUP-ACUAN-15",
+        "RG-KUP-ACUAN-20"
+      ],
+      "priority": "TINGGI",
+      "status": "SELESAI",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": "Terisi otomatis oleh sync_tarif_fiskal.py dari situs BKF Kemenkeu (2026-12-12)."
+    },
+    {
+      "gap_id": "GAP-003",
+      "area": "TARIF_BUNGA",
+      "description": "Tarif KMK periode Apr - Agu 2026 dan Okt - Nov 2026 belum diinput. KMK 52/MK/EF.2/2026 (Nov 2026) hanya ditemukan di sumber sekunder.",
+      "impact": "Idem.",
+      "next_action": "Ambil naskah resmi KMK per bulan.",
+      "related_ids": [
+        "RG-KUP-ACUAN-00"
+      ],
+      "priority": "TINGGI",
+      "status": "SELESAI",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": "Terisi otomatis oleh sync_tarif_fiskal.py dari situs BKF Kemenkeu (2026-12-12), termasuk KMK 52/MK/EF.2/2026 (Nov 2026)."
+    },
+    {
+      "gap_id": "GAP-004",
+      "area": "TARIF_BUNGA",
+      "description": "Tarif Januari 2027 dan seterusnya.",
+      "impact": "Tabel harus diperbarui tiap bulan (KMK terbit menjelang awal bulan).",
+      "next_action": "Prosedur input bulanan admin (lihat dokumentasi).",
+      "related_ids": [],
+      "priority": "SEDANG",
+      "status": "SELESAI",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": "Ditangani GitHub Actions .github/workflows/sync-tarif-bunga.yml (harian); konflik baru membuat workflow gagal agar dikaji."
+    },
+    {
+      "gap_id": "GAP-005",
+      "area": "PERATURAN",
+      "description": "KMK 169/2025 dan KMK 51/2026 (perubahan KMK 488/KMK.010/2021) belum dibaca; nomor lengkap belum diverifikasi.",
+      "impact": "Rumus kelompok tarif mungkin berubah.",
+      "next_action": "Cari naskah di JDIH Kemenkeu.",
+      "related_ids": [
+        "REG-KMK-169-2025",
+        "REG-KMK-51-2026"
+      ],
+      "priority": "TINGGI",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-006",
+      "area": "PERATURAN",
+      "description": "PMK 18/PMK.03/2021 (pelaksanaan Cipta Kerja bidang KUP) belum dibaca: aturan peralihan pemilihan versi sanksi 2% vs tarif KMK.",
+      "impact": "Versi historis (v1 2%/bulan) ditandai calculator_ready = false.",
+      "next_action": "Baca PMK, isi version_selection_basis per aturan.",
+      "related_ids": [
+        "REG-PMK-18-2021"
+      ],
+      "priority": "TINGGI",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-007",
+      "area": "PERATURAN",
+      "description": "PMK 81/2024 (Coretax) mengatur jatuh tempo pembayaran & pelaporan yang menjadi titik awal bunga; belum dibaca.",
+      "impact": "Kalkulator belum boleh menebak tanggal jatuh tempo; minta input tanggal dari pengguna.",
+      "next_action": "Baca PMK 81/2024 dan buat tabel jatuh tempo terpisah.",
+      "related_ids": [
+        "REG-PMK-81-2024"
+      ],
+      "priority": "TINGGI",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-008",
+      "area": "PEMBULATAN",
+      "description": "Metode pembulatan hasil sanksi tidak diatur dalam UU yang dipetakan.",
+      "impact": "rounding_method = TIDAK_DIATUR_UU.",
+      "next_action": "Telusuri PMK/PER DJP tentang pembulatan dan praktik STP/SKP.",
+      "related_ids": [],
+      "priority": "SEDANG",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-009",
+      "area": "PAJAK_DAERAH",
+      "description": "Perda/Perkada pajak daerah per wilayah belum dipetakan (denda SPTPD Pasal 70, kemungkinan tarif khusus).",
+      "impact": "Aturan daerah ditandai region_code NASIONAL; denda SPTPD tidak dapat dihitung.",
+      "next_action": "Tambah REFERENSI_HUKUM per daerah (kode wilayah Kemendagri) dan aturan turunan per wilayah.",
+      "related_ids": [
+        "REG-PERDA-WILAYAH",
+        "PD-DENDA-070-01"
+      ],
+      "priority": "TINGGI",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-010",
+      "area": "PAJAK_DAERAH",
+      "description": "Sanksi pajak daerah era UU 28/2009 (s.d. 5 Jan 2024 / 5 Jan 2025 untuk PKB, BBNKB, MBLB) belum dipetakan.",
+      "impact": "Perhitungan historis pajak daerah sebelum PP 35/2023 tidak tersedia.",
+      "next_action": "Petakan dari UU 28/2009 + Perda lama.",
+      "related_ids": [
+        "REG-UU-28-2009"
+      ],
+      "priority": "SEDANG",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-011",
+      "area": "PAJAK_DAERAH",
+      "description": "Peraturan Menteri peninjauan tarif bunga pajak daerah (PP 35/2023 Pasal 106) belum dicari.",
+      "impact": "Tarif 1%/1,8%/2,2%/0,6% mungkin sudah ditinjau.",
+      "next_action": "Cari Permenkeu terkait.",
+      "related_ids": [
+        "RG-PD-1_0",
+        "RG-PD-1_8",
+        "RG-PD-2_2",
+        "RG-PD-0_6"
+      ],
+      "priority": "TINGGI",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-012",
+      "area": "PBB",
+      "description": "Cakupan sektor PBB pusat (P5L) dan peraturan pelaksana cara menghitung bagian bulan denda 2% belum diverifikasi.",
+      "impact": "PBB-DENDA-011-03 belum siap kalkulator.",
+      "next_action": "Baca PMK PBB P5L terbaru.",
+      "related_ids": [
+        "PBB-DENDA-011-03",
+        "PBB_P5L"
+      ],
+      "priority": "SEDANG",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-013",
+      "area": "PPN",
+      "description": "Ketentuan sanksi khusus dalam UU PPN (di luar UU KUP) belum ditelusuri.",
+      "impact": "Kemungkinan ada sanksi PPN yang belum tercatat.",
+      "next_action": "Telusuri UU 8/1983 s.t.d.t.d. UU 7/2021.",
+      "related_ids": [
+        "PPN"
+      ],
+      "priority": "SEDANG",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-014",
+      "area": "KUP",
+      "description": "Pasal-pasal dengan status TERVERIFIKASI_SEBAGIAN (17C/17D pasca-HPP, 27(5f) dasar pengenaan, 38 dasar denda pasca-CK, 39(2), 41C ringkasan, PP35 71(4)/72(4)/91(3)/96(4)/103(9)) perlu dibaca ulang kata per kata.",
+      "impact": "Ditandai pada masing-masing record.",
+      "next_action": "Review legal per pasal.",
+      "related_ids": [],
+      "priority": "SEDANG",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    },
+    {
+      "gap_id": "GAP-015",
+      "area": "KUP",
+      "description": "Tata cara Pasal 36 (pengurangan/penghapusan sanksi) dan batas jumlah permohonan belum dipetakan dari PMK.",
+      "impact": "Informasi pengurangan bersifat umum.",
+      "next_action": "Baca PMK pelaksana Pasal 36.",
+      "related_ids": [
+        "RED-001"
+      ],
+      "priority": "RENDAH",
+      "status": "TERBUKA",
+      "verification_status": "BELUM_TERVERIFIKASI",
+      "created": "2026-12-12",
+      "resolution": null
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "dataset": "RELASI_TARIF_ATURAN",
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-12",
+  "description": "Relasi kelompok tarif ke versi aturan dan pasal.",
+  "record_count": 33,
+  "records": [
+    {
+      "link_id": "LNK-001",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-008-02/v1",
+      "article_id": "ART-UU-28-2007-P8-A2"
+    },
+    {
+      "link_id": "LNK-002",
+      "rate_group_id": "RG-KUP-ACUAN-05",
+      "sanction_id": "KUP-BUNGA-008-02/v2",
+      "article_id": "ART-UU-7-2021-P8-A2"
+    },
+    {
+      "link_id": "LNK-003",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-008-02A/v1",
+      "article_id": "ART-UU-28-2007-P8-A2A"
+    },
+    {
+      "link_id": "LNK-004",
+      "rate_group_id": "RG-KUP-ACUAN-05",
+      "sanction_id": "KUP-BUNGA-008-02A/v2",
+      "article_id": "ART-UU-7-2021-P8-A2A"
+    },
+    {
+      "link_id": "LNK-005",
+      "rate_group_id": "RG-KUP-ACUAN-10",
+      "sanction_id": "KUP-BUNGA-008-05-A/v1",
+      "article_id": "ART-UU-11-2020-P8-A5-HA"
+    },
+    {
+      "link_id": "LNK-006",
+      "rate_group_id": "RG-KUP-ACUAN-10",
+      "sanction_id": "KUP-BUNGA-008-05-B/v1",
+      "article_id": "ART-UU-11-2020-P8-A5-HB"
+    },
+    {
+      "link_id": "LNK-007",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-009-02A/v1",
+      "article_id": "ART-UU-28-2007-P9-A2A"
+    },
+    {
+      "link_id": "LNK-008",
+      "rate_group_id": "RG-KUP-ACUAN-05",
+      "sanction_id": "KUP-BUNGA-009-02A/v2",
+      "article_id": "ART-UU-6-2023-P9-A2A"
+    },
+    {
+      "link_id": "LNK-009",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-009-02B/v1",
+      "article_id": "ART-UU-28-2007-P9-A2B"
+    },
+    {
+      "link_id": "LNK-010",
+      "rate_group_id": "RG-KUP-ACUAN-05",
+      "sanction_id": "KUP-BUNGA-009-02B/v2",
+      "article_id": "ART-UU-6-2023-P9-A2B"
+    },
+    {
+      "link_id": "LNK-011",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-013-02/v1",
+      "article_id": "ART-UU-28-2007-P13-A2"
+    },
+    {
+      "link_id": "LNK-012",
+      "rate_group_id": "RG-KUP-ACUAN-15",
+      "sanction_id": "KUP-BUNGA-013-02/v2",
+      "article_id": "ART-UU-7-2021-P13-A2"
+    },
+    {
+      "link_id": "LNK-013",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-014-05/v1",
+      "article_id": "ART-UU-28-2007-P14-A5"
+    },
+    {
+      "link_id": "LNK-014",
+      "rate_group_id": "RG-KUP-ACUAN-15",
+      "sanction_id": "KUP-BUNGA-013-02A/v1",
+      "article_id": "ART-UU-7-2021-P13-A2A"
+    },
+    {
+      "link_id": "LNK-015",
+      "rate_group_id": "RG-KUP-ACUAN-20",
+      "sanction_id": "KUP-BUNGA-013-03-A/v1",
+      "article_id": "ART-UU-7-2021-P13-A3-HA"
+    },
+    {
+      "link_id": "LNK-016",
+      "rate_group_id": "RG-KUP-ACUAN-20",
+      "sanction_id": "KUP-BUNGA-013-03-B/v1",
+      "article_id": "ART-UU-7-2021-P13-A3-HB"
+    },
+    {
+      "link_id": "LNK-017",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-014-03/v1",
+      "article_id": "ART-UU-28-2007-P14-A3"
+    },
+    {
+      "link_id": "LNK-018",
+      "rate_group_id": "RG-KUP-ACUAN-05",
+      "sanction_id": "KUP-BUNGA-014-03/v2",
+      "article_id": "ART-UU-11-2020-P14-A3"
+    },
+    {
+      "link_id": "LNK-019",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-019-01/v1",
+      "article_id": "ART-UU-28-2007-P19-A1"
+    },
+    {
+      "link_id": "LNK-020",
+      "rate_group_id": "RG-KUP-ACUAN-00",
+      "sanction_id": "KUP-BUNGA-019-01/v2",
+      "article_id": "ART-UU-6-2023-P19-A1"
+    },
+    {
+      "link_id": "LNK-021",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-019-02/v1",
+      "article_id": "ART-UU-28-2007-P19-A2"
+    },
+    {
+      "link_id": "LNK-022",
+      "rate_group_id": "RG-KUP-ACUAN-00",
+      "sanction_id": "KUP-BUNGA-019-02/v2",
+      "article_id": "ART-UU-6-2023-P19-A2"
+    },
+    {
+      "link_id": "LNK-023",
+      "rate_group_id": "RG-KUP-TETAP-2PCT-2007",
+      "sanction_id": "KUP-BUNGA-019-03/v1",
+      "article_id": "ART-UU-28-2007-P19-A3"
+    },
+    {
+      "link_id": "LNK-024",
+      "rate_group_id": "RG-KUP-ACUAN-00",
+      "sanction_id": "KUP-BUNGA-019-03/v2",
+      "article_id": "ART-UU-6-2023-P19-A3"
+    },
+    {
+      "link_id": "LNK-025",
+      "rate_group_id": "RG-PBB-TETAP-2PCT",
+      "sanction_id": "PBB-DENDA-011-03/v1",
+      "article_id": "ART-UU-12-1985-P11-A3"
+    },
+    {
+      "link_id": "LNK-026",
+      "rate_group_id": "RG-PD-1_0",
+      "sanction_id": "PD-BUNGA-059-07/v1",
+      "article_id": "ART-PP-35-2023-P59-A7"
+    },
+    {
+      "link_id": "LNK-027",
+      "rate_group_id": "RG-PD-1_0",
+      "sanction_id": "PD-BUNGA-071-04/v1",
+      "article_id": "ART-PP-35-2023-P71-A4"
+    },
+    {
+      "link_id": "LNK-028",
+      "rate_group_id": "RG-PD-1_0",
+      "sanction_id": "PD-BUNGA-072-04/v1",
+      "article_id": "ART-PP-35-2023-P72-A4"
+    },
+    {
+      "link_id": "LNK-029",
+      "rate_group_id": "RG-PD-1_8",
+      "sanction_id": "PD-BUNGA-077-01/v1",
+      "article_id": "ART-PP-35-2023-P77-A1"
+    },
+    {
+      "link_id": "LNK-030",
+      "rate_group_id": "RG-PD-2_2",
+      "sanction_id": "PD-BUNGA-077-02/v1",
+      "article_id": "ART-PP-35-2023-P77-A2"
+    },
+    {
+      "link_id": "LNK-031",
+      "rate_group_id": "RG-PD-1_0",
+      "sanction_id": "PD-BUNGA-078-04/v1",
+      "article_id": "ART-PP-35-2023-P78-A4"
+    },
+    {
+      "link_id": "LNK-032",
+      "rate_group_id": "RG-PD-0_6",
+      "sanction_id": "PD-BUNGA-078-05/v1",
+      "article_id": "ART-PP-35-2023-P78-A5"
+    },
+    {
+      "link_id": "LNK-033",
+      "rate_group_id": "RG-PD-0_6",
+      "sanction_id": "PD-BUNGA-103-09/v1",
+      "article_id": "ART-PP-35-2023-P103-A9"
+    }
+  ]
+}
