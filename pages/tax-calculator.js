@@ -1,12 +1,14 @@
-// Kalkulator Pajak (kalkulator-pajak.html). Susunan mengikuti kalkulator DJP: tab PPh 21, PPh 23, PPh 4(2), dan
-// "Lainnya" (PPh 22, PPh 15, PPh Badan, PPN, PPnBM). Setiap tab = <form> sendiri; hasil dihitung langsung saat isian
-// berubah (tombol Hitung tetap ada). Semua rumus ada di core/tax.js; halaman ini hanya UI. Tanpa server, tanpa captcha.
+// Kalkulator Pajak (kalkulator-pajak.html). Pengguna memilih jenis pajak lewat kartu bergambar berpenjelasan awam
+// (PPh 21, 23, 4(2), 22, 15, Badan, PPN, PPnBM). Setiap jenis = <form> sendiri; hasil dihitung langsung saat isian
+// berubah (tombol Hitung tetap ada). Istilah teknis diberi tooltip petunjuk (components/tooltip.js, muncul saat
+// kursor diam / fokus / ketuk). Semua rumus ada di core/tax.js; halaman ini hanya UI. Tanpa server, tanpa captcha.
 
 import { html, raw, setHtml } from "../core/dom.js";
 import { setPageMeta } from "../core/seo.js";
 import { pathTo } from "../core/url.js";
 import { icon } from "../components/icons.js";
 import * as tax from "../core/tax.js";
+import { tip } from "../components/tooltip.js";
 import { bootChrome } from "./boot.js";
 
 bootChrome();
@@ -15,33 +17,74 @@ setPageMeta({ title: "Kalkulator Pajak", description: document.querySelector('me
 const { rupiah, fmtPct } = tax;
 const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 const TABS = [
-  { id: "pph21", label: "PPh 21", main: true },
-  { id: "pph23", label: "PPh 23", main: true },
-  { id: "pph42", label: "PPh 4 (2)", main: true },
-  { id: "pph22", label: "PPh 22" },
-  { id: "pph15", label: "PPh 15" },
-  { id: "badan", label: "PPh Badan" },
-  { id: "ppn", label: "PPN" },
-  { id: "ppnbm", label: "PPnBM" },
+  { id: "pph21", label: "PPh 21", short: "Gaji & honor", icon: "user",
+    intro: "Pajak penghasilan orang pribadi dari pekerjaan: gaji bulanan karyawan, honor bukan pegawai, pesangon, sampai hitungan akhir tahun. Yang memotong dan menyetor adalah pemberi kerja." },
+  { id: "pph23", label: "PPh 23", short: "Jasa, sewa alat, dividen", icon: "briefcase",
+    intro: "Dipotong oleh perusahaan saat membayar jasa, sewa alat/kendaraan, royalti, hadiah, bunga, atau dividen ke pihak lain. Penerima yang tidak punya NPWP dipotong dua kali lipat." },
+  { id: "pph42", label: "PPh 4 (2)", short: "Pajak final: sewa, UMKM", icon: "home",
+    intro: "Pajak final: sekali dipotong atau disetor, urusan pajak atas penghasilan itu selesai. Contohnya sewa tanah/bangunan 10%, jasa konstruksi, dan PPh final UMKM 0,5% dari omzet." },
+  { id: "pph22", label: "PPh 22", short: "Impor & pembelian", icon: "receipt",
+    intro: "Dipungut pada transaksi tertentu, misalnya impor barang, penjualan ke bendahara pemerintah, atau penjualan BBM. Umumnya menjadi kredit pajak yang mengurangi pajak tahunan." },
+  { id: "pph15", label: "PPh 15", short: "Pelayaran & penerbangan", icon: "send",
+    intro: "Cara hitung khusus (norma) untuk perusahaan pelayaran dan penerbangan: pajaknya persentase dari peredaran bruto, bukan dari laba." },
+  { id: "badan", label: "PPh Badan", short: "Pajak laba perusahaan", icon: "chart",
+    intro: "Pajak tahunan atas laba perusahaan (PT, CV, koperasi, dan sebagainya). Tarif umum 22%. Perusahaan beromzet sampai Rp50 miliar mendapat potongan 50% tarif untuk bagian omzet sampai Rp4,8 miliar." },
+  { id: "ppn", label: "PPN", short: "Pajak atas belanja", icon: "tag",
+    intro: "Pajak yang ditambahkan ke harga barang/jasa dan dibayar pembeli. Tarifnya 12%, tetapi untuk barang/jasa umum dikalikan DPP 11/12, sehingga efektif 11% dari harga." },
+  { id: "ppnbm", label: "PPnBM", short: "Barang mewah", icon: "sparkles",
+    intro: "Pajak tambahan di luar PPN untuk barang yang tergolong mewah, misalnya kendaraan bermotor tertentu. Besar tarifnya bergantung pada kelompok barang." },
 ];
+
+// Penjelasan awam untuk tooltip petunjuk (muncul saat kursor diam di ikon (i) atau istilah).
+const TIP = {
+  mode: "Bulanan: gaji karyawan tetap setiap bulan. Final: pesangon atau uang pensiun yang dibayar sekaligus, dan honor PNS/TNI/Polri dari APBN/APBD. Tidak final: bukan pegawai, pegawai tidak tetap, peserta kegiatan. Tahunan: hitung ulang di akhir tahun untuk bukti potong 1721-A1.",
+  kode: "Kode jenis penghasilan yang tertulis di bukti potong. Pilih yang paling cocok dengan penghasilan yang dibayarkan.",
+  gross: "Gross: pajak dipotong dari penghasilan penerima. Gross up: perusahaan menanggung pajaknya lewat tunjangan pajak, jadi penerima menerima jumlah utuh.",
+  akumulasi: "Aktifkan bila di bulan yang sama orang ini sudah menerima penghasilan lain dari Anda yang sudah dipotong PPh 21, supaya tarif dihitung dari totalnya.",
+  bruto: "Penghasilan kotor: semua yang diterima sebelum dipotong apa pun, termasuk tunjangan, lembur, dan bonus.",
+  ptkp: "Penghasilan Tidak Kena Pajak, yaitu bagian penghasilan yang bebas pajak. TK = tidak kawin, K = kawin, angka = jumlah tanggungan (maks. 3). Contoh: K/1 = kawin dengan 1 tanggungan.",
+  ter: "TER (Tarif Efektif Rata-rata) adalah tarif sederhana per bulan dari tabel PP 58/2023. Kategori A, B, atau C dipilih otomatis dari status PTKP.",
+  duaTahun: "Centang bila orang yang sama sudah menerima pembayaran sejenis dalam 2 tahun terakhir. Jumlahnya digabung supaya tarif berlapisnya tepat.",
+  golongan: "Golongan PNS (atau pangkat TNI/Polri) penerima honor dari APBN/APBD menentukan tarif final: 0%, 5%, atau 15%.",
+  hari: "Jumlah hari orang itu bekerja dalam pembayaran ini, untuk menghitung rata-rata upah per hari.",
+  jenisTahunan: "Pegawai tetap memakai biaya jabatan; pensiunan memakai biaya pensiun. Keduanya mengurangi penghasilan sebelum dihitung pajaknya.",
+  metodeTahunan: "Setahun: pegawai bekerja sepanjang tahun (atau masuk/keluar di tengah tahun dan tetap di Indonesia). Disetahunkan: penghasilan beberapa bulan dihitung seolah setahun penuh, mis. ekspatriat yang pulang ke negaranya.",
+  masa: "Bulan pertama dan terakhir orang ini menerima penghasilan dari Anda di tahun pajak ini.",
+  obj: "Jenis transaksi atau penghasilan yang dibayarkan. Tarif pajak mengikuti pilihan ini.",
+  dpp: "DPP (Dasar Pengenaan Pajak) adalah angka yang dikalikan tarif. Biasanya jumlah yang dibayarkan, tanpa PPN.",
+  npwp: "Penerima tanpa NPWP (atau NIK yang belum terdaftar sebagai NPWP) dikenai tarif 100% lebih tinggi.",
+  peredaran: "Omzet: total penjualan/pendapatan usaha selama setahun sebelum dikurangi biaya.",
+  pkpBadan: "Penghasilan Kena Pajak = laba fiskal, yaitu laba setelah dikurangi biaya yang boleh dikurangkan menurut aturan pajak.",
+  tbk: "Perusahaan terbuka yang paling sedikit 40% sahamnya diperdagangkan di bursa (dan memenuhi syarat lain) mendapat tarif 3% lebih rendah.",
+  jenisPpn: "Barang/jasa umum memakai DPP 11/12 (efektif 11%). Barang mewah memakai tarif 12% penuh dari harga jual.",
+  inklusif: "Belum termasuk: pajak ditambahkan di atas harga. Sudah termasuk: harga yang dibayar sudah mengandung pajak, kalkulator memisahkannya.",
+  harga: "Harga barang/jasa yang ditagihkan ke pembeli.",
+  tarifPpnbm: "Tarif PPnBM berbeda untuk setiap kelompok barang mewah dan ditetapkan PP/PMK. Cek kelompok barang Anda.",
+  rate: "Persentase yang dikalikan dengan DPP. Untuk PPh 21 bulanan, ini tarif TER sesuai kategori dan penghasilan.",
+};
 
 // ---------------------------------------------------------------- potongan markup
 const ptkpOptions = () => html`<option value="">Pilih PTKP</option>${Object.entries(tax.PTKP).map(([k, v]) => html`<option value="${k}">${k} – ${rupiah(v)}</option>`)}`;
-const money = (name, label, { hint = "", readonly = false } = {}) => html`
-  <div class="calc-row" data-row="${name}"><label class="calc-row__label" for="${"f-" + name}">${label}</label>
+const lbl = (name, label, help) => html`<span class="calc-row__label"><label for="${"f-" + name}">${label}</label>${help ? tip(help) : ""}</span>`;
+const money = (name, label, { hint = "", readonly = false, help = "" } = {}) => html`
+  <div class="calc-row" data-row="${name}">${lbl(name, label, help)}
     <div class="calc-row__ctl"><div class="money"><span aria-hidden="true">Rp</span><input id="${"f-" + name}" name="${name}" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-money ${readonly ? raw("readonly") : ""}></div>
     ${hint ? html`<small class="calc-hint">${hint}</small>` : ""}</div></div>`;
-const select = (name, label, options, { hint = "" } = {}) => html`
-  <div class="calc-row" data-row="${name}"><label class="calc-row__label" for="${"f-" + name}">${label}</label>
+const select = (name, label, options, { hint = "", help = "" } = {}) => html`
+  <div class="calc-row" data-row="${name}">${lbl(name, label, help)}
     <div class="calc-row__ctl"><select class="select" id="${"f-" + name}" name="${name}">${options}</select>${hint ? html`<small class="calc-hint">${hint}</small>` : ""}</div></div>`;
-const radios = (name, label, items) => html`
-  <div class="calc-row" data-row="${name}"><span class="calc-row__label" id="${"l-" + name}">${label}</span>
+const radios = (name, label, items, help = "") => html`
+  <div class="calc-row" data-row="${name}"><span class="calc-row__label"><span id="${"l-" + name}">${label}</span>${help ? tip(help) : ""}</span>
     <div class="calc-row__ctl calc-radios" role="radiogroup" aria-labelledby="${"l-" + name}">
       ${items.map(([v, t], i) => html`<label class="calc-radio"><input type="radio" name="${name}" value="${v}" ${i === 0 ? raw("checked") : ""}><span>${t}</span></label>`)}</div></div>`;
-const toggle = (name, label, { on = "Ada", off = "Tidak Ada", target = "" } = {}) => html`
-  <div class="calc-row" data-row="${name}"><span class="calc-row__label" id="${"l-" + name}">${label}</span>
+const toggle = (name, label, { on = "Ada", off = "Tidak Ada", target = "", help = "" } = {}) => html`
+  <div class="calc-row" data-row="${name}"><span class="calc-row__label"><span id="${"l-" + name}">${label}</span>${help ? tip(help) : ""}</span>
     <div class="calc-row__ctl calc-toggle-wrap"><label class="switch"><input type="checkbox" name="${name}" aria-labelledby="${"l-" + name}" data-toggle-target="${target}"><span class="switch__track"></span><span class="switch__text" data-on="${on}" data-off="${off}">${off}</span></label>
     ${target ? money(target, "", {}) : ""}</div></div>`;
+const check = (name, text, help, { checked = false } = {}) => html`<div class="calc-row"><span class="calc-row__label"></span><div class="calc-row__ctl"><label class="calc-check"><input type="checkbox" name="${name}" ${checked ? raw("checked") : ""}> <span>${text}</span></label>${help ? tip(help) : ""}</div></div>`;
+const intro = (id) => { const t = TABS.find((x) => x.id === id); return html`
+  <div class="tax-intro"><span class="tax-intro__icon">${icon(t.icon, { size: 20 })}</span>
+    <div><h2 class="calc-title">${t.label} <small>${t.short}</small></h2><p><b>Untuk apa?</b> ${t.intro}</p></div></div>`; };
 const objOptions = (list) => html`${list.map((o) => html`<option value="${o.id}">${o.label} – ${fmtPct(o.rate)}</option>`)}`;
 
 function resultPanel(id, title, { note = "" } = {}) {
@@ -49,9 +92,9 @@ function resultPanel(id, title, { note = "" } = {}) {
     <aside class="calc-result" aria-live="polite" data-result="${id}">
       <div class="calc-result__head"><span class="calc-badge">${title}</span></div>
       <dl class="calc-out">
-        <div><dt>DPP</dt><dd data-out="dpp">–</dd></div>
-        <div><dt>Tarif</dt><dd data-out="rate">–</dd></div>
-        <div class="calc-out__main"><dt data-out="label">Pajak terutang</dt><dd data-out="pph">–</dd></div>
+        <div class="calc-out__main calc-out__hero"><dt data-out="label">Pajak terutang</dt><dd data-out="pph">–</dd></div>
+        <div><dt>DPP ${tip(TIP.dpp)}</dt><dd data-out="dpp">–</dd></div>
+        <div><dt>Tarif ${tip(TIP.rate)}</dt><dd data-out="rate">–</dd></div>
       </dl>
       <details class="calc-steps" open><summary>Rincian penghitungan</summary><ol data-out="steps"><li class="calc-muted">Isi formulir untuk melihat rincian.</li></ol></details>
       <p class="calc-msg" data-out="msg" hidden></p>
@@ -78,41 +121,40 @@ function pph21Panel() {
   ];
   return html`
     <form class="calc-panel" id="pph21" data-calc="pph21" novalidate>
-      <h2 class="calc-title">PPh 21</h2>
+      ${intro("pph21")}
       <div class="calc-grid">
         <div class="calc-form">
-          ${select("mode", "Jenis Pemotongan", html`<option value="bulanan">PPh 21 Bulanan</option><option value="final">PPh 21 Final</option><option value="tidakfinal">PPh 21 Tidak Final</option><option value="tahunan">PPh 21 Tahunan</option>`)}
+          ${select("mode", "Jenis Pemotongan", html`<option value="bulanan">PPh 21 Bulanan</option><option value="final">PPh 21 Final</option><option value="tidakfinal">PPh 21 Tidak Final</option><option value="tahunan">PPh 21 Tahunan</option>`, { help: TIP.mode })}
           <div data-show="mode:bulanan">
-            ${select("kdBulanan", "Kode Objek Pajak", kodeBulanan)}
-            ${radios("grossBulanan", "Skema Penghitungan", [["0", "Gross"], ["1", "Gross Up"]])}
-            ${toggle("optAkBulanan", "Penghasilan yang telah dipotong PPh 21 pada masa pajak yang sama", { target: "akBulanan" })}
-            ${money("brutoBulanan", "Penghasilan Bruto", { hint: "Seluruh penghasilan bruto sebulan: gaji, tunjangan, lembur, bonus, premi yang dibayar pemberi kerja." })}
-            ${select("ptkpBulanan", "PTKP", ptkpOptions(), { hint: "Menentukan kategori TER: A (TK/0, TK/1, K/0), B (TK/2, TK/3, K/1, K/2), C (K/3)." })}
+            ${select("kdBulanan", "Kode Objek Pajak", kodeBulanan, { help: TIP.kode })}
+            ${radios("grossBulanan", "Skema Penghitungan", [["0", "Gross"], ["1", "Gross Up"]], TIP.gross)}
+            ${toggle("optAkBulanan", "Penghasilan yang telah dipotong PPh 21 pada masa pajak yang sama", { target: "akBulanan", help: TIP.akumulasi })}
+            ${money("brutoBulanan", "Penghasilan Bruto", { hint: "Seluruh penghasilan bruto sebulan: gaji, tunjangan, lembur, bonus, premi yang dibayar pemberi kerja.", help: TIP.bruto })}
+            ${select("ptkpBulanan", "PTKP", ptkpOptions(), { hint: "Menentukan kategori TER: A (TK/0, TK/1, K/0), B (TK/2, TK/3, K/1, K/2), C (K/3).", help: `${TIP.ptkp} ${TIP.ter}` })}
           </div>
           <div data-show="mode:final" hidden>
-            ${select("kdFinal", "Kode Objek Pajak", kodeFinal)}
-            <div class="calc-row" data-show="kdFinal:21-401-01|21-401-02"><span class="calc-row__label"></span>
-              <div class="calc-row__ctl"><label class="calc-check"><input type="checkbox" name="cbDuaTahun"> Transaksi dilakukan dalam kurun waktu 2 tahun</label></div></div>
+            ${select("kdFinal", "Kode Objek Pajak", kodeFinal, { help: TIP.kode })}
+            <div data-show="kdFinal:21-401-01|21-401-02">${check("cbDuaTahun", "Transaksi dilakukan dalam kurun waktu 2 tahun", TIP.duaTahun)}</div>
             <div data-show="cbDuaTahun:on">${money("akFinal", "Akumulasi Penghasilan Bruto Sebelumnya")}</div>
-            ${money("brutoFinal", "Penghasilan Bruto")}
-            <div data-show="kdFinal:21-402-01">${select("golongan", "Golongan", html`${tax.GOLONGAN.map((g) => html`<option value="${g.rate}">${g.label}</option>`)}`)}</div>
+            ${money("brutoFinal", "Penghasilan Bruto", { help: TIP.bruto })}
+            <div data-show="kdFinal:21-402-01">${select("golongan", "Golongan", html`${tax.GOLONGAN.map((g) => html`<option value="${g.rate}">${g.label}</option>`)}`, { help: TIP.golongan })}</div>
           </div>
           <div data-show="mode:tidakfinal" hidden>
-            ${select("kdTF", "Kode Objek Pajak", kodeTF)}
+            ${select("kdTF", "Kode Objek Pajak", kodeTF, { help: TIP.kode })}
             <div data-show="kdTF:21-100-03">${select("jenisTF", "Jenis", html`<option value="harian">Upah harian/mingguan/satuan/borongan (TER harian)</option><option value="bulanan">Upah dibayar bulanan (TER bulanan)</option>`)}</div>
             <div data-hide="ptt-harian">
-              ${radios("grossTF", "Skema Penghitungan", [["0", "Gross"], ["1", "Gross Up"]])}
-              ${toggle("optAkTF", "Penghasilan yang telah dipotong PPh 21 pada masa pajak yang sama", { target: "akTF" })}
+              ${radios("grossTF", "Skema Penghitungan", [["0", "Gross"], ["1", "Gross Up"]], TIP.gross)}
+              ${toggle("optAkTF", "Penghasilan yang telah dipotong PPh 21 pada masa pajak yang sama", { target: "akTF", help: TIP.akumulasi })}
             </div>
-            ${money("brutoTF", "Penghasilan Bruto")}
-            <div data-show="ptt-harian">${money("hariTF", "Jumlah Hari Kerja", { hint: "Untuk menghitung rata-rata upah sehari (batas Rp450.000 dan Rp2.500.000)." })}</div>
-            <div data-show="ptt-bulanan">${select("ptkpTF", "PTKP", ptkpOptions())}</div>
+            ${money("brutoTF", "Penghasilan Bruto", { help: TIP.bruto })}
+            <div data-show="ptt-harian">${money("hariTF", "Jumlah Hari Kerja", { hint: "Untuk menghitung rata-rata upah sehari (batas Rp450.000 dan Rp2.500.000).", help: TIP.hari })}</div>
+            <div data-show="ptt-bulanan">${select("ptkpTF", "PTKP", ptkpOptions(), { help: TIP.ptkp })}</div>
           </div>
           <div data-show="mode:tahunan" hidden>
-            ${select("jenisTahunan", "Jenis PPh Tahunan", html`<option value="pegawai">PPh 21 Tahunan Pegawai Tetap (1721-A1)</option><option value="pensiunan">PPh 21 Tahunan Pensiunan (biaya pensiun)</option>`)}
-            ${select("ptkpTahunan", "PTKP", ptkpOptions())}
-            ${select("metode", "Penghitungan", html`<option value="setahun">Setahun</option><option value="disetahunkan">Disetahunkan</option>`, { hint: "Disetahunkan dipakai bila pegawai bekerja kurang dari setahun, mis. ekspatriat yang pulang ke negaranya." })}
-            <div class="calc-row"><span class="calc-row__label" id="l-masa">Masa Penghasilan</span>
+            ${select("jenisTahunan", "Jenis PPh Tahunan", html`<option value="pegawai">PPh 21 Tahunan Pegawai Tetap (1721-A1)</option><option value="pensiunan">PPh 21 Tahunan Pensiunan (biaya pensiun)</option>`, { help: TIP.jenisTahunan })}
+            ${select("ptkpTahunan", "PTKP", ptkpOptions(), { help: TIP.ptkp })}
+            ${select("metode", "Penghitungan", html`<option value="setahun">Setahun</option><option value="disetahunkan">Disetahunkan</option>`, { hint: "Disetahunkan dipakai bila pegawai bekerja kurang dari setahun, mis. ekspatriat yang pulang ke negaranya.", help: TIP.metodeTahunan })}
+            <div class="calc-row"><span class="calc-row__label"><span id="l-masa">Masa Penghasilan</span>${tip(TIP.masa)}</span>
               <div class="calc-row__ctl calc-pair" role="group" aria-labelledby="l-masa">
                 <select class="select" name="masaAwal" aria-label="Masa awal">${MONTHS.map((m, i) => html`<option value="${i + 1}">${m}</option>`)}</select>
                 <span aria-hidden="true">s.d.</span>
@@ -143,13 +185,13 @@ function pph21Panel() {
 function flatPanel(id, title, list, { npwp = false, grossUp = false, note, label = "Penghasilan Bruto / DPP" }) {
   return html`
     <form class="calc-panel" id="${id}" data-calc="${id}" novalidate hidden>
-      <h2 class="calc-title">${title}</h2>
+      ${intro(id)}
       <div class="calc-grid">
         <div class="calc-form">
-          ${select("obj", "Objek Pajak", objOptions(list))}
-          ${grossUp ? radios("gross", "Skema Penghitungan", [["0", "Gross"], ["1", "Gross Up"]]) : ""}
-          ${money("dpp", label)}
-          ${npwp ? html`<div class="calc-row"><span class="calc-row__label"></span><div class="calc-row__ctl"><label class="calc-check"><input type="checkbox" name="npwp" checked> Penerima penghasilan memiliki NPWP (atau NIK terintegrasi)</label></div></div>` : ""}
+          ${select("obj", "Objek Pajak", objOptions(list), { help: TIP.obj })}
+          ${grossUp ? radios("gross", "Skema Penghitungan", [["0", "Gross"], ["1", "Gross Up"]], TIP.gross) : ""}
+          ${money("dpp", label, { help: id === "pph15" ? TIP.peredaran : TIP.dpp })}
+          ${npwp ? check("npwp", "Penerima penghasilan memiliki NPWP (atau NIK terintegrasi)", TIP.npwp, { checked: true }) : ""}
           ${submitRow()}
         </div>
         ${resultPanel(id, `PENGHITUNGAN ${title.toUpperCase()}`, { note })}
@@ -160,12 +202,12 @@ function flatPanel(id, title, list, { npwp = false, grossUp = false, note, label
 function badanPanel() {
   return html`
     <form class="calc-panel" id="badan" data-calc="badan" novalidate hidden>
-      <h2 class="calc-title">PPh Badan</h2>
+      ${intro("badan")}
       <div class="calc-grid">
         <div class="calc-form">
-          ${money("peredaran", "Peredaran Bruto Setahun", { hint: "Fasilitas Pasal 31E berlaku untuk peredaran bruto sampai Rp50 miliar." })}
-          ${money("pkp", "Penghasilan Kena Pajak")}
-          <div class="calc-row"><span class="calc-row__label"></span><div class="calc-row__ctl"><label class="calc-check"><input type="checkbox" name="tbk"> Perseroan terbuka (≥40% saham di bursa) – tarif 19%</label></div></div>
+          ${money("peredaran", "Peredaran Bruto Setahun", { hint: "Fasilitas Pasal 31E berlaku untuk peredaran bruto sampai Rp50 miliar.", help: TIP.peredaran })}
+          ${money("pkp", "Penghasilan Kena Pajak", { help: TIP.pkpBadan })}
+          ${check("tbk", "Perseroan terbuka (≥40% saham di bursa) – tarif 19%", TIP.tbk)}
           ${submitRow()}
         </div>
         ${resultPanel("badan", "PENGHITUNGAN PPh BADAN", { note: "Dasar: Pasal 17 ayat (1) huruf b dan Pasal 31E UU PPh s.t.d.t.d. UU HPP (tarif 22%)." })}
@@ -176,13 +218,13 @@ function badanPanel() {
 function ppnPanel(id, luxury) {
   return html`
     <form class="calc-panel" id="${id}" data-calc="${id}" novalidate hidden>
-      <h2 class="calc-title">${luxury ? "PPnBM" : "PPN"}</h2>
+      ${intro(id)}
       <div class="calc-grid">
         <div class="calc-form">
-          ${luxury ? select("tarif", "Tarif PPnBM", html`${tax.PPNBM_RATES.map((r) => html`<option value="${r}">${fmtPct(r)}</option>`)}`, { hint: "Tarif mengikuti kelompok barang mewah dalam PP/PMK yang berlaku." })
-            : select("jenis", "Jenis Penyerahan", html`<option value="umum">Barang/jasa kena pajak umum (DPP nilai lain 11/12)</option><option value="mewah">Barang mewah (PPN 12% x harga jual)</option>`)}
-          ${radios("inklusif", "Harga", [["0", "Belum termasuk pajak"], ["1", "Sudah termasuk pajak"]])}
-          ${money("harga", "Harga Jual / Nilai Penggantian")}
+          ${luxury ? select("tarif", "Tarif PPnBM", html`${tax.PPNBM_RATES.map((r) => html`<option value="${r}">${fmtPct(r)}</option>`)}`, { hint: "Tarif mengikuti kelompok barang mewah dalam PP/PMK yang berlaku.", help: TIP.tarifPpnbm })
+            : select("jenis", "Jenis Penyerahan", html`<option value="umum">Barang/jasa kena pajak umum (DPP nilai lain 11/12)</option><option value="mewah">Barang mewah (PPN 12% x harga jual)</option>`, { help: TIP.jenisPpn })}
+          ${radios("inklusif", "Harga", [["0", "Belum termasuk pajak"], ["1", "Sudah termasuk pajak"]], TIP.inklusif)}
+          ${money("harga", "Harga Jual / Nilai Penggantian", { help: TIP.harga })}
           ${submitRow()}
         </div>
         ${resultPanel(id, luxury ? "PENGHITUNGAN PPnBM" : "PENGHITUNGAN PPN", { note: "Dasar: UU PPN s.t.d.t.d. UU HPP dan PMK 131/2024 (tarif 12%; DPP nilai lain 11/12 untuk selain barang mewah)." })}
@@ -191,20 +233,17 @@ function ppnPanel(id, luxury) {
 }
 
 function pageHtml() {
-  const main = TABS.filter((t) => t.main), more = TABS.filter((t) => !t.main);
   return html`
     <div class="calc">
-      <div class="calc__head">
-        <div class="calc__brand"><span class="tone-tile tone--accent">${icon("calculator", { size: 18 })}</span><div><b>Kalkulator Pajak</b><small>PPh, PPN, dan PPnBM</small></div></div>
-        <nav class="calc-tabs" aria-label="Jenis pajak">
-          ${main.map((t) => html`<button type="button" class="calc-tab" data-tab="${t.id}" aria-controls="${t.id}">${t.label}</button>`)}
-          <div class="calc-more">
-            <button type="button" class="calc-tab calc-more__btn" data-more aria-expanded="false" aria-controls="calc-more-menu">Lainnya ${icon("chevronDown", { size: 14 })}</button>
-            <div class="calc-more__menu" id="calc-more-menu" hidden>${more.map((t) => html`<button type="button" data-tab="${t.id}" aria-controls="${t.id}">${t.label}</button>`)}</div>
-          </div>
-        </nav>
-        <label class="calc-pick"><span class="visually-hidden">Jenis pajak</span><select class="select" data-pick>${TABS.map((t) => html`<option value="${t.id}">${t.label}</option>`)}</select></label>
+      <div class="calc__head tax-head">
+        <div class="calc__brand"><span class="tone-tile tone--accent">${icon("calculator", { size: 18 })}</span><div><b>Mau hitung pajak apa?</b><small>Pilih jenisnya di bawah. Arahkan kursor (atau ketuk) ikon ⓘ untuk penjelasan istilah.</small></div></div>
       </div>
+      <nav class="tax-picker" aria-label="Jenis pajak">
+        ${TABS.map((t) => html`<button type="button" class="tax-card" data-tab="${t.id}" aria-controls="${t.id}" aria-pressed="false" data-tip="${t.intro}">
+          <span class="tax-card__icon">${icon(t.icon, { size: 18 })}</span>
+          <span class="tax-card__text"><b>${t.label}</b><small>${t.short}</small></span>
+        </button>`)}
+      </nav>
       <div class="calc__body">
         ${pph21Panel()}
         ${flatPanel("pph23", "PPh 23", tax.PPH23, { npwp: true, grossUp: true, note: "Dasar: Pasal 23 UU PPh dan PMK 141/2015. Tanpa NPWP tarif 100% lebih tinggi." })}
@@ -350,21 +389,13 @@ function selectTab(id, { focus = false, push = true } = {}) {
   document.querySelectorAll("[data-tab]").forEach((b) => {
     const on = b.dataset.tab === tab.id;
     b.classList.toggle("is-active", on);
-    on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current");
+    b.setAttribute("aria-pressed", String(on));
+    if (on && b.parentElement.scrollWidth > b.parentElement.clientWidth) {
+      b.parentElement.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });   // seluler: kartu aktif tetap terlihat
+    }
   });
-  const moreBtn = document.querySelector("[data-more]");
-  moreBtn.classList.toggle("is-active", !tab.main);
-  moreBtn.firstChild.textContent = tab.main ? "Lainnya " : `${tab.label} `;
-  document.querySelector("[data-pick]").value = tab.id;
-  closeMore();
   if (push && location.hash !== "#" + tab.id) history.replaceState(null, "", "#" + tab.id);
   if (focus) document.getElementById(tab.id)?.querySelector("select, input")?.focus();
-}
-
-function closeMore() {
-  const btn = document.querySelector("[data-more]");
-  document.getElementById("calc-more-menu").hidden = true;
-  btn.setAttribute("aria-expanded", "false");
 }
 
 function bind(root) {
@@ -386,18 +417,8 @@ function bind(root) {
   });
   root.addEventListener("click", (e) => {
     const t = e.target.closest("[data-tab]");
-    if (t) { selectTab(t.dataset.tab, { focus: e.detail === 0 }); return; }
-    const more = e.target.closest("[data-more]");
-    if (more) {
-      const menu = document.getElementById("calc-more-menu");
-      menu.hidden = !menu.hidden;
-      more.setAttribute("aria-expanded", String(!menu.hidden));
-      if (!menu.hidden && e.detail === 0) menu.querySelector("button")?.focus();
-    }
+    if (t) selectTab(t.dataset.tab, { focus: e.detail === 0 });
   });
-  root.querySelector("[data-pick]").addEventListener("change", (e) => selectTab(e.target.value));
-  document.addEventListener("click", (e) => { if (!e.target.closest(".calc-more")) closeMore(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
   window.addEventListener("hashchange", () => selectTab(location.hash.slice(1), { push: false }));
 }
 

@@ -6,6 +6,8 @@ import { html, raw, esc } from "../../core/dom.js";
 import { lastTwo, perGram, trendOf } from "../../services/markets.js";
 import * as tax from "../../core/tax.js";
 import * as dep from "../../core/depreciation.js";
+import * as da from "../../core/depreciation-assets.js";
+import * as sx from "../../core/sanctions.js";
 import * as mk from "../../core/market.js";
 import { audit, bucketPathsIn, ORPHAN_GRACE_MS } from "../../core/thumbnail-audit.js";
 import * as fk from "../../supabase/functions/fetch-fiskal/parse.js";
@@ -154,6 +156,58 @@ await t.section("kalkulator penyusutan: rumus fiskal", async () => {
   t.ok(refused, "masa manfaat sebenarnya <= 20 tahun ditolak");
   t.eq(dep.compareMethods({ jenis: "tidakpermanen", cost: 1e8, startMonth: 1, startYear: 2026 }).years, 10, "bangunan tidak permanen 10 tahun");
   t.eq(dep.compareMethods({ jenis: "takberwujud", kelompok: "2", cost: 8e7, startMonth: 1, startYear: 2026, only: "sm" }).methods.join(), "sm", "amortisasi: pilih satu metode");
+});
+
+await t.section("kalkulator penyusutan: daftar aset PMK 72/2023", async () => {
+  const first = (q) => da.searchAssets(q)[0];
+  t.ok(first("laptop").name === "Laptop" && first("laptop").kelompok === "1" && first("laptop").ref === "A.1.b", "laptop -> kelompok 1 (lampiran A.1.b)");
+  t.eq(da.searchAssets("laptop").length, 1, "kata kunci spesifik tidak menyeret isi baris lampiran lain");
+  t.ok(first("hp").name === "Telepon seluler" && first("hp").kelompok === "1", "alias sehari-hari: hp -> telepon seluler, kelompok 1");
+  t.ok(first("mobil").name === "Mobil" && first("mobil").kelompok === "2", "mobil -> kelompok 2 (semua jenis usaha)");
+  t.ok(da.searchAssets("truk").some((a) => a.kelompok === "1" && a.usaha === "transport"), "truk angkutan umum di usaha transportasi -> kelompok 1");
+  t.ok(first("ac").kelompok === "2" && first("meja kayu").kelompok === "1" && first("meja logam").kelompok === "2", "AC & meja logam kelompok 2, meja kayu kelompok 1");
+  t.ok(first("pesawat terbang").kelompok === "3" && first("lokomotif").kelompok === "4", "pesawat terbang kelompok 3, lokomotif kelompok 4");
+  t.eq(da.searchAssets("zzqx").length, 0, "aset tak dikenal: tidak ada hasil");
+  t.ok(da.TIDAK_TERCANTUM.kelompok === "3", "tidak tercantum di lampiran -> kelompok 3 (Pasal 4 ayat (1))");
+  t.eq([50, 100, 101, 1000, 1001].map((w) => da.kelompokKapal("kapal", w).kelompok).join(","), "2,2,3,3,4", "kapal: <=100 DWT k2, <=1.000 k3, >1.000 k4");
+  t.eq([250, 251].map((w) => da.kelompokKapal("perahu", w).kelompok).join(","), "2,3", "perahu layar: <=250 DWT k2, >250 k3");
+  let bad = false; try { da.kelompokKapal("kapal", 0); } catch (_) { bad = true; }
+  t.ok(bad, "DWT kosong ditolak");
+  t.ok(da.ASSETS.filter((a) => a.dwt).every((a) => a.kelompok === null && a.refs.length >= 2), "kapal digabung lintas kelompok, kelompok ditentukan DWT");
+  t.ok(da.ASSETS.every((a) => a.dwt || ["1", "2", "3", "4"].includes(a.kelompok)), "semua aset non-kapal punya kelompok 1–4");
+  t.ok(da.GROUPS.every((g) => /^[A-D]\.\d+(\.[a-h])?$/.test(g.ref) && "ABCD".indexOf(g.ref[0]) + 1 === Number(g.kelompok)), "huruf lampiran A–D sesuai kelompok 1–4");
+  t.eq(da.searchBangunan("ruko")[0]?.jenis, "permanen", "ruko -> bangunan permanen");
+  t.ok(da.searchBangunan("tanah")[0]?.jenis === null, "tanah tidak disusutkan");
+  t.eq(da.refText("A.1.b"), "Lampiran huruf A angka 1 huruf b", "teks referensi lampiran");
+});
+
+await t.section("kalkulator denda pajak: mesin sanksi", async () => {
+  const db = JSON.parse(readFileSync(new URL("../../data/sanksi-pajak/kalkulator.json", import.meta.url), "utf8"));
+  const err = (fn) => { try { fn(); return null; } catch (e) { return e.code || e.message; } };
+  t.eq(sx.countMonths("2022-04-05", "2023-05-10"), 14, "contoh PP 50/2022: 5 Apr 2022 s.d. 10 Mei 2023 = 14 bulan");
+  t.eq(sx.countMonths("2022-04-05", "2024-03-20"), 24, "contoh PP 50/2022: 5 Apr 2022 s.d. 20 Mar 2024 = 24 bulan");
+  t.ok(sx.countMonths("2026-01-16", "2026-01-16") === 1 && sx.countMonths("2026-01-16", "2026-02-15") === 1 && sx.countMonths("2026-01-16", "2026-02-16") === 2, "bagian dari bulan dihitung penuh 1 bulan");
+  t.eq(sx.computeSanction(db, "KUP-DENDA-007-01-MPPN", { count: 2, versionDate: "2026-12-01" }).amount, 1e6, "denda telat lapor SPT Masa PPN Rp500.000 x 2");
+  t.eq(sx.computeSanction(db, "KUP-DENDA-007-01-TOP", { versionDate: "2026-04-01" }).amount, 100000, "denda telat lapor SPT Tahunan OP Rp100.000");
+  const late = sx.computeSanction(db, "KUP-BUNGA-009-02A", { base: 10e6, start: "2026-11-16", end: "2026-12-20" });
+  t.ok(late.rate.v === 1.02 && late.months === 2 && late.amount === 204000, "telat setor Masa: tarif KMK Nov 2026 (1,02%) x 2 bulan");
+  const cap = sx.computeSanction(db, "KUP-BUNGA-009-02A", { base: 1e8, start: "2024-01-16", end: "2026-12-10" });
+  t.ok(cap.monthsRaw === 35 && cap.months === 24 && cap.capped && cap.amount === Math.round(1e8 * cap.rate.v / 100 * 24), "maksimal 24 bulan; tarif dari bulan mulai penghitungan");
+  t.eq(err(() => sx.computeSanction(db, "KUP-BUNGA-009-02A", { base: 1e6, start: "2019-05-16", end: "2019-06-20" })), "NOT_READY", "periode sebelum UU Cipta Kerja: versi 2%/bulan belum siap -> ditolak");
+  t.eq(err(() => sx.computeSanction(db, "KUP-BUNGA-009-02A", { base: 1e6, start: "2099-01-16", end: "2099-02-20" })), "RATE_MISSING", "tarif bulan yang belum terbit -> ditolak, tidak memakai tarif terdekat");
+  const hpp = sx.computeSanction(db, "KUP-BUNGA-013-03-A", { base: 1e8, start: "2021-01-01", end: "2022-03-01", versionDate: "2022-03-01" });
+  t.ok(hpp.rate.v === 2.18 && hpp.months === 15 && hpp.amount === 32700000, "peralihan HPP: bunga 13(3b) mulai sebelum 29 Okt 2021 memakai tarif 29-31 Okt 2021");
+  t.eq(err(() => sx.computeSanction(db, "KUP-BUNGA-013-03-A", { base: 1e8, start: "2020-01-01", end: "2021-06-01", versionDate: "2021-06-01" })), "NO_VERSION", "SKPKB terbit sebelum UU HPP: bunga 13(3b) belum ada");
+  t.eq(sx.computeSanction(db, "KUP-DENDA-025-09", { base: 50e6, versionDate: "2023-01-01" }).amount, 15e6, "denda keberatan 30% (UU HPP)");
+  t.eq(err(() => sx.computeSanction(db, "KUP-DENDA-025-09", { base: 50e6, versionDate: "2020-01-01" })), "NOT_READY", "denda keberatan sebelum HPP (50%) belum siap");
+  t.eq(sx.computeSanction(db, "KUP-KENAIKAN-013-03-C", { base: 4e7, versionDate: "2025-01-01" }).amount, 3e7, "kenaikan PPN 75%");
+  t.eq(sx.computeSanction(db, "KUP-DENDA-014-04-D", { base: 2e8, versionDate: "2025-06-01" }).amount, 2e6, "denda faktur 1% DPP");
+  const pd = sx.computeSanction(db, "PD-BUNGA-078-04", { base: 10e6, start: "2025-01-11", end: "2025-03-05" });
+  t.ok(pd.rate.v === 1 && pd.months === 2 && pd.amount === 200000, "pajak daerah STPD 1%/bulan (tarif nasional PP 35/2023)");
+  const big = sx.computeSanction(db, "KUP-BUNGA-009-02A", { base: 987654321098765, start: "2026-11-16", end: "2027-11-15", rateDate: "2026-11-16" }).amount;
+  t.eq(big, Number((987654321098765n * 10200n * 12n + 500000n) / 1000000n), "pokok sangat besar dihitung tepat (BigInt)");
+  t.eq(err(() => sx.computeSanction(db, "PD-DENDA-070-01", { versionDate: "2025-01-01" })), "NOT_READY", "denda SPTPD (besaran dari Perda) tidak dihitung");
+  t.ok(!/\b(0[.,]\d\d|1[.,]0[0-9]|2[.,]18)\b/.test(readFileSync(new URL("../../core/sanctions.js", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "").replace(/"\d{4}-\d{2}-\d{2}"/g, "")), "tidak ada tarif bunga yang di-hardcode di mesin hitung");
 });
 
 await t.section("Kabar Fiskal: pembaca HTML sumber", async () => {

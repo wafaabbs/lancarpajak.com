@@ -16,6 +16,7 @@ Database ini adalah **fondasi data** untuk kalkulator denda & sanksi pajak Lanca
 | `csv/*.csv` | Turunan, satu CSV per tabel (UTF-8, koma) | Tidak, dibangun ulang |
 | `MASTER_DATABASE_SANKSI_PERPAJAKAN.xlsx` | Turunan: README + 15 sheet, Excel Table, filter, freeze pane, dropdown validasi | Tidak, dibangun ulang |
 | `LAPORAN_VALIDASI.md` | Hasil 13 pemeriksaan + ringkasan jumlah | Tidak, dibangun ulang |
+| `kalkulator.json` | Bundel ringkas (aturan + tarif aktif) yang dimuat halaman `kalkulator-denda-pajak.html`; mesin hitungnya `core/sanctions.js` | Tidak, dibangun ulang (hanya bila validasi LULUS) |
 | `scripts/build_database.py` | Membangun CSV, XLSX, dan laporan dari JSON | — |
 | `scripts/sync_tarif_fiskal.py` + `scripts/sync_config.json` | Sinkron otomatis tarif KMK dari situs BKF (lihat §6) | Config saja |
 | `LAPORAN_SINKRON_TARIF.md` | Hasil sinkron terakhir + daftar konflik | Tidak |

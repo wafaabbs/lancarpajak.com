@@ -151,11 +151,12 @@ try {
     await b.click(`#contact-form button[type=submit]`);
     t.ok(await b.eval(`document.getElementById('contact-status').textContent.length > 5`), "validasi form kontak");
     await b.open("/alat.html", { seed: seed() });
-    t.eq(await b.eval(`document.querySelectorAll('.tool-card').length`), 5, "5 kartu peralatan");
+    t.eq(await b.eval(`document.querySelectorAll('.tool-card').length`), 6, "6 kartu peralatan");
+    t.ok(await b.eval(`!!document.querySelector('.tool-card--live a[href$="kalkulator-denda-pajak.html"]')`), "kartu Kalkulator Denda Pajak menaut ke halamannya");
     t.ok(await b.eval(`!!document.querySelector('.tool-card--live a[href$="kalkulator-penyusutan.html"]')`), "kartu Kalkulator Penyusutan menaut ke halamannya");
     t.ok(await b.eval(`!!document.querySelector('.tool-card--live a[href$="kalkulator-pajak.html"]')`), "kartu Kalkulator Pajak menaut ke halaman kalkulator");
     await b.open("/tools.html", { seed: seed() });
-    t.ok(await b.waitFor(`location.pathname.endsWith('/alat.html') && document.querySelectorAll('.tool-card').length === 5`, 10000).catch(() => false), "alamat lama tools.html dialihkan ke alat.html");
+    t.ok(await b.waitFor(`location.pathname.endsWith('/alat.html') && document.querySelectorAll('.tool-card').length === 6`, 10000).catch(() => false), "alamat lama tools.html dialihkan ke alat.html");
     t.ok((await b.eval(`document.body.innerText`)).includes("Segera hadir"), "status segera hadir (tidak berpura-pura aktif)");
     await b.open("/about", { seed: seed() });
     t.ok(await b.eval(`document.title.includes('Tentang')`), "URL /about tanpa ekstensi berjalan");
@@ -178,14 +179,18 @@ try {
     await b.eval(`(()=>{const s=document.querySelector('#pph21 [name=ptkpTahunan]');s.value='TK/0';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
     await b.type(`#pph21 [name=a1]`, "120000000");
     t.eq(await b.eval(`document.querySelector('#pph21 [name=a20]').value`), "3.000.000", "PPh 21 tahunan terutang");
-    await b.click(`[data-more]`);
-    await b.click(`.calc-more__menu [data-tab=ppn]`);
-    t.ok(await b.eval(`!document.getElementById('ppn').hidden && document.getElementById('pph21').hidden && location.hash === '#ppn'`), "tab Lainnya -> PPN");
+    t.eq(await b.eval(`document.querySelectorAll('.tax-picker .tax-card').length`), 8, "8 kartu jenis pajak langsung terlihat (tanpa menu tersembunyi)");
+    t.ok(await b.eval(`document.querySelector('.tax-card[data-tab=pph21]').getAttribute('aria-pressed')==='true'`), "kartu aktif ditandai aria-pressed");
+    t.ok(await b.eval(`[...document.querySelectorAll('.calc-panel')].every((p)=>/Untuk apa\?/.test(p.querySelector('.tax-intro')?.textContent||''))`), "setiap jenis pajak punya penjelasan awam 'Untuk apa?'");
+    t.ok(await b.eval(`document.querySelectorAll('#pph21 [data-row] .tip[data-tip]').length >= 4`), "istilah teknis diberi tooltip petunjuk");
+    await b.click(`.tax-card[data-tab=ppn]`);
+    t.ok(await b.eval(`!document.getElementById('ppn').hidden && document.getElementById('pph21').hidden && location.hash === '#ppn'`), "kartu PPN -> panel PPN");
     await b.type(`#ppn [name=harga]`, "1000000");
     t.eq(await b.eval(`document.querySelector('#ppn [data-out=pph]').textContent`), "Rp110.000", "PPN 12% x 11/12");
     await b.open("/kalkulator-pajak.html#pph23", { seed: seed(), width: 390, height: 844, mobile: true });
     await b.waitFor(`!document.getElementById('pph23').hidden`);
-    t.ok(await b.eval(`getComputedStyle(document.querySelector('.calc-pick')).display !== 'none'`), "seluler: pemilih jenis pajak");
+    t.ok(await b.eval(`(()=>{const p=document.querySelector('.tax-picker');return getComputedStyle(p).display==='flex' && p.scrollWidth>p.clientWidth})()`), "seluler: kartu jenis pajak bergulir menyamping");
+    t.ok(await b.eval(`document.documentElement.scrollWidth <= innerWidth + 1`), "seluler: halaman tidak melebar");
     t.eq(b.state.errors.length, 0, "tanpa error konsol", b.state.errors.join(" | "));
   });
 
@@ -204,10 +209,81 @@ try {
     t.eq(await b.eval(`document.querySelectorAll('#susut .dep-table tbody tr').length`), 5, "mulai Juli: jadwal melewati 5 tahun pajak");
     await set("jenis", "permanen");
     t.ok(await b.eval(`!document.querySelector('#susut [data-method=sm]') && document.querySelector('#susut [data-show="jenis:bukan|takberwujud"]').hidden`), "bangunan: hanya garis lurus, pilihan kelompok disembunyikan");
+    // pencari aset: nama aset -> kelompok otomatis
+    await b.open("/kalkulator-penyusutan.html", { seed: seed(), width: 1366, height: 900 });
+    await b.waitFor(`!!document.querySelector('#susut [data-asset-input]')`);
+    await b.type(`#susut [data-asset-input]`, "mobil");
+    await b.waitFor(`!document.querySelector('#susut [data-asset-list]').hidden`);
+    t.eq(await b.eval(`document.querySelector('#susut [data-opt="0"] b').textContent`), "Mobil", "pencarian 'mobil' menampilkan Mobil di urutan pertama");
+    await b.eval(`document.querySelector('#susut [data-opt="0"]').click()`);
+    t.eq(await b.eval(`document.querySelector('#susut [name=kelompok]').value`), "2", "memilih Mobil mengisi kelompok 2 otomatis");
+    t.ok(await b.eval(`/Kelompok 2/.test(document.querySelector('#susut [data-out=kelompok]').textContent)`), "kartu aset terpilih menampilkan kelompoknya");
+    await b.type(`#susut [name=harga]`, "80000000");
+    t.eq(await b.eval(`document.querySelector('#susut [data-method=gl]').textContent`), "Rp10.000.000", "mobil 80 juta: garis lurus 8 tahun");
+    await b.eval(`document.querySelector('#susut [data-asset-quick="Laptop"]').click()`);
+    t.eq(await b.eval(`document.querySelector('#susut [name=kelompok]').value`), "1", "pintasan Laptop -> kelompok 1");
+    await b.eval(`(()=>{const i=document.querySelector('#susut [data-asset-input]');i.value='kapal tangki';i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+    await b.eval(`document.querySelector('#susut [data-opt="0"]').click()`);
+    t.ok(!(await b.eval(`document.querySelector('#susut [data-asset-dwt]').hidden`)), "kapal: kolom berat DWT muncul");
+    await b.type(`#susut [name=dwt]`, "1500");
+    t.eq(await b.eval(`document.querySelector('#susut [name=kelompok]').value`), "4", "kapal 1.500 DWT -> kelompok 4");
+    await b.eval(`(()=>{const i=document.querySelector('#susut [data-asset-input]');i.value='mesin aneh xyz';i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+    t.ok(await b.eval(`document.querySelector('#susut [data-opt="0"]').classList.contains('asset-opt--none')`), "aset tak ada di lampiran: tawarkan kelompok 3");
+    await b.eval(`document.querySelector('#susut [data-opt="0"]').click()`);
+    t.eq(await b.eval(`document.querySelector('#susut [name=kelompok]').value`), "3", "aset tidak tercantum -> kelompok 3");
+    await b.eval(`(()=>{const r=document.querySelector('#susut [name=cara][value=daftar]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+    t.ok(!(await b.eval(`document.querySelector('#susut .asset-browse').hidden`)), "mode pilih dari daftar tampil");
+    await set("usaha", "transport");
+    await set("asetDaftar", "A.4:Mobil taksi");
+    t.eq(await b.eval(`document.querySelector('#susut [name=kelompok]').value`), "1", "daftar: transportasi -> mobil taksi kelompok 1");
+    await set("kelompok", "2");
+    t.ok(await b.eval(`document.querySelector('#susut [data-asset-pick]').hidden`), "ubah kelompok manual menghapus aset terpilih");
+    // tooltip petunjuk: muncul saat kursor diam, tanpa klik
+    await b.eval(`document.querySelector('#susut .tip').dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}))`);
+    await b.waitFor(`!!document.querySelector('#lp-tooltip') && !document.querySelector('#lp-tooltip').hidden`);
+    t.ok(await b.eval(`document.querySelector('#lp-tooltip').getAttribute('role')==='tooltip' && document.querySelector('#susut .tip').getAttribute('aria-describedby')==='lp-tooltip'`), "tooltip muncul saat hover, tertaut aria-describedby");
+    await b.eval(`document.querySelector('#susut .tip').dispatchEvent(new PointerEvent('pointerout',{bubbles:true,pointerType:'mouse'}))`);
+    await b.waitFor(`document.querySelector('#lp-tooltip').hidden`);
+    t.ok(true, "tooltip hilang saat kursor pergi");
+    await b.eval(`document.querySelector('#susut [data-row=harga] .tip').focus()`);
+    t.ok(await b.eval(`!document.querySelector('#lp-tooltip').hidden && /harga beli/i.test(document.querySelector('#lp-tooltip').textContent)`), "tooltip juga muncul saat difokus keyboard");
+    await b.eval(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`);
+    t.ok(await b.eval(`document.querySelector('#lp-tooltip').hidden`), "Escape menutup tooltip");
     await b.open("/kalkulator-penyusutan.html", { seed: seed(), width: 390, height: 844, mobile: true });
     await b.waitFor(`!!document.querySelector('#susut [name=harga]')`);
     await b.type(`#susut [name=harga]`, "50000000");
     t.ok(await b.eval(`document.documentElement.scrollWidth <= innerWidth + 1`), "seluler: tabel bergulir di dalam wadahnya, halaman tidak melebar");
+    t.eq(b.state.errors.length, 0, "tanpa error konsol", b.state.errors.join(" | "));
+  });
+
+  await t.section("Kalkulator denda pajak", async () => {
+    await b.open("/kalkulator-denda-pajak.html", { seed: seed(), width: 1366, height: 900 });
+    await b.waitFor(`!!document.querySelector('#denda [name=jumlah]')`);
+    const set = (name, v, ev = "change") => b.eval(`(()=>{const s=document.querySelector('#denda [name=${name}]');s.value='${v}';s.dispatchEvent(new Event('${ev}',{bubbles:true}))})()`);
+    const total = () => b.eval(`document.querySelector('#denda [data-out=total]').textContent`);
+    t.eq(await total(), "Rp500.000", "bawaan: telat lapor 1 SPT Masa PPN");
+    await set("spt", "TOP"); await set("jumlah", "3", "input");
+    t.eq(await total(), "Rp300.000", "SPT Tahunan OP x 3");
+    await set("situasi", "bayar");
+    await b.waitFor(`!!document.querySelector('#denda [name=jt]')`);
+    t.ok(await b.eval(`location.hash === '#bayar'`), "situasi tersimpan di URL");
+    await set("jt", "2026-11-15"); await set("bayar", "2026-12-20");
+    await b.type(`#denda [name=pokok]`, "10000000");
+    t.eq(await b.eval(`document.querySelector('#denda [name=pokok]').value`), "10.000.000", "isian rupiah diberi pemisah ribuan");
+    t.eq(await total(), "Rp204.000", "bunga telat setor: Rp10 juta x 1,02% (KMK Nov 2026) x 2 bulan");
+    t.eq(await b.eval(`document.querySelector('#denda [data-out=grand]').textContent`), "Rp10.204.000", "pokok + sanksi");
+    t.ok(await b.eval(`/KMK 52\\/MK\\/EF\\.2\\/2026/.test(document.querySelector('#denda [data-out=detail]').textContent)`), "rincian menyebut KMK tarif yang dipakai");
+    await set("bayar", "2026-11-10");
+    t.ok(await b.eval(`!document.querySelector('#denda [data-out=msg]').hidden`), "bayar sebelum jatuh tempo: pesan tidak terlambat");
+    await set("jt", "2099-01-15"); await set("bayar", "2099-02-20");
+    t.ok(await b.eval(`/belum tersedia/.test(document.querySelector('#denda [data-out=msg]').textContent) && document.querySelector('#denda [data-out=total]').textContent === '–'`), "tarif bulan yang belum terbit: ditolak dengan pesan");
+    await b.open("/kalkulator-denda-pajak.html#daerah", { seed: seed(), width: 390, height: 844, mobile: true });
+    await b.waitFor(`!!document.querySelector('#denda [name=kasus]')`);
+    t.eq(await b.eval(`document.querySelector('#denda [name=situasi]').value`), "daerah", "tautan langsung ke situasi pajak daerah");
+    await set("kasus", "skpdkbt");
+    await b.type(`#denda [name=pokok]`, "4000000");
+    t.eq(await total(), "Rp4.000.000", "SKPDKBT: kenaikan 100%");
+    t.ok(await b.eval(`document.documentElement.scrollWidth <= innerWidth + 1`), "seluler: halaman tidak melebar");
     t.eq(b.state.errors.length, 0, "tanpa error konsol", b.state.errors.join(" | "));
   });
 
@@ -270,7 +346,7 @@ try {
 
   await t.section("Matriks viewport: tanpa overflow horizontal, header ringkas, judul tidak terpotong", async () => {
     for (const [w, h] of [[1440, 900], [1366, 768], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 800]]) {
-      for (const p of ["/index.html", "/article.html", "/article.html?slug=artikel-5", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kalkulator-penyusutan.html", "/kabar-fiskal.html", "/investasi.html"]) {
+      for (const p of ["/index.html", "/article.html", "/article.html?slug=artikel-5", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kalkulator-penyusutan.html", "/kalkulator-denda-pajak.html", "/kabar-fiskal.html", "/investasi.html"]) {
         await b.open(p, { seed: seed(), width: w, height: h, mobile: w < 800 });
         await b.settle(450);
         const m = await b.eval(`({sw: document.documentElement.scrollWidth, hdr: document.getElementById('site-header').getBoundingClientRect().height, logo: document.querySelector('#site-header img').getBoundingClientRect().width})`);
@@ -534,7 +610,7 @@ try {
     await b.key("Escape");
     await b.settle(200);
     if (SHOTS) await b.screenshot(path.join(SHOTS, "home-mobile.png"));
-    for (const p of ["/article.html", "/article.html?slug=artikel-3", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kalkulator-penyusutan.html", "/kabar-fiskal.html", "/investasi.html"]) {
+    for (const p of ["/article.html", "/article.html?slug=artikel-3", "/category.html?slug=pajak", "/about.html", "/contact.html", "/alat.html", "/kalkulator-pajak.html", "/kalkulator-penyusutan.html", "/kalkulator-denda-pajak.html", "/kabar-fiskal.html", "/investasi.html"]) {
       await b.open(p, { seed: seed(), width: 360, height: 800, mobile: true });
       await b.settle(500);
       t.ok(await b.eval(`document.documentElement.scrollWidth <= window.innerWidth + 1`), `${p} tanpa scroll horizontal (360px)`, String(await b.eval(`document.documentElement.scrollWidth`)));

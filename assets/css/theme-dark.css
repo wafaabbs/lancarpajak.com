@@ -90,3 +90,4 @@
 [data-theme="dark"] .site-header__side .icon-btn.brand-btn { color: var(--text-soft); }
 [data-theme="dark"] .rail { background: var(--ink-950); border: 1px solid var(--line); border-right: 0; }
 [data-theme="dark"] .calc-badge, [data-theme="dark"] .calc-table__group th, [data-theme="dark"] .dep-table thead th { background: var(--ink-950); }
+[data-theme="dark"] .tooltip { background: #2a3a5c; border: 1px solid rgba(255, 255, 255, 0.12); }

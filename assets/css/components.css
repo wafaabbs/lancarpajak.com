@@ -316,3 +316,17 @@ body { top: 0 !important; }
 [data-theme="dark"] .card__snippet mark { background: rgb(255 176 32 / 0.22); }
 .search-tips { margin: -0.5rem 0 1rem; font-size: var(--text-xs); color: var(--text-muted); }
 .search-tips kbd { font-size: 0.95em; }
+
+/* Tooltip petunjuk (components/tooltip.js): muncul saat kursor diam, fokus keyboard, atau ketuk */
+.tip { display: inline-flex; align-items: center; justify-content: center; width: 1.05rem; height: 1.05rem; margin-left: 0.3rem; vertical-align: -0.15em; border-radius: 50%; color: var(--text-muted); cursor: help; transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.tip svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tip:hover, .tip:focus-visible, .tip[aria-describedby] { color: var(--primary); background: var(--primary-soft); outline: none; }
+.tip-term { border-bottom: 1.5px dotted currentColor; cursor: help; text-decoration: none; }
+.tip-term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+.tooltip { position: absolute; z-index: calc(var(--z-toast) + 2); max-width: min(300px, calc(100vw - 16px)); padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--ink-900, #0f1b33); color: #fff; font-size: 0.8rem; font-weight: 500; line-height: 1.5; box-shadow: 0 10px 30px rgba(10, 20, 40, 0.28); pointer-events: auto; opacity: 0; transform: translateY(4px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); }
+.tooltip.tooltip--below { transform: translateY(-4px); }
+.tooltip.is-in { opacity: 1; transform: none; }
+.tooltip[hidden] { display: none; }
+.tooltip::after { content: ""; position: absolute; left: var(--tip-arrow, 50%); top: 100%; width: 10px; height: 10px; background: inherit; transform: translate(-50%, -5px) rotate(45deg); border-radius: 2px; }
+.tooltip--below::after { top: auto; bottom: 100%; transform: translate(-50%, 5px) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .tooltip { transition: none; transform: none; } }

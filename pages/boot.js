@@ -5,6 +5,7 @@ import { mountFooter } from "../components/footer.js";
 import { setHtml } from "../core/dom.js";
 import { hydrateImages } from "../components/article-card.js";
 import { mountRail } from "../components/rail.js";
+import { initTooltips } from "../components/tooltip.js";
 
 let started = false;
 
@@ -14,6 +15,7 @@ export function bootChrome() {
   mountHeader();      // tidak di-await: konten halaman tidak boleh menunggu menu
   mountFooter();
   mountRail();
+  initTooltips();     // petunjuk data-tip untuk semua kalkulator & tool
 }
 
 /** Tampilkan markup aman ke elemen lalu pasang fallback gambar. */

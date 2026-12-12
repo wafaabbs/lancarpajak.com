@@ -490,12 +490,33 @@ def write_xlsx(data, stat, ok):
     wb.save(XLSX)
 
 
+def write_calculator_bundle(data):
+    """Berkas ringkas untuk kalkulator web (kalkulator-denda-pajak.html): hanya kolom yang dipakai mesin hitung."""
+    rules = [dict(id=r["sanction_id"], code=r["sanction_code"], v=r["rule_version"], cat=r["sanction_category"], method=r["calculation_method"],
+                  base=r["calculation_base"], fixed=r["fixed_amount"], pct=r["percentage_rate"], rg=r["rate_group_id"], maxm=r["maximum_period"],
+                  eff=r["effective_date"], exp=r["expiration_date"], status=r["regulation_status"], ready=bool(r["calculator_ready"]),
+                  pasal=r["legal_article"], ayat=r["legal_paragraph"], huruf=r["legal_letter"], legal=r["legal_basis"], url=r["legal_reference_url"],
+                  region=r["region_code"], name=r["violation_name"], cond=r["applicable_condition"], start=r["period_start_event"],
+                  end=r["period_end_event"], ver=r["verification_status"], notes=r["notes"])
+             for r in data["MASTER_ATURAN_SANKSI"]["records"]]
+    groups = {g["rate_group_id"]: g for g in data["KELOMPOK_TARIF_BUNGA"]["records"]}
+    rates = [dict(g=x["rate_group_id"], region=x["region_code"], s=x["tanggal_mulai_berlaku"], e=x["tanggal_akhir_berlaku"], v=x["tarif_per_bulan"],
+                  kmk=x["nomor_KMK"], url=x["sumber_resmi_url"], st=x["status_verifikasi"])
+             for x in data["TARIF_BUNGA"]["records"] if x.get("is_active") and groups[x["rate_group_id"]]["is_sanction"]]
+    kmk_end = max((x["e"] for x in rates if x["e"] and x["g"].startswith("RG-KUP-ACUAN")), default=None)
+    bundle = dict(schema=1, built=dt.date.today().isoformat(), kmk_rates_through=kmk_end,
+                  note="Dibangun otomatis dari json/ oleh scripts/build_database.py. Jangan diedit manual.", rules=rules, rates=rates)
+    (ROOT / "kalkulator.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+
+
 def main():
     data = load()
     headers = write_csv(data)
     checks, stat = validate(data, headers)
     ok = write_report(checks, stat)
     write_xlsx(data, stat, ok)
+    if ok:
+        write_calculator_bundle(data)
     for no, name, e in checks:
         print(f"[{'OK ' if not e else 'ERR'}] {no:>2}. {name}" + (f" — {len(e)} temuan" if e else ""))
         for x in e[:10]:

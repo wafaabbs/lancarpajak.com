@@ -7,6 +7,8 @@ import { setPageMeta } from "../core/seo.js";
 import { pathTo } from "../core/url.js";
 import { icon } from "../components/icons.js";
 import * as dep from "../core/depreciation.js";
+import * as aset from "../core/depreciation-assets.js";
+import { tip } from "../components/tooltip.js";
 import { rupiah, fmtPct } from "../core/tax.js";
 import { bootChrome } from "./boot.js";
 
@@ -17,13 +19,63 @@ const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", 
 const THIS_YEAR = new Date().getFullYear();
 const pct = (n) => fmtPct(Math.round(n * 100) / 100);
 
-const row = (name, label, ctl, hint = "") => html`
-  <div class="calc-row" data-row="${name}"><label class="calc-row__label" for="${"f-" + name}">${label}</label>
+const TIP = {
+  aset: "Ketik nama barangnya (mis. laptop, mobil, AC, ruko). Kalkulator mencocokkan dengan daftar resmi di lampiran PMK 72/2023 lalu mengisi kelompok dan masa manfaatnya otomatis.",
+  jenis: "Penyusutan = membagi harga aset ke beberapa tahun sebagai biaya, karena aset dipakai bertahun-tahun. Bangunan dan barang biasa punya aturan berbeda; tanah tidak disusutkan.",
+  kelompok: "Kelompok menentukan masa manfaat aset menurut pajak: kelompok 1 = 4 tahun, 2 = 8 tahun, 3 = 16 tahun, 4 = 20 tahun. Makin lama masa manfaat, makin kecil biaya penyusutan per tahun.",
+  masa: "Masa manfaat = berapa tahun aset dianggap bisa dipakai. Untuk bangunan permanen, pajak menetapkan 20 tahun, kecuali pembukuan Anda memakai masa yang lebih panjang.",
+  harga: "Total uang yang keluar sampai aset siap dipakai: harga beli + ongkos kirim + biaya pasang. PPN yang bisa dikreditkan tidak ikut.",
+  mulai: "Biasanya bulan aset dibeli. Tahun pertama hanya dihitung sebanyak bulan aset dipakai, jadi kalau beli Juli, tahun itu dihitung 6 bulan.",
+  metode: "Garis lurus: biaya sama rata setiap tahun. Saldo menurun: biaya besar di awal, lalu mengecil. Total biayanya sama, yang beda hanya waktunya. Metode yang sudah dipilih harus dipakai terus untuk aset itu.",
+  dwt: "DWT (deadweight tonnage) = kemampuan angkut kapal dalam ton, tertera di dokumen kapal. Kelompok kapal ditentukan dari angka ini.",
+  usaha: "Beberapa aset digolongkan menurut bidang usaha pemakainya. Mis. truk biasa masuk kelompok 2, tetapi truk angkutan umum di usaha transportasi masuk kelompok 1.",
+  tidakAda: "Menurut Pasal 4 ayat (1) PMK 72/2023, aset yang tidak tercantum di lampiran memakai masa manfaat kelompok 3 (16 tahun). Bila menurut Anda lebih cocok kelompok 1, 2, atau 4, Anda dapat mengajukan permohonan penetapan ke Direktur Jenderal Pajak (Pasal 4 ayat (2)).",
+};
+const SHORTCUTS = ["Laptop", "Telepon seluler", "Mobil", "Sepeda motor", "AC (pendingin ruangan)", "Meja kayu", "Bangunan permanen"];
+
+
+const row = (name, label, ctl, hint = "", help = "") => html`
+  <div class="calc-row" data-row="${name}"><span class="calc-row__label"><label for="${"f-" + name}">${label}</label>${help ? tip(help) : ""}</span>
     <div class="calc-row__ctl">${ctl}${hint ? html`<small class="calc-hint" data-hint="${name}">${hint}</small>` : ""}</div></div>`;
-const radios = (name, label, items) => html`
-  <div class="calc-row" data-row="${name}"><span class="calc-row__label" id="${"l-" + name}">${label}</span>
+const radios = (name, label, items, help = "") => html`
+  <div class="calc-row" data-row="${name}"><span class="calc-row__label"><span id="${"l-" + name}">${label}</span>${help ? tip(help) : ""}</span>
     <div class="calc-row__ctl calc-radios" role="radiogroup" aria-labelledby="${"l-" + name}">
       ${items.map(([v, t], i) => html`<label class="calc-radio"><input type="radio" name="${name}" value="${v}" ${i === 0 ? raw("checked") : ""}><span>${t}</span></label>`)}</div></div>`;
+
+
+function finderHtml() {
+  return html`
+    <section class="asset-finder" aria-labelledby="l-aset">
+      <div class="asset-finder__head">
+        <h3 class="asset-finder__title" id="l-aset">Aset apa yang mau disusutkan?${tip(TIP.aset)}</h3>
+        <div class="seg" role="radiogroup" aria-label="Cara mengisi aset">
+          <label class="seg__opt"><input type="radio" name="cara" value="cari" checked><span>${icon("search", { size: 14 })} Cari nama</span></label>
+          <label class="seg__opt"><input type="radio" name="cara" value="daftar"><span>${icon("grid", { size: 14 })} Pilih dari daftar</span></label>
+          <label class="seg__opt"><input type="radio" name="cara" value="manual"><span>${icon("sliders", { size: 14 })} Atur sendiri</span></label>
+        </div>
+      </div>
+      <div data-show="cara:cari">
+        <div class="asset-search">
+          ${icon("search", { size: 16 })}
+          <input class="asset-search__input" id="f-aset" type="search" autocomplete="off" spellcheck="false" placeholder="Ketik nama aset, mis. laptop, mobil, AC, ruko…"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="asset-list" aria-label="Nama aset" data-asset-input>
+          <ul class="asset-list" id="asset-list" role="listbox" aria-label="Hasil pencarian aset" hidden data-asset-list></ul>
+        </div>
+        <div class="asset-chips" aria-label="Aset yang sering dicari">
+          <span>Sering dicari:</span>${SHORTCUTS.map((n) => html`<button type="button" class="asset-chip" data-asset-quick="${n}">${n}</button>`)}
+        </div>
+      </div>
+      <div data-show="cara:daftar" class="asset-browse">
+        ${row("usaha", "Bidang usaha", html`<select class="select" id="f-usaha" name="usaha">${aset.USAHA.map((u) => html`<option value="${u.id}">${u.label}</option>`)}</select>`, "", TIP.usaha)}
+        ${row("asetDaftar", "Jenis aset", html`<select class="select" id="f-asetDaftar" name="asetDaftar" data-asset-select></select>`, "Daftar sesuai lampiran PMK 72/2023, dikelompokkan per kelompok.")}
+      </div>
+      <p class="asset-finder__manual" data-show="cara:manual">Pilih jenis harta dan kelompoknya sendiri di bawah. Cocok bila Anda sudah tahu golongannya.</p>
+      <div class="asset-pick" data-asset-pick hidden></div>
+      <div data-asset-dwt hidden>
+        ${row("dwt", "Berat kapal", html`<div class="money"><input id="f-dwt" name="dwt" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 500" data-int><span aria-hidden="true">DWT</span></div>`, "", TIP.dwt)}
+      </div>
+    </section>`;
+}
 
 function formHtml() {
   return html`
@@ -31,25 +83,26 @@ function formHtml() {
       <h2 class="calc-title">Penyusutan &amp; amortisasi fiskal</h2>
       <div class="calc-grid">
         <div class="calc-form">
+          ${finderHtml()}
           ${row("jenis", "Jenis Harta", html`<select class="select" id="f-jenis" name="jenis">${Object.entries(dep.JENIS).map(([k, v]) => html`<option value="${k}">${v.label}</option>`)}</select>`,
-            "Tanah tidak disusutkan. Bila membeli tanah beserta bangunan, masukkan nilai bangunannya saja.")}
+            "Tanah tidak disusutkan. Bila membeli tanah beserta bangunan, masukkan nilai bangunannya saja.", TIP.jenis)}
           <div data-show="jenis:bukan|takberwujud">
             ${row("kelompok", "Kelompok Harta", html`<select class="select" id="f-kelompok" name="kelompok">${dep.KELOMPOK.map((k) => html`<option value="${k.id}">${k.label} – ${k.years} tahun</option>`)}</select>`,
-              dep.KELOMPOK[0].contoh)}
+              dep.KELOMPOK[0].contoh, TIP.kelompok)}
           </div>
           <div data-show="jenis:permanen">
-            ${radios("masa", "Masa Manfaat", [["tabel", "20 tahun (tarif 5%)"], ["aktual", "Masa manfaat sebenarnya"]])}
+            ${radios("masa", "Masa Manfaat", [["tabel", "20 tahun (tarif 5%)"], ["aktual", "Masa manfaat sebenarnya"]], TIP.masa)}
             <div data-show="masa:aktual">${row("masaAktual", "Masa Manfaat Sebenarnya", html`<div class="money"><input id="f-masaAktual" name="masaAktual" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 30" data-int><span aria-hidden="true">tahun</span></div>`,
               "Boleh dipakai bila masa manfaat bangunan menurut pembukuan lebih dari 20 tahun.")}</div>
           </div>
           ${row("harga", "Harga Perolehan", html`<div class="money"><span aria-hidden="true">Rp</span><input id="f-harga" name="harga" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-money></div>`,
-            "Harga beli ditambah biaya sampai harta siap dipakai (ongkos kirim, pemasangan). PPN yang bisa dikreditkan tidak ikut dihitung.")}
-          <div class="calc-row"><label class="calc-row__label" for="f-bulan">Mulai Disusutkan</label>
+            "Harga beli ditambah biaya sampai harta siap dipakai (ongkos kirim, pemasangan). PPN yang bisa dikreditkan tidak ikut dihitung.", TIP.harga)}
+          <div class="calc-row"><span class="calc-row__label"><label for="f-bulan">Mulai Disusutkan</label>${tip(TIP.mulai)}</span>
             <div class="calc-row__ctl"><div class="calc-pair">
               <select class="select" id="f-bulan" name="bulan" aria-label="Bulan">${MONTHS.map((m, i) => html`<option value="${i + 1}">${m}</option>`)}</select>
               <input class="input dep-year" name="tahun" type="number" inputmode="numeric" min="1990" max="2100" value="${THIS_YEAR}" aria-label="Tahun">
             </div><small class="calc-hint">Umumnya bulan harta dibeli atau selesai dibangun. Tahun pertama dihitung sebanding jumlah bulannya.</small></div></div>
-          <div data-show="jenis:bukan|takberwujud">${radios("metode", "Metode", [["", "Bandingkan keduanya"], ["gl", "Garis lurus"], ["sm", "Saldo menurun"]])}</div>
+          <div data-show="jenis:bukan|takberwujud">${radios("metode", "Metode", [["", "Bandingkan keduanya"], ["gl", "Garis lurus"], ["sm", "Saldo menurun"]], TIP.metode)}</div>
           <div class="calc-actions"><button type="reset" class="btn btn--ghost btn--sm">Atur ulang</button><button type="submit" class="btn btn--accent btn--sm">${icon("calculator", { size: 16 })} Hitung</button></div>
         </div>
         <aside class="calc-result dep-result" aria-live="polite" data-result>
@@ -85,7 +138,124 @@ function pageHtml() {
       <div class="calc__body">${formHtml()}</div>
     </div>
     ${guideHtml()}
-    <p class="calc-disclaimer">${icon("sparkles", { size: 14 })}<span>Alat bantu edukasi. Contoh kelompok harta bersifat umum; penggolongan pasti mengikuti lampiran PMK 72/2023. Tahun buku dianggap sama dengan tahun kalender. Untuk kepastian, <a href="${pathTo("contact.html")}">hubungi kami</a>.</span></p>`;
+    <p class="calc-disclaimer">${icon("sparkles", { size: 14 })}<span>Alat bantu edukasi. Pencarian aset mencocokkan nama dengan <a href="${aset.SUMBER.url}" target="_blank" rel="noopener noreferrer">lampiran PMK 72/2023</a>; periksa kembali teks lampiran yang ditampilkan dan bidang usaha Anda. Tahun buku dianggap sama dengan tahun kalender. Untuk kepastian, <a href="${pathTo("contact.html")}">hubungi kami</a>.</span></p>`;
+}
+
+
+// ---------------------------------------------------------------- pemilih aset
+// `picked` = aset yang dipilih lewat pencarian/daftar. Mengubah jenis/kelompok secara manual menghapusnya.
+let picked = null;
+let options = [];      // hasil pencarian yang sedang tampil
+let active = -1;
+
+const kel = (id) => dep.KELOMPOK.find((k) => k.id === id);
+const kelText = (id) => { const k = kel(id); return k ? `${k.label} · ${k.years} tahun` : ""; };
+const optMeta = (o) => o.kind === "bangunan" ? (o.a.jenis ? `${dep.JENIS[o.a.jenis].label} · ${dep.JENIS[o.a.jenis].years} tahun` : "Tidak disusutkan")
+  : o.kind === "tidakada" ? "Kelompok 3 · 16 tahun (Pasal 4 ayat (1))"
+  : `${o.a.dwt ? "Kelompok menurut berat (DWT)" : kelText(o.a.kelompok)} · ${o.a.usahaLabel}`;
+
+function searchOptions(q) {
+  const out = [
+    ...aset.searchBangunan(q).map((a) => ({ kind: "bangunan", a, name: a.name })),
+    ...aset.searchAssets(q, 8).map((a) => ({ kind: "aset", a, name: a.name })),
+  ];
+  if (!out.length && q.trim().length >= 2) out.push({ kind: "tidakada", name: `“${q.trim()}” tidak ada di lampiran`, q: q.trim() });
+  return out;
+}
+
+function renderList(form, q) {
+  const list = form.querySelector("[data-asset-list]"), input = form.querySelector("[data-asset-input]");
+  options = q.trim().length >= 2 ? searchOptions(q) : [];
+  active = options.length ? 0 : -1;
+  setHtml(list, html`${options.map((o, i) => html`
+    <li class="asset-opt ${o.kind === "tidakada" ? "asset-opt--none" : ""}" role="option" id="${"asset-opt-" + i}" data-opt="${i}" aria-selected="${i === active ? "true" : "false"}">
+      <b>${o.name}</b><small>${optMeta(o)}</small></li>`)}`);
+  list.hidden = !options.length;
+  input.setAttribute("aria-expanded", String(!list.hidden));
+  input.setAttribute("aria-activedescendant", active >= 0 ? `asset-opt-${active}` : "");
+}
+
+function moveActive(form, d) {
+  if (!options.length) return;
+  active = (active + d + options.length) % options.length;
+  form.querySelectorAll("[data-opt]").forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+  form.querySelector(`#asset-opt-${active}`)?.scrollIntoView({ block: "nearest" });
+  form.querySelector("[data-asset-input]").setAttribute("aria-activedescendant", `asset-opt-${active}`);
+}
+
+function closeList(form) {
+  const list = form.querySelector("[data-asset-list]");
+  list.hidden = true;
+  form.querySelector("[data-asset-input]").setAttribute("aria-expanded", "false");
+}
+
+/** Terapkan aset terpilih: isi jenis & kelompok otomatis. */
+function applyPick(form, p) {
+  picked = p;
+  const f = form.elements;
+  if (p?.kind === "aset") {
+    f.jenis.value = "bukan";
+    if (!p.a.dwt) f.kelompok.value = p.a.kelompok;
+    else kapalKelompok(form);
+  } else if (p?.kind === "bangunan" && p.a.jenis) {
+    f.jenis.value = p.a.jenis;
+  } else if (p?.kind === "tidakada") {
+    f.jenis.value = "bukan"; f.kelompok.value = aset.TIDAK_TERCANTUM.kelompok;
+  }
+  renderPick(form);
+  syncVisibility(form); compute(form);
+}
+
+function kapalKelompok(form) {
+  if (picked?.kind !== "aset" || !picked.a.dwt) return null;
+  const w = digits(form.elements.dwt.value);
+  if (!w) { picked.k = null; return null; }
+  const k = aset.kelompokKapal(picked.a.dwt, w);
+  picked.k = k;
+  form.elements.kelompok.value = k.kelompok;
+  return k;
+}
+
+function renderPick(form) {
+  const box = form.querySelector("[data-asset-pick]");
+  const dwtRow = form.querySelector("[data-asset-dwt]");
+  const p = picked;
+  dwtRow.hidden = !(p?.kind === "aset" && p.a.dwt);
+  box.hidden = !p;
+  if (!p) return setHtml(box, html``);
+  let badge, body;
+  if (p.kind === "aset" && p.a.dwt) {
+    badge = p.k ? kelText(p.k.kelompok) : "Isi berat kapal";
+    body = html`<p>${p.a.dwt === "perahu" ? "Perahu layar: sampai 250 DWT kelompok 2; di atas 250 DWT kelompok 3." : "Kapal: sampai 100 DWT kelompok 2; di atas 100 s.d. 1.000 DWT kelompok 3; di atas 1.000 DWT kelompok 4."}</p>
+      <small>${p.k ? aset.refText(p.k.ref) : "Lampiran huruf B, C, D"} PMK 72/2023 · ${p.a.usahaLabel}</small>`;
+  } else if (p.kind === "aset") {
+    badge = kelText(p.a.kelompok);
+    body = html`<blockquote>${p.a.text}</blockquote><small>${aset.refText(p.a.ref)} PMK 72/2023 · Bidang usaha: ${p.a.usahaLabel}</small>
+      ${p.a.ambigu ? html`<p class="asset-pick__warn">Lampiran menyebut dok terapung di kelompok 3 dan kelompok 4. Kalkulator memakai pilihan Anda; konfirmasikan ke KPP bila ragu.</p>` : ""}`;
+  } else if (p.kind === "bangunan") {
+    badge = p.a.jenis ? `${dep.JENIS[p.a.jenis].years} tahun` : "Tidak disusutkan";
+    body = html`<blockquote>${p.a.text}</blockquote><small>Dasar: ${p.a.dasar}</small>`;
+  } else {
+    badge = kelText("3");
+    body = html`<p>Aset ini tidak tercantum di lampiran PMK 72/2023, jadi memakai masa manfaat kelompok 3.${tip(TIP.tidakAda)}</p><small>Dasar: ${aset.TIDAK_TERCANTUM.dasar}</small>`;
+  }
+  setHtml(box, html`
+    <div class="asset-pick__top">
+      <span class="asset-pick__icon">${icon("check", { size: 16 })}</span>
+      <div class="asset-pick__name"><small>Aset terpilih</small><b>${p.kind === "tidakada" ? p.q : p.name}</b></div>
+      <span class="asset-pick__badge" data-out="kelompok">${badge}</span>
+      <button type="button" class="asset-pick__clear" data-asset-clear aria-label="Hapus pilihan aset">${icon("close", { size: 14 })}</button>
+    </div>
+    <div class="asset-pick__body">${body}</div>`);
+}
+
+function fillDaftar(form) {
+  const sel = form.querySelector("[data-asset-select]");
+  const list = aset.assetsByUsaha(form.elements.usaha.value);
+  const groups = [...new Set(list.map((a) => a.kelompok || "dwt"))].sort();
+  setHtml(sel, html`<option value="">— pilih aset —</option>${groups.map((g) => html`
+    <optgroup label="${g === "dwt" ? "Kapal & perahu (kelompok menurut DWT)" : kelText(g)}">
+      ${list.filter((a) => (a.kelompok || "dwt") === g).map((a) => html`<option value="${a.id}">${a.name}</option>`)}</optgroup>`)}`);
 }
 
 // ---------------------------------------------------------------- perilaku
@@ -130,7 +300,7 @@ function tableHtml(res) {
 function render(form, res, err) {
   const out = (k) => form.querySelector(`[data-out="${k}"]`);
   const msg = out("msg"), table = out("table"), insight = out("insight");
-  msg.hidden = !err; if (err) msg.textContent = err;
+  msg.hidden = !err; msg.textContent = err || "";
   if (!res) {
     setHtml(out("summary"), html`<div><dt>Masa manfaat</dt><dd>–</dd></div>`);
     insight.hidden = true; table.hidden = true; setHtml(table, html``);
@@ -138,6 +308,7 @@ function render(form, res, err) {
   }
   const first = res.schedules[0].rows[0];
   setHtml(out("summary"), html`
+    ${picked && picked.kind !== "tidakada" ? html`<div><dt>Aset</dt><dd>${picked.name}</dd></div>` : ""}
     <div><dt>Masa manfaat</dt><dd>${res.years} tahun</dd></div>
     <div><dt>Mulai disusutkan</dt><dd>${MONTHS[13 - first.months - 1]} ${first.year}</dd></div>
     ${res.schedules.map((s) => html`<div><dt>Tarif ${dep.METHOD_LABEL[s.method].toLowerCase()}</dt><dd>${pct(s.rate)}</dd></div>`)}
@@ -156,6 +327,8 @@ function render(form, res, err) {
 function compute(form) {
   const d = new FormData(form);
   const cost = digits(d.get("harga"));
+  if (picked?.kind === "bangunan" && !picked.a.jenis) return render(form, null, "Tanah tidak disusutkan. Bila membeli tanah beserta bangunan, cari \"bangunan\" dan masukkan nilai bangunannya saja.");
+  if (picked?.kind === "aset" && picked.a.dwt && !picked.k) return render(form, null, cost ? "Isi berat kapal (DWT) untuk menentukan kelompoknya." : "");
   if (!cost) return render(form, null);
   try {
     const jenis = d.get("jenis");
@@ -172,7 +345,53 @@ function compute(form) {
 }
 
 function bind(form) {
+  fillDaftar(form);
   syncVisibility(form);
+  const input = form.querySelector("[data-asset-input]");
+  const list = form.querySelector("[data-asset-list]");
+  input.addEventListener("input", () => renderList(form, input.value));
+  input.addEventListener("focus", () => { if (input.value.trim().length >= 2) renderList(form, input.value); });
+  input.addEventListener("blur", () => setTimeout(() => closeList(form), 120));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (list.hidden) renderList(form, input.value); else moveActive(form, e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!list.hidden && options[active]) choose(options[active]);
+    } else if (e.key === "Escape" && !list.hidden) { e.stopPropagation(); closeList(form); }
+  });
+  list.addEventListener("mousedown", (e) => e.preventDefault());   // jaga fokus di kotak cari
+  list.addEventListener("click", (e) => {
+    const li = e.target.closest("[data-opt]");
+    if (li) choose(options[Number(li.dataset.opt)]);
+  });
+  function choose(o) {
+    input.value = o.kind === "tidakada" ? o.q : o.name;
+    closeList(form);
+    applyPick(form, o);
+  }
+  form.addEventListener("click", (e) => {
+    const q = e.target.closest("[data-asset-quick]");
+    if (q) {
+      const o = searchOptions(q.dataset.assetQuick).find((x) => x.name === q.dataset.assetQuick);
+      if (o) { input.value = o.name; applyPick(form, o); }
+    }
+    if (e.target.closest("[data-asset-clear]")) {
+      input.value = ""; form.elements.asetDaftar.value = "";
+      applyPick(form, null); input.focus();
+    }
+  });
+  form.addEventListener("change", (e) => {
+    const n = e.target.name;
+    if (n === "usaha") { fillDaftar(form); }
+    else if (n === "asetDaftar") {
+      const a = aset.ASSETS.find((x) => x.id === e.target.value);
+      applyPick(form, a ? { kind: "aset", a, name: a.name } : null);
+    } else if ((n === "jenis" || n === "kelompok") && picked) { picked = null; renderPick(form); }
+    else if (n === "cara" && e.target.value === "manual" && picked) { picked = null; renderPick(form); }
+  }, true);
+  form.elements.dwt.addEventListener("input", () => { kapalKelompok(form); renderPick(form); });
   form.addEventListener("input", (e) => {
     if (e.target.matches("[data-money], [data-int]")) {
       const t = e.target;
@@ -186,7 +405,7 @@ function bind(form) {
     const res = form.querySelector("[data-result]");
     if (res && res.getBoundingClientRect().top > innerHeight) res.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  form.addEventListener("reset", () => setTimeout(() => { syncVisibility(form); compute(form); }));
+  form.addEventListener("reset", () => setTimeout(() => { picked = null; closeList(form); fillDaftar(form); renderPick(form); syncVisibility(form); compute(form); }));
 }
 
 const root = document.getElementById("calc-root");
