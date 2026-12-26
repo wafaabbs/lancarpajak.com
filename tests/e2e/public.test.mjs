@@ -96,7 +96,8 @@ try {
     t.ok(await b.eval(`document.title.includes('Artikel 5')`), "title dinamis");
     t.eq(await b.eval(`document.querySelectorAll('h1').length`), 1, "satu h1 di detail");
     t.ok(await b.eval(`!!document.querySelector('.related .card')`), "artikel terkait");
-    t.ok(await b.eval(`!!document.querySelector('script[type="application/ld+json"]') === false`) , "tanpa JSON-LD bila domain belum dikonfirmasi");
+    t.ok(await b.eval(`!!document.querySelector('script[type="application/ld+json"]')`), "JSON-LD terpasang (domain resmi sudah diisi)");
+    t.ok(await b.eval(`(document.querySelector('link[rel=canonical]')?.href || '').startsWith('https://lancarpajak.site/article.html')`), "canonical memakai domain resmi");
     if (SHOTS) await b.screenshot(path.join(SHOTS, "article-desktop.png"));
     await b.open("/article.html?slug=rahasia-draft", { seed: seed() });
     await b.waitFor(`document.querySelector('#article-root .state, #article-root h1')`);

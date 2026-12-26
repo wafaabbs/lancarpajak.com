@@ -30,10 +30,9 @@ export const SITE = {
   tagline: "Akuntansi · Perpajakan · Keuangan",
   description: "Blog edukasi akuntansi, perpajakan, dan keuangan dari LancarPajak.",
   locale: "id_ID",
-  // Domain resmi BELUM dikonfirmasi pemilik. Selama kosong, halaman TIDAK memasang canonical,
-  // og:url, ataupun JSON-LD yang membutuhkan URL absolut. Isi dengan origin tanpa slash akhir,
-  // mis. "https://lancarpajak.com", setelah domain ditetapkan.
-  url: "",
+  // Domain resmi (sama dengan file CNAME), tanpa slash akhir. Dipakai untuk canonical, og:url,
+  // dan JSON-LD. Kalau dikosongkan, halaman tidak memasang ketiganya.
+  url: "https://lancarpajak.site",
   // Kontak & akun sosial yang sudah ada di repositori (contact.html / about.html).
   contact: {
     email: "info@lancarpajak.com",
