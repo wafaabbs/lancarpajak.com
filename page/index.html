@@ -34,7 +34,7 @@
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);
      line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden}
@@ -73,6 +73,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .nav .links a:hover{color:var(--dark)}
 .nav .links a:hover::after{transform:scaleX(1)}
 .nav .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:14px;place-items:center}
+.burger i{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--dark);transition:transform .3s var(--ease),opacity .2s}
+.burger span{display:grid;gap:5px}
+.nav.open .burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav.open .burger i:nth-child(2){opacity:0}
+.nav.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
 /* ---------- elemen umum section ---------- */
 section{position:relative;padding:96px 0}
@@ -260,19 +266,60 @@ section{position:relative;padding:96px 0}
 .bump{animation:bump .5s var(--spring)}
 @keyframes bump{0%{transform:scale(.92);opacity:.4}100%{transform:none;opacity:1}}
 
-/* ---------- jasa satuan ---------- */
-.jasa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.jasa{display:flex;align-items:center;gap:14px;padding:18px 18px 18px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);
-      text-align:left;transition:all .3s var(--ease)}
-.jasa:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 20px 34px -22px rgba(14,23,41,.5)}
-.jasa .n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--dark);color:var(--gold-hi);display:grid;place-items:center;font-size:13px;font-weight:800}
-.jasa .t{flex:1;min-width:0}
-.jasa .t b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
-.jasa .t small{display:block;margin-top:3px;font-size:14px;font-weight:800;color:var(--dark)}
-.jasa .t small i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.jasa .go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mint);display:grid;place-items:center;transition:all .3s var(--ease)}
-.jasa .go svg{width:16px;height:16px}
-.jasa:hover .go{background:var(--gold);transform:rotate(-45deg)}
+/* ---------- custom paket ---------- */
+.rk h4{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.rk h4:not(:first-child){margin-top:30px;padding-top:26px;border-top:1.5px dashed rgba(23,36,64,.16)}
+.rk-field{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;font-weight:700;font-size:15px}
+.rk-field select{font:inherit;font-weight:800;font-size:16px;color:var(--dark);background:#fff;border:1.5px solid rgba(23,36,64,.25);border-radius:14px;padding:11px 12px;min-height:46px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:14px;background:var(--mint);font-weight:800;font-size:20px;color:var(--dark)}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper output{min-width:30px;text-align:center;font-weight:800;font-size:17px}
+.rk-list{margin-top:14px;display:grid;gap:10px}
+.rk-list.once{grid-template-columns:1fr 1fr}
+.rk-item{position:relative;display:flex;align-items:center;gap:13px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .25s,background .25s}
+.rk-item:hover{border-color:var(--gold)}
+.rk-item input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.rk-item .bx{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(23,36,64,.3);display:grid;place-items:center;transition:all .2s}
+.rk-item .bx svg{width:15px;height:15px;opacity:0}
+.rk-item:has(input:checked){border-color:var(--dark);background:var(--mint2)}
+.rk-item input:checked+.bx{background:var(--dark);border-color:var(--dark)}
+.rk-item input:checked+.bx svg{opacity:1}
+.rk-item:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.rk-item .t{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.35}
+.rk-item .t small{display:block;margin-top:3px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.rk-item .p{font-weight:800;font-size:15px;color:var(--dark);white-space:nowrap;text-align:right}
+.rk-item .p small{font-size:12px;font-weight:700;color:var(--muted)}
+.rk-list.once .t .p{display:block;margin-top:3px;font-size:14px;text-align:left}
+.rk-lb{margin-top:18px;font-weight:700;font-size:15px}
+.rk-list.seg{grid-template-columns:repeat(3,1fr);gap:8px}
+.seg .rk-item{justify-content:center;padding:13px 6px;font-weight:800;font-size:15px;color:var(--dark)}
+.seg .rk-item:has(input:checked){background:var(--dark);color:#fff}
+.rk-item .bx.rd{border-radius:50%}
+.rk-for{margin-top:12px;font-size:14px;font-weight:600;color:var(--mint)}
+.rk-for[hidden]{display:none}
+.rk-more{width:100%;margin-top:12px;padding:12px}
+.rk-more[hidden]{display:none}
+.rk-sum{align-self:start;position:sticky;top:96px;padding:30px}
+.rk-sum>*{position:relative;z-index:1}
+.rk-sum ul{list-style:none;margin-top:18px;max-height:240px;overflow:auto;padding-right:12px;margin-right:-12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+.rk-sum li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;font-size:14.5px;font-weight:600}
+.rk-sum li+li{border-top:1px solid rgba(255,255,255,.12)}
+.rk-sum li b{white-space:nowrap}
+.rk-sum li.empty{color:var(--mint);font-weight:500}
+.rk-tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1.5px dashed rgba(255,194,77,.35);font-weight:700;color:var(--mint)}
+.rk-tot+.rk-tot{margin-top:6px;padding-top:0;border-top:0}
+.rk-tot b{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.rk-tot span{white-space:nowrap}
+.rk-tot b small{font-size:14px;font-weight:700;letter-spacing:0;color:var(--gold-hi)}
+.rk-est{margin-top:14px;padding-left:12px;border-left:3px solid var(--gold);font-size:14px;line-height:1.45;color:var(--mint);font-weight:500}
+.rk-est b{color:#fff}
+.rk-hint{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,176,32,.14);font-size:14px;font-weight:600}
+.rk-hint[hidden]{display:none}
+.rk-hint button{display:block;padding:10px 0 2px;font-weight:800;color:var(--gold-hi);text-decoration:underline;text-underline-offset:4px}
+.rk-sum .btn{width:100%;margin-top:20px}
+.rk-sum .fine{margin-top:12px;font-size:13px;color:var(--mint);font-weight:500}
+.mbar .mb-rk{display:none}
 
 /* ---------- syarat & cara kerja ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -397,16 +444,29 @@ footer img{height:30px;width:auto}
 /* ---------- responsif ---------- */
 @media (max-width:1024px){
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .jasa-grid{grid-template-columns:repeat(2,1fr)}
-  .nav .links{display:none}
+  /* menu HP & tablet: dibuka lewat tombol garis tiga */
+  .burger{display:grid;margin-right:-10px}
+  .nav .btn{margin-left:auto;margin-right:14px}
+  .nav.open{background:var(--cream)}
+  .nav .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:4px 24px 16px;background:var(--cream);
+              box-shadow:0 24px 34px -22px rgba(14,23,41,.45);font-size:16px;color:var(--dark)}
+  .nav.open .links{display:flex}
+  .nav .links a{padding:14px 0}
+  .nav .links a+a{border-top:1px solid var(--line)}
+  .nav .links a::after{display:none}
 }
+@media (min-width:601px){.rk-more{display:none}}
 @media (max-width:860px){
   section{padding:72px 0}
+  .nav .container{height:64px}
   .hero{padding:80px 0 70px;margin-top:-64px}
   .photo-bg.light::after{background:
     linear-gradient(180deg,rgba(250,248,242,.55) 0%,rgba(250,248,242,.92) 35%,rgba(250,248,242,.92) 70%,var(--cream) 100%)}
-  .hero .container,.price-wrap,.two{grid-template-columns:1fr}
+  .hero .container,.price-wrap,.two{grid-template-columns:minmax(0,1fr)}
   .stage{margin-top:8px}
+  .rk-sum{position:relative;top:0;align-self:auto}
+  /* harga langsung tampil di bawah pilihan omzet; daftar 15 layanan ada di pop-up "Lihat detail" */
+  .omzet-box .inc{display:none}
 }
 @media (max-width:600px){
   .container{padding:0 18px}
@@ -416,14 +476,14 @@ footer img{height:30px;width:auto}
   .hero h1{font-size:40px}
   .hero .ctas .btn{flex:1 1 100%}
   .igpost{border-radius:22px}
-  .svc-grid,.jasa-grid{grid-template-columns:1fr}
+  .svc-grid,.rk-list.once{grid-template-columns:1fr}
   .chips{grid-template-columns:repeat(3,1fr)}
   .chip{font-size:13.5px;padding:10px 6px}
   .inc ul,.list2{grid-template-columns:1fr}
   .omzet-box,.result,.panel{padding:24px}
   .sticker{width:92px;height:92px;right:18px;top:18px}
   .sticker b{font-size:22px}
-  .sticker span{font-size:9.5px;letter-spacing:.06em}
+  .sticker span{font-size:11px;letter-spacing:0}
   .final .box{padding:48px 22px;border-radius:28px}
   .fab{display:none}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
@@ -439,31 +499,108 @@ footer img{height:30px;width:auto}
   .sh-head::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:rgba(255,255,255,.35)}
   .sh-body{padding:20px 20px 24px}
   .sh-foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
-  .sh-foot .btn{flex:1}
+  /* harga satu baris, tombol selebar layar supaya teksnya tidak terpotong */
+  .sh-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .sh-foot .p{display:flex;align-items:baseline;justify-content:space-between}
+  .sh-foot .p b{font-size:24px}
+  .sh-head .eb,.sh-head p{padding-right:48px}
   .mchips{grid-template-columns:repeat(3,1fr)}
-  .aud,.channels{grid-template-columns:1fr}
+  .aud{grid-template-columns:1fr}
+  .channels{gap:8px}
+  .channels div{padding:14px 6px}
   /* --- presisi mobile --- */
   section{padding:56px 0}
   .hero .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
   .hero .trust b{font-size:26px}
   .hero .trust span{font-size:12px;letter-spacing:.04em;line-height:1.3}
   .chip{white-space:nowrap;font-size:13.5px;padding:10px 4px;letter-spacing:-.01em}
-  .result .amt{gap:8px}
+  .result .amt{gap:7px;flex-wrap:nowrap}
   .result .amt em{font-size:20px}
-  .result .amt b{font-size:clamp(38px,12vw,48px)}
-  .result .amt span{font-size:17px}
+  .result .amt b{font-size:clamp(33px,10.6vw,46px)}
+  .result .amt span{font-size:16px}
   .result .acts .btn{flex:1 1 100%}
   .docs li{flex-wrap:wrap;row-gap:6px}
   .docs li>span:nth-child(2){flex:1 1 150px}
   .docs .cond{white-space:nowrap;margin-left:44px}
+  .sec-head{margin-bottom:28px}
+  /* kartu layanan ringkas: ikon di samping judul, harga sebaris dengan "Lihat detail" */
+  .svc-grid{gap:14px}
+  .svc{display:grid;grid-template-columns:auto 1fr auto;padding:20px}
+  .svc .ic{grid-row:1/3;width:48px;height:48px;margin-right:14px;border-radius:14px}
+  .svc .eb{grid-column:2/4;margin-top:0}
+  .svc h3{grid-column:2/4;margin-top:2px;font-size:20px}
+  .svc ul{grid-column:1/4;margin:14px 0 16px;gap:6px}
+  .svc .pr{grid-column:1/3;margin-top:0;padding-top:14px}
+  .svc .more{margin-top:0;padding-top:14px;border-top:1.5px dashed rgba(23,36,64,.16)}
+  .svc.hero-card .more{border-top-color:rgba(255,194,77,.35)}
+  .svc .badge{top:16px;right:16px}
+  /* custom paket: 6 jasa teratas dulu, total ikut tampil di bar bawah */
+  .rk-list.once:not(.all) .rk-item:nth-child(n+7){display:none}
+  .rk-list.once{gap:8px}
+  .rk-item{gap:11px;padding:11px 12px}
+  .plist .wa{width:44px;height:44px}
+  #rkMod .rk-item{flex-wrap:wrap;row-gap:8px}
+  #rkMod .t{flex:1 1 calc(100% - 40px)}
+  #rkMod .p{margin-left:37px}
+  #rkMod .p br{display:none}
+  .rk-field{white-space:nowrap;gap:10px}
+  .rk-field select{min-width:0;padding:11px 6px 11px 10px;font-size:16px;letter-spacing:-.02em}
+  .price-wrap>*{min-width:0}
+  .rk-sum{padding:24px}
+  .rk-sum ul{max-height:none}
+  .rk-tot b{font-size:23px}
+  .mbar.rk-on>.btn{display:none}
+  .mbar.rk-on .mb-rk{display:flex;flex:1;align-items:center;justify-content:space-between;gap:12px}
+  .mb-rk span{font-size:12px;font-weight:700;color:var(--muted);line-height:1.35}
+  .mb-rk span b{display:block;font-size:16px;font-weight:800;color:var(--dark);white-space:nowrap}
+  .mbar .mb-rk .btn{flex:none;padding:14px 20px}
 }
 @media (max-width:380px){
   .container{padding:0 16px}
   .hero h1{font-size:36px}
+  .tabs button{padding:11px 4px;font-size:13px;white-space:nowrap}
+  .svc .pr b{font-size:23px}
+  .svc .more{font-size:13.5px;gap:5px;padding-left:8px}
   .omzet-box,.result,.panel{padding:20px}
   .chip{font-size:12.5px}
   .hero .trust b{font-size:24px}
+  .rk-tot b{font-size:21px}
+  .mb-rk span b{font-size:14.5px;letter-spacing:-.02em}
+  .mbar .mb-rk .btn{padding:14px 16px;font-size:14.5px}
+  .svc .badge{top:12px;right:12px;font-size:10.5px;padding:4px 9px}
+  .rk-tot b small{font-size:13px}
 }
+/* HP kecil (320px) */
+@media (max-width:345px){
+  .tag{font-size:11.5px;letter-spacing:.08em;padding:7px 13px}
+  .hero h1{font-size:33px}
+  .hero .trust{gap:8px}
+  .ig-act{gap:10px}
+  .ig-dots{margin-right:20px}
+  .hero .trust span{font-size:11px;letter-spacing:0}
+  .svc .badge{display:none}
+  .svc .pr b{font-size:18px}
+  .svc .pr b span{font-size:12px}
+  .omzet-box,.result,.panel,.rk-sum{padding:18px 16px}
+  .chips{gap:7px}
+  .chip{font-size:12px;padding:10px 2px}
+  .sticker{width:78px;height:78px;right:12px;top:12px}
+  .sticker b{font-size:19px}
+  .sticker span{font-size:9.5px}
+  .rk h4{letter-spacing:.04em}
+  .rk-field{font-size:14px}
+  .stepper{gap:0}
+  .stepper button{width:40px}
+  .seg .rk-item{font-size:14px;padding:12px 2px}
+  .rk-tot{font-size:14px;gap:8px}
+  .rk-tot b{font-size:18px}
+  .rk-sum .btn{font-size:15px;padding:15px 12px}
+  .mb-rk span b{font-size:13.5px;letter-spacing:-.02em}
+  .mbar .mb-rk{gap:8px}
+  .mbar .mb-rk .btn{padding:13px 14px;font-size:14px}
+}
+/* layar sentuh: feed digeser, tombol panah yang tak terlihat dimatikan */
+@media (hover:none){.ig-nav{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal,.stagger>*{opacity:1;transform:none}
@@ -480,10 +617,11 @@ footer img{height:30px;width:auto}
 <header class="nav" id="nav">
   <div class="container">
     <a href="#top" class="logo" aria-label="LancarPajak"><img src="assets/logo.svg" alt="LancarPajak" width="160" height="38"></a>
-    <nav class="links">
-      <a href="#layanan">Layanan</a><a href="#harga">Harga Paket</a><a href="#jasa">Jasa Satuan</a><a href="#syarat">Persyaratan</a>
+    <nav class="links" id="navLinks">
+      <a href="#layanan">Layanan</a><a href="#harga">Harga Paket</a><a href="#custom">Custom Paket</a><a href="#syarat">Persyaratan</a>
     </nav>
     <a class="btn btn-wa" data-wa="umum" href="#"><span class="ic" data-icon="wa"></span>Konsultasi <b>Gratis</b></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span><i></i><i></i><i></i></span></button>
   </div>
 </header>
 
@@ -581,15 +719,43 @@ footer img{height:30px;width:auto}
     </div>
   </section>
 
-  <!-- ===== JASA SATUAN ===== -->
-  <section id="jasa">
+  <!-- ===== CUSTOM PAKET ===== -->
+  <section id="custom">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="tag"><i></i>Selain SPT & Konsultasi</span>
-        <h2 class="h2">Layanan pajak <em class="hl">lainnya<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 16 C120 4 280 2 396 8"/></svg></em></h2>
-        <p class="lead">Bisa dipesan satuan. Klik salah satu untuk langsung tanya via WhatsApp.</p>
+        <span class="tag"><i></i>Custom Paket</span>
+        <h2 class="h2">Bayar sesuai <em class="hl">kebutuhanmu<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 16 C120 4 280 2 396 8"/></svg></em></h2>
+        <p class="lead">Centang jasa yang kamu perlukan. Estimasi biayanya langsung terhitung.</p>
       </div>
-      <div class="jasa-grid" id="jasaGrid"></div>
+      <div class="price-wrap">
+        <div class="omzet-box rk" id="rkForm">
+          <h4>Rutin tiap bulan · Badan usaha</h4>
+          <p class="rk-lb" id="rkUL">Jenis usaha</p>
+          <div class="rk-list seg" id="rkUsaha" role="radiogroup" aria-labelledby="rkUL"></div>
+          <p class="rk-lb" id="rkIL">Siapa yang input pembukuan?</p>
+          <div class="rk-list" id="rkInput" role="radiogroup" aria-labelledby="rkIL"></div>
+          <label class="rk-field">Omzet / tahun <select id="rkOmzet"></select></label>
+          <div class="rk-list" id="rkMod"></div>
+          <div class="rk-field"><span id="rkEntL">Jumlah perusahaan</span>
+            <div class="stepper" role="group" aria-labelledby="rkEntL"><button type="button" id="rkMin" aria-label="Kurangi">−</button><output id="rkEnt">1</output><button type="button" id="rkPlus" aria-label="Tambah">+</button></div></div>
+          <h4>Sekali bayar · Badan & pribadi</h4>
+          <div class="rk-list once" id="rkOnce"></div>
+          <button class="btn btn-ghost rk-more" id="rkMore" type="button"></button>
+        </div>
+        <div class="result rk-sum">
+          <span class="k">Rincian paketmu</span>
+          <p class="rk-for" id="rkFor" hidden></p>
+          <ul id="rkItems"></ul>
+          <div aria-live="polite">
+            <div class="rk-tot"><span>Per bulan</span><b id="rkBln"></b></div>
+            <div class="rk-tot"><span>Sekali bayar</span><b id="rkSekali"></b></div>
+          </div>
+          <p class="rk-est"><b>Harga custom adalah harga estimasi.</b> Harga akhir dikonfirmasi saat konsultasi.</p>
+          <div class="rk-hint" id="rkHint" hidden>Dengan harga yang sama, Paket Lengkap sudah termasuk drafting SPT Tahunan Badan.<button type="button" id="rkFull">Lihat Paket Lengkap</button></div>
+          <a class="btn btn-gold" id="rkWa" href="#"><span data-icon="wa" data-c="#0E1729" style="width:20px;height:20px"></span><span id="rkWaT"></span></a>
+          <p class="fine">SPT Tahunan Badan tidak termasuk dalam jasa bulanan di sini.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -606,7 +772,7 @@ footer img{height:30px;width:auto}
         <p class="sm">Empat langkah sederhana, semuanya bisa lewat WhatsApp.</p>
         <ol class="steps">
           <li><span class="n">1</span><div><b>Konsultasi gratis</b><span>Ceritakan kebutuhan pajak & akuntansimu via WhatsApp.</span></div></li>
-          <li><span class="n">2</span><div><b>Pilih layanan</b><span>Paket bulanan sesuai omzet, SPT Tahunan OP, atau jasa satuan.</span></div></li>
+          <li><span class="n">2</span><div><b>Pilih layanan</b><span>Paket lengkap, custom paket, atau SPT Tahunan pribadi.</span></div></li>
           <li><span class="n">3</span><div><b>Kirim dokumen</b><span>Siapkan dokumen sesuai daftar persyaratan.</span></div></li>
           <li><span class="n">4</span><div><b>Kami kerjakan</b><span>Laporan disusun, pajak dihitung dan dilaporkan sesuai aturan.</span></div></li>
         </ol>
@@ -638,6 +804,7 @@ footer img{height:30px;width:auto}
 <a class="fab" data-wa="umum" href="#" aria-label="Chat WhatsApp"><span class="tip">Konsultasi gratis</span><span data-icon="wa" data-c="#FFC24D" style="width:30px;height:30px"></span></a>
 <div class="mbar" id="mbar">
   <a class="btn btn-wa" data-wa="umum" href="#"><span class="ic" data-icon="wa"></span>Konsultasi <b>Gratis</b></a>
+  <div class="mb-rk"><span id="mbRk"></span><a class="btn btn-gold" id="mbRkWa" href="#">Kirim rincian</a></div>
 </div>
 
 <!-- pop-up -->
@@ -731,6 +898,24 @@ const JASA = [  // harga null = Hubungi Kami; from = "Mulai"
   { n: "Tax Review", h: 2500000, from: 1 },
   { n: "Tax Planning", h: 2500000, from: 1 }
 ];
+// Custom paket: porsi tiap modul dari harga paket omzet yang sama (total 100% = harga di TIERS)
+// {catat} diganti sesuai jenis usaha; input: 1 = tarifnya ikut pilihan "siapa yang input"
+const MODUL = [
+  { n: "Pembukuan dasar", d: "{catat}, rekonsiliasi bank, laba rugi & neraca", porsi: 40, input: 1 },
+  { n: "Laporan lengkap & analisis fiskal", d: "Biaya operasional, arus kas, koreksi fiskal, Zoom tiap bulan. Perlu pembukuan dasar", porsi: 20, butuh: 0, input: 1 },
+  { n: "Pajak bulanan", d: "Hitung, buat kode billing, dan lapor PPh & PPN tiap bulan", porsi: 40 }
+];
+const USAHA = [
+  { n: "Jasa", catat: "Pencatatan pendapatan & biaya", stok: "pembelian" },
+  { n: "Dagang", catat: "Pencatatan transaksi, stok & HPP", stok: "pembelian & persediaan" },
+  { n: "Produksi", catat: "Pencatatan transaksi, bahan baku & HPP produksi", stok: "pembelian & persediaan", from: 1 }
+];
+// tarif = persen dari harga modul pembukuan; from = harga ditulis "Mulai"
+const INPUT = [
+  { n: "Supervisi", d: "Akuntanmu yang input. Kami review, koreksi, dan beri arahan", tarif: 60, from: 1, awal: "Review: " },
+  { n: "Berbagi tugas", d: "Kamu input {stok}. Sisanya kami kerjakan", tarif: 80 },
+  { n: "Terima beres", d: "Kamu cukup kirim dokumen. Semua input kami kerjakan, termasuk {stok}", tarif: 100 }
+];
 const SERVICES = [
   { key: "badan", hero: true, badge: "9 paket", icon: "building", eb: "Badan Usaha", title: "Paket Akuntansi & Perpajakan",
     points: ["15 layanan akuntansi & pajak", "Harga sesuai omzet tahunan", "Kontrak 1 tahun"], from: 800000, per: "/bulan" },
@@ -823,6 +1008,7 @@ function waText(ctx) {
     case "badan": msg = "Halo LancarPajak, saya mau tanya Paket Akuntansi & Perpajakan untuk badan usaha."; break;
     case "op": msg = `Halo LancarPajak, saya mau pakai jasa SPT Tahunan Orang Pribadi (mulai Rp${rp(OP.harga)}). Boleh konsultasi dulu?`; break;
     case "jasa": msg = `Halo LancarPajak, saya mau tanya jasa ${ctx.jasa.n}${ctx.jasa.h ? ` (${ctx.jasa.from ? "mulai " : ""}Rp${rp(ctx.jasa.h)})` : ""}.`; break;
+    case "rakit": msg = `Halo LancarPajak, saya mau konsultasi Custom Paket:\n\n${ctx.lines.join("\n")}\n\nBoleh dibantu konfirmasi harganya?`; break;
     case "jasaAll": msg = "Halo LancarPajak, saya mau tanya layanan pajak lainnya."; break;
     default: msg = "Halo LancarPajak, saya mau konsultasi gratis soal pajak & akuntansi.";
   }
@@ -834,7 +1020,8 @@ function waText(ctx) {
 function waLink(ctx) { return `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(waText(ctx))}`; }
 function waInfo(ctx) {
   const map = { tier: [`Paket ${ctx.tier?.label}`, "Paket Badan Usaha", ctx.tier?.harga], badan: ["Paket Badan Usaha", "Paket Badan Usaha"],
-                op: ["SPT Tahunan OP", "SPT Tahunan OP", OP.harga], jasa: [ctx.jasa?.n, "Jasa Satuan", ctx.jasa?.h], jasaAll: ["Layanan Pajak Lainnya", "Jasa Satuan"] };
+                op: ["SPT Tahunan OP", "SPT Tahunan OP", OP.harga], jasa: [ctx.jasa?.n, "Jasa Satuan", ctx.jasa?.h], jasaAll: ["Layanan Pajak Lainnya", "Jasa Satuan"],
+                rakit: ["Custom Paket", "Custom Paket", ctx.value] };
   const [name, cat, value] = map[ctx.type] || ["Konsultasi Gratis", "Konsultasi"];
   return { content_name: name, content_category: cat, ...(value ? { value, currency: CONFIG.CURRENCY } : {}) };
 }
@@ -889,6 +1076,7 @@ function setTier(i, fromUser) {
   tween = requestAnimationFrame(step);
   $("#rOmzet").classList.remove("bump"); void $("#rOmzet").offsetWidth; $("#rOmzet").classList.add("bump");
   $("#rWa").href = waLink({ type: "tier", tier: t });
+  document.dispatchEvent(new Event("tierchange"));   // omzet di Custom Paket ikut berubah
   if (fromUser) track("SelectTier", { content_name: `Paket ${t.label}`, value: t.harga, currency: CONFIG.CURRENCY }, true);
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setTier(+b.dataset.t, true); });
@@ -897,15 +1085,92 @@ $("#rDetail").addEventListener("click", () => openModal("badan", { tier: curTier
 $("#rHarga").textContent = rp(TIERS[0].harga);
 setTier(0);
 
-// jasa satuan
-const priceHtml = j => j.h === null ? `<span class="ask">Hubungi Kami</span>` : `${j.from ? "<i>Mulai</i> " : ""}Rp${rp(j.h)}`;
-$("#jasaGrid").innerHTML = JASA.map((j, i) => `
-  <a class="jasa reveal" data-d="${i % 3}" data-j="${i}" href="#">
-    <span class="n">${String(i + 1).padStart(2, "0")}</span>
-    <span class="t"><b>${j.n}</b><small>${j.h === null ? "Hubungi Kami" : `${j.from ? "<i>Mulai</i>" : ""}Rp${rp(j.h)}`}</small></span>
-    <span class="go">${icon("arrow", "#172440", 2.4)}</span>
-  </a>`).join("");
-document.querySelectorAll(".jasa").forEach(a => bindWa(a, () => ({ type: "jasa", jasa: JASA[+a.dataset.j] })));
+// custom paket
+const ONCE = [{ n: "SPT Tahunan Orang Pribadi", h: OP.harga, from: 1 }, ...JASA];
+const rk = { mod: new Set(), once: new Set(), ent: 1, usaha: 0, input: 2 };
+const modHarga = i => TIERS[curTier].harga * MODUL[i].porsi * (MODUL[i].input ? INPUT[rk.input].tarif : 100) / 10000;
+const modFrom = i => !!(USAHA[rk.usaha].from || (MODUL[i].input && INPUT[rk.input].from));
+const modHargaT = i => `${modFrom(i) ? "Mulai " : ""}Rp${rp(modHarga(i))}`;
+const onceHarga = j => j.h === null ? "Harga dikonfirmasi" : `${j.from ? "Mulai " : ""}Rp${rp(j.h)}`;
+const rkBox = `<span class="bx">${icon("check", "#FFC24D", 3.4)}</span>`;
+$("#rkOmzet").innerHTML = TIERS.map((t, i) => `<option value="${i}">${t.label}</option>`).join("");
+$("#rkUsaha").innerHTML = USAHA.map((u, i) => `<label class="rk-item"><input type="radio" name="rkU" value="${i}">${u.n}</label>`).join("");
+$("#rkInput").innerHTML = INPUT.map((x, i) => `<label class="rk-item"><input type="radio" name="rkI" value="${i}">${rkBox.replace('"bx"', '"bx rd"')}<span class="t">${x.n}<small data-id="${i}"></small></span></label>`).join("");
+$("#rkMod").innerHTML = MODUL.map((m, i) => `<label class="rk-item"><input type="checkbox" data-m="${i}">${rkBox}<span class="t">${m.n}<small data-md="${i}"></small></span><span class="p"><span data-mp="${i}"></span><br><small>/bulan</small></span></label>`).join("");
+$("#rkOnce").innerHTML = ONCE.map((j, i) => `<label class="rk-item"><input type="checkbox" data-o="${i}">${rkBox}<span class="t">${j.n}<span class="p">${onceHarga(j)}</span></span></label>`).join("");
+$("#rkMore").textContent = `Lihat semua ${ONCE.length} jasa`;
+function rkCalc() {
+  const mods = [...rk.mod].sort(), once = [...rk.once].sort((a, b) => a - b).map(i => ONCE[i]);
+  const bln = mods.reduce((a, i) => a + modHarga(i), 0), sekali = once.reduce((a, j) => a + (j.h || 0), 0);
+  const multi = mods.length > 0 && rk.ent > 1, blnFrom = multi || mods.some(modFrom);                       // biaya perusahaan tambahan belum ditetapkan
+  const nego = once.some(j => j.h === null), from = once.some(j => j.from) || nego;
+  return { mods, once, bln, sekali, multi,
+    blnT: `${blnFrom ? "Mulai " : ""}Rp${rp(bln)}`,
+    sekaliT: !sekali && nego ? "Dikonfirmasi" : `${from ? "Mulai " : ""}Rp${rp(sekali)}` };
+}
+function rkCtx() {
+  const c = rkCalc(); if (!c.mods.length && !c.once.length) return { type: "umum" };
+  const lines = [];
+  if (c.mods.length) lines.push("*Rutin bulanan*", `Jenis usaha: ${USAHA[rk.usaha].n}`, ...(c.mods.some(i => MODUL[i].input) ? [`Input pembukuan: ${INPUT[rk.input].n}`] : []),
+    `Omzet per tahun: ${TIERS[curTier].label}`, `Jumlah perusahaan: ${rk.ent}`, ...c.mods.map(i => `- ${MODUL[i].n}: ${modHargaT(i)}`),
+    ...(c.multi ? [`- Tambahan ${rk.ent - 1} perusahaan: harga dikonfirmasi`] : []), `Estimasi per bulan: ${c.blnT}`);
+  if (c.once.length) lines.push(...(lines.length ? [""] : []), "*Sekali bayar*", ...c.once.map(j => `- ${j.n}: ${onceHarga(j)}`), `Estimasi sekali bayar: ${c.sekaliT}`);
+  return { type: "rakit", lines, value: c.bln + c.sekali };
+}
+function renderRakit() {
+  const c = rkCalc(), any = c.mods.length || c.once.length;
+  $("#rkOmzet").value = curTier;
+  document.querySelectorAll("[data-mp]").forEach(e => e.textContent = modHargaT(+e.dataset.mp));
+  const u = USAHA[rk.usaha], x = INPUT[rk.input];
+  document.querySelectorAll("[name=rkU]").forEach(e => e.checked = +e.value === rk.usaha);
+  document.querySelectorAll("[name=rkI]").forEach(e => e.checked = +e.value === rk.input);
+  document.querySelectorAll("[data-id]").forEach(e => e.textContent = INPUT[e.dataset.id].d.replace("{stok}", u.stok));
+  document.querySelectorAll("[data-md]").forEach(e => { const m = MODUL[e.dataset.md], d = m.d.replace("{catat}", u.catat);
+    e.textContent = m.input && x.awal ? x.awal + d[0].toLowerCase() + d.slice(1) : d; });
+  $("#rkFor").hidden = !c.mods.length;
+  $("#rkFor").textContent = `Usaha ${u.n.toLowerCase()}${c.mods.some(i => MODUL[i].input) ? ` · ${x.n}` : ""} · Omzet ${TIERS[curTier].omzet}`;
+  document.querySelectorAll("[data-m]").forEach(e => e.checked = rk.mod.has(+e.dataset.m));
+  $("#rkEnt").textContent = rk.ent; $("#rkMin").disabled = rk.ent <= 1; $("#rkPlus").disabled = rk.ent >= 20;
+  const row = (n, p) => `<li><span>${n}</span><b>${p}</b></li>`;
+  $("#rkItems").innerHTML = any ? c.mods.map(i => row(MODUL[i].n, modHargaT(i))).join("")
+    + (c.multi ? row(`+${rk.ent - 1} perusahaan`, "Dikonfirmasi") : "") + c.once.map(j => row(j.n, onceHarga(j).replace("Harga d", "D"))).join("")
+    : `<li class="empty">Belum ada jasa yang dipilih.</li>`;
+  const big = t => t.replace("Mulai ", "<small>Mulai</small> ");
+  $("#rkBln").innerHTML = big(c.blnT); $("#rkSekali").innerHTML = big(c.sekaliT);
+  // harga sama dengan Paket Lengkap hanya kalau "Terima beres" dan bukan produksi
+  $("#rkHint").hidden = c.mods.length < MODUL.length || x.tarif < 100 || !!u.from;
+  $("#rkWaT").textContent = any ? "Kirim rincian ke WhatsApp" : "Konsultasi gratis";
+  const parts = [c.mods.length ? `${c.blnT}/bln` : "", c.once.length ? (c.sekaliT === "Dikonfirmasi" ? "Harga dikonfirmasi" : `${c.sekaliT}${c.mods.length ? " sekali" : ""}`) : ""].filter(Boolean);
+  $("#mbRk").innerHTML = `${c.mods.length + c.once.length} jasa dipilih${parts.map(t => `<b>${t}</b>`).join("")}`;
+  $("#rkWa").href = $("#mbRkWa").href = waLink(rkCtx());
+  rkBar();
+}
+// di HP, bar bawah menampilkan total selama pengunjung ada di bagian ini
+function rkBar() {
+  const r = $("#rkForm").getBoundingClientRect();
+  $("#mbar").classList.toggle("rk-on", rk.mod.size + rk.once.size > 0 && r.top < innerHeight * .6 && r.bottom > innerHeight * .5);
+}
+$("#rkForm").addEventListener("change", e => {
+  const { m, o } = e.target.dataset, on = e.target.checked;
+  if (e.target.id === "rkOmzet") return setTier(+e.target.value, true);
+  if (e.target.name === "rkU") rk.usaha = +e.target.value;
+  if (e.target.name === "rkI") rk.input = +e.target.value;
+  if (m !== undefined) {
+    const i = +m; on ? rk.mod.add(i) : rk.mod.delete(i);
+    if (on && MODUL[i].butuh !== undefined) rk.mod.add(MODUL[i].butuh);
+    if (!on) MODUL.forEach((x, k) => { if (x.butuh === i) rk.mod.delete(k); });
+  }
+  if (o !== undefined) on ? rk.once.add(+o) : rk.once.delete(+o);
+  renderRakit();
+});
+$("#rkMin").addEventListener("click", () => { rk.ent = Math.max(1, rk.ent - 1); renderRakit(); });
+$("#rkPlus").addEventListener("click", () => { rk.ent = Math.min(20, rk.ent + 1); renderRakit(); });
+$("#rkMore").addEventListener("click", e => { $("#rkOnce").classList.add("all"); e.currentTarget.hidden = true; document.querySelectorAll("[data-o]")[6].focus({ preventScroll: true }); });
+$("#rkFull").addEventListener("click", () => openModal("badan", { tier: curTier }));
+document.addEventListener("tierchange", renderRakit);
+addEventListener("scroll", rkBar, { passive: true });
+bindWa($("#rkWa"), rkCtx); bindWa($("#mbRkWa"), rkCtx);
+renderRakit();
 
 // persyaratan
 $("#docs").innerHTML = SYARAT.map((s, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${s.n} ${s.d ? `<small>${s.d}</small>` : ""}</span>${s.c ? `<span class="cond">${s.c}</span>` : ""}</li>`).join("");
@@ -1110,6 +1375,11 @@ const FEED_SLIDES = [
 })();
 
 const nav = $("#nav"), mbar = $("#mbar");
+// menu HP: buka/tutup, dan tutup sendiri setelah memilih, klik di luar, atau Esc
+const setMenu = open => { nav.classList.toggle("open", open); $("#burger").setAttribute("aria-expanded", open); };
+$("#burger").addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+document.addEventListener("click", e => { if (!e.target.closest("#burger") && (!e.target.closest("#nav") || e.target.closest("#navLinks a"))) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 const bgImgs = [...document.querySelectorAll(".photo-bg img")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const onScroll = () => {
