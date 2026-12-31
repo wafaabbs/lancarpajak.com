@@ -4,6 +4,7 @@
 import { html, setHtml } from "../../core/dom.js";
 import { SITE } from "../../core/config.js";
 import { pathTo } from "../../core/url.js";
+import { OPT_OUT_KEY } from "../../core/track.js";
 import * as auth from "../../services/auth.js";
 import { icon } from "../../components/icons.js";
 import { themeToggleHtml, bindTheme } from "../../components/theme.js";
@@ -11,6 +12,7 @@ import { toast, messageOf } from "./ui.js";
 
 const NAV = [
   { id: "dashboard", href: "dashboard.html", label: "Ringkasan" },
+  { id: "stats", href: "statistik.html", label: "Statistik" },
   { id: "posts", href: "posts.html", label: "Artikel" },
   { id: "categories", href: "categories.html", label: "Kategori" },
   { id: "menus", href: "menus.html", label: "Menu" },
@@ -33,6 +35,7 @@ export async function bootAdmin(active) {
   }
   if (!session) return null;
   const user = session.user;
+  try { localStorage.setItem(OPT_OUT_KEY, "1"); } catch (_) { /* penyimpanan diblokir */ }   // kunjungan pemilik tidak dihitung
 
   setHtml(shell, html`
     <aside class="admin__side" aria-label="Navigasi admin">

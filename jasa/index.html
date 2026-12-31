@@ -1000,7 +1000,13 @@ function track(event, data = {}, custom = false) {
   if (window.fbq) fbq(custom ? "trackCustom" : "track", event, data);
   if (window.gtag) gtag("event", event, data);            // otomatis ikut kalau nanti pasang Google Analytics
   (window.dataLayer = window.dataLayer || []).push({ event: "lp_" + event, ...data });   // untuk Google Tag Manager
+  const kind = { ViewContent: "detail", SelectTier: "tier" }[event];
+  if (kind) stat(kind, { item: data.content_name, amount: data.value });
 }
+// Statistik di CMS (admin/statistik.html). Antrean ini dikirim oleh ../core/track.js; kalau gagal dimuat, halaman tetap normal.
+function stat(kind, data) { (window.lpq = window.lpq || []).push([kind, data]); }
+const waPlace = el => [["#modal", "Pop-up detail"], ["#nav", "Menu atas"], [".hero", "Hero"], ["#harga", "Paket"], ["#custom", "Custom Paket"],
+  [".final", "Penutup"], [".fab", "Tombol melayang"], ["#mbar", "Bar bawah HP"]].find(([s]) => el.closest(s))?.[1] || "Lainnya";
 
 // pesan WA per konteks
 function waText(ctx) {
@@ -1033,6 +1039,7 @@ function onWaClick(ctx, el) {
   const info = waInfo(ctx);
   track("Contact", info);
   track("Lead", info);
+  stat("wa", { label: waPlace(el), item: info.content_name, amount: info.value });
 }
 function bindWa(el, ctxFn) {
   el.addEventListener("click", () => onWaClick(ctxFn(), el));
@@ -1407,6 +1414,12 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
   if (key === "badan") setTier(tier);
   setTimeout(() => openModal(key, { tier }), 450);
 })();
+</script>
+<script type="module">
+import { startTracking, track } from "../core/track.js";
+startTracking("jasa");
+(window.lpq || []).forEach(([k, d]) => track(k, d));
+window.lpq = { push: ([k, d]) => track(k, d) };
 </script>
 </body>
 </html>

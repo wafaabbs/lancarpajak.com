@@ -12,6 +12,7 @@ sebaiknya pertama di proyek **staging** (salinan proyek) lalu produksi.
 | `migrations/003_external_news.sql` | "Kabar Fiskal": tabel `external_sources` (6 sumber awal) & `external_news` (tautan judul/tanggal/URL dari fiskal.kemenkeu.go.id). Publik baca tautan tampil dari sumber aktif; admin hanya menyalakan sumber & menyembunyikan/menghapus tautan (grant kolom); penulisan hanya oleh Edge Function. CHECK membatasi URL ke host sumber. Butuh 002. |
 | `migrations/004_article_search.sql` | Pencarian teks penuh artikel: kolom `articles.search_tsv` (dihitung otomatis dari judul > ringkasan > isi, kamus `indonesian` sehingga "perpajakan" cocok dengan "pajak"), indeks GIN, fungsi `search_articles()` (urutan relevansi, "frasa", -pengecualian, cuplikan). Hanya artikel terbit. Sebelum dijalankan, situs memakai pencarian judul + ringkasan. Butuh 002. |
 | `migrations/005_article_engagement.sql` | Suka & komentar artikel: `article_stats` (penghitung), `article_likes`, `article_comments` (balasan satu tingkat), `comment_likes`. Pembaca memakai sesi anonim Supabase; hanya bisa menulis/menghapus miliknya sendiri, penghitung dijaga trigger, maks. 5 komentar/menit, admin bertanda "Penulis" dan bisa menyembunyikan/menghapus. Butuh 002 + sesi anonim diizinkan (lihat bagian di bawah). |
+| `migrations/006_site_stats.sql` | Statistik pengunjung & klik WhatsApp: tabel `site_events`, `log_event()` (satu-satunya jalan masuk, dengan daftar putih & pembatas), `site_stats()` (ringkasan, hanya admin). Tanpa IP/nama; data > 13 bulan dibersihkan otomatis. Butuh 002. |
 | `functions/fetch-fiskal/` | Edge Function pengambil tautan (`index.ts`) + pembaca HTML murni (`parse.js`, diuji di `tests/unit`). `index.single.ts` = gabungan keduanya untuk editor Dashboard (dibangkitkan oleh `scripts/build-fetch-fiskal-single.mjs`). |
 | `functions/market-data/` | Edge Function data pasar untuk `investasi.html` (satu berkas `index.ts`, tanpa database & tanpa rahasia). Lihat bagian **Investasi** di bawah. |
 | `verify/00_snapshot.sql` | Read-only. Potret kebijakan & grant sebelum perubahan (dasar rollback). |
@@ -71,6 +72,16 @@ Anjuran tambahan (dashboard, bukan SQL):
 
 Batas di database: nama 1–40 karakter, komentar 1–1000 karakter, 5 komentar/menit per pengguna, komentar di artikel terbit saja,
 balasan untuk balasan ditempelkan ke komentar induknya. Pembaca tidak bisa mengubah isi komentar (hanya menghapus miliknya).
+
+## Statistik (migrasi 006)
+
+Sebelum dijalankan, `/admin/statistik.html` menampilkan petunjuk migrasi dan situs tetap normal.
+
+1. Jalankan `migrations/006_site_stats.sql` di SQL Editor. Rollback: `rollback/006_down.sql` (menghapus semua datanya).
+2. Uji dari browser/HP yang **tidak** dipakai masuk admin: buka situs, klik tombol WhatsApp, lalu lihat panel Statistik.
+
+- Pencatat: `core/track.js`; hanya aktif di domain pada `SITE.url`. Browser yang pernah masuk admin tidak dihitung (`lp_no_track` di localStorage).
+- Pratinjau dengan data contoh, tanpa Supabase: `npm run preview:stats`. Uji: `npm run test:stats` (keduanya butuh PGlite, lihat `tests/sql/db.test.mjs`).
 
 ## Kabar Fiskal (migrasi 003 + Edge Function `fetch-fiskal`)
 

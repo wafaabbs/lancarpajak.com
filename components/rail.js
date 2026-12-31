@@ -5,6 +5,7 @@
 //   Tersimpan -> laci daftar artikel yang disimpan pembaca (components/saved.js, localStorage)
 // Di layar sempit rail disembunyikan di balik "tab" kecil agar tidak menutupi bacaan.
 
+import { track } from "../core/track.js";
 import { html, setHtml } from "../core/dom.js";
 import { SITE } from "../core/config.js";
 import { pathTo, articleHref } from "../core/url.js";
@@ -200,6 +201,7 @@ function bindRail(root) {
     const url = `${SITE.contact.whatsapp.url}?text=${encodeURIComponent(text)}`;
     note.className = "modal-box__note is-ok";
     note.textContent = "WhatsApp dibuka di tab baru dengan pesan Anda. Bila tidak terbuka, kirim email ke " + SITE.contact.email + ".";
+    track("wa", { label: "Formulir panel samping" });
     window.open(url, "_blank", "noopener");
   });
 }
